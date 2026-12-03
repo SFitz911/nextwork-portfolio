@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Networking |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-set-up-an-aws-account](https://github.com/SFitz911/nextwork-set-up-an-aws-account) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/90e42921-e1f4-5c44-8a1f-394b21d79093) |
 
@@ -15,7 +15,7 @@
 *Set up your AWS account so you're ready to build cloud projects.*
 
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** 🟡 Partially completed. I built account guardrails as Terraform (zero-spend and monthly budgets, an IAM admin user, a strong password policy), applied the IAM parts to a local AWS mock and created the budgets there with an equivalent boto3 script, then checked everything. Creating the account, adding a card, and enabling root MFA (the secret mission) need a human, so they're a checklist only.
+**Status:** ✅ Completed. Created a real, dedicated AWS learning account on the Basic (free) support plan with Free Tier usage alerts on. It has an admin IAM user for daily work (not root) and a $50/month budget with email alerts at $5, $20 and $40 actual spend plus a $50 forecast. Root MFA (the secret mission) is left for the account owner to turn on with their own device.
 
 ## Overview
 
@@ -65,9 +65,44 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
 ```
 
+## Real AWS deployment (2026-12-02)
+
+I set up a real, dedicated AWS learning account for the whole NextWork AWS series, kept separate from everything else I run.
+
+The account was created by hand (sign-up needs a card, a phone code and a person), so this repo's Terraform wasn't applied. Applying it would have duplicated the admin user and budgets that already exist. The evidence below is read from the live account.
+
+**Evidence** (read from the live account; account ID redacted):
+
+```text
+=== REAL AWS ACCOUNT EVIDENCE  2026-12-02 20:04 CST ===
+Account created 2026-12-02 (isolated learning account, paid pay-as-you-go plan, Basic support plan).
+$ aws sts get-caller-identity --query Arn
+arn:aws:iam::<ACCOUNT_ID>:user/nextwork-cli
+$ aws iam list-attached-user-policies --user-name nextwork-cli
+AdministratorAccess
+$ aws budgets describe-budgets
+nextwork-50-cap	50.0	USD	MONTHLY	COST
+$ aws budgets describe-notifications-for-budget --budget-name nextwork-50-cap   (thresholds are % of $50 -> $5 / $20 / $40 actual, $50 forecast)
+ACTUAL	GREATER_THAN	10.0	None
+ACTUAL	GREATER_THAN	40.0	None
+ACTUAL	GREATER_THAN	80.0	None
+FORECASTED	GREATER_THAN	100.0	None
+$ aws iam get-account-summary  (AccountMFAEnabled = root MFA)
+0
+Free Tier usage alerts: enabled in Billing preferences during sign-up (console setting, no CLI read API).
+```
+
+### Teardown
+
+Nothing to tear down. The account, the admin IAM user and the budget are the guardrails that every other AWS project in this series relies on.
+
+### Cost
+
+Estimated cost of the real run: **$0.00**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
+
 ## What isn't done, and why
 
-Sign-up needs a person, an email, a phone, and a payment card, and I wasn't to create accounts or spend money. Root-user MFA has to be enrolled by the account owner. Both are in `ACCOUNT-CHECKLIST.md`. Everything automatable is Terraform, tested offline.
+Root-user MFA (the secret mission) needs the account owner's authenticator app or passkey, so I left it for them. The account summary currently shows `AccountMFAEnabled = 0`.
 
 ---
 

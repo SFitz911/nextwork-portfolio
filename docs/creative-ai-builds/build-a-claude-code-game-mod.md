@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-claude-code-game-mod](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe953f) |
 
@@ -15,11 +15,11 @@
 *Build a Claude Code mod that opens a typing game during each main turn.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** ✅ Completed. The while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` renders and opens the typing sprint ("Claude is working"). When it ends, `turn.complete` opens the done page (banner shown, input disabled). The best score persists in localStorage across a full browser restart. Secret mission: the mod is packaged as a zip, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image shows the game beside the active turn.
 
 ## Overview
 
-Build a Claude Code mod that opens a typing game during each main turn. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Waiting on an agent is dead time. This mod uses Claude Code's Mods API (`turn.start` / `turn.complete`, with `$.fs`, `$.process`, and `$.env` only, and no Node imports) to open a small typing sprint while Claude works, then flip it to a "Claude is done" page. A personal best is saved in localStorage.
 
 **The guide's goals:**
 
@@ -30,12 +30,15 @@ Build a Claude Code mod that opens a typing game during each main turn. This rep
 
 ## Skills & tools
 
-Claude Code plugins, Hooks, JavaScript, localStorage
+Claude Code Mods API, Plugin packaging, JavaScript, localStorage, Browser testing
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `while-you-wait/`: `.claude-plugin/plugin.json`, `hooks/hooks.json` (module hook), `hooks/register.js` (turn.start → working page, turn.complete → done page, main turns only), and `game/index.html` (typing sprint with a `__CLAUDE_STATUS__` token and a localStorage best score).
+- `docs/claude-code-session.md` + `docs/browser-open-log.txt`: a live Claude Code 2.1.335 session with the plugin loaded (`--plugin-dir`). The hook opened `index.html` at turn start and `done.html` at turn end.
+- `docs/game-working.png` / `docs/game-done.png`: what the browser showed for each state.
+- `tests/game.test.mjs`: Playwright on the rendered pages checks scoring, the pink wrong-character state, the best score surviving a browser relaunch, and the done-state lock.
+- Secret mission: `package.sh` validates and zips the mod. `friend_test.sh` unpacks it for a brand-new user (empty HOME and Claude Code config) and runs one turn (`docs/friend-test.txt`: both pages opened). `docs/proof-game-beside-turn.png` shows the game next to the active turn.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +50,46 @@ Claude Code plugins, Hooks, JavaScript, localStorage
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+claude plugin validate ./while-you-wait
+claude --plugin-dir ./while-you-wait          # the game opens on each main turn
+bash package.sh                                  # secret mission: while-you-wait.zip
+```
+On Linux, set `WYW_OPENER=xdg-open` (the guide's default is macOS `open`, which opens Safari).
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe953f>
+```bash
+/workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude plugin validate ./while-you-wait | tail -1 && CLAUDE=/workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude bash package.sh >/dev/null && test -s while-you-wait.zip && grep -q 'FRIEND TEST OK' docs/friend-test.txt && grep -c opened docs/browser-open-log.txt && WD=$(mktemp -d) && mkdir -p $WD/w && for s in working done; do sed "s/__CLAUDE_STATUS__/$s/" while-you-wait/game/index.html > $WD/w/$( [ $s = working ] && echo index || echo done ).html; done && node tests/game.test.mjs $WD/w
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Qualify Your Mac and Set Up Ghostty
-
-- [ ] Confirm that your Mac runs macOS 15 or later.
-- [ ] Get Ghostty version 1.4.0 running from /Applications.
-- [ ] Prepare ~/projects with a compatible Claude Code session.
-- [ ] Click the Apple menu in the top-left corner of your screen.
-- [ ] Select About This Mac.
-- [ ] Continue to the Ghostty setup below.
-- [ ] Press Cmd+Space to open macOS search.
-- [ ] Type Software Update into the search field.
-
-### Step 2: Play Intermission and Decode Its Hooks
-
-- [ ] Install Intermission 0.1.5 from its marketplace.
-- [ ] Experience Doom during a main Claude turn.
-- [ ] Group the seven hook events by their roles.
-- [ ] Continue in the Claude Code session inside Ghostty.
-- [ ] Add Intermission from its marketplace and switch it on by entering these commands one at a time:
-- [ ] Wait for the installation to finish.
-- [ ] Confirm that Claude Code shows Intermission as enabled.
-- [ ] Compare both slash commands with the block above.
-
-### Step 3: Create Your First Working Mod
-
-- [ ] Scaffold the source folder for your while-you-wait mod.
-- [ ] Validate the generated plugin structure.
-- [ ] Trigger the start hook in a development session.
-- [ ] Switch back to Claude Code in the Ghostty session from earlier.
-- [ ] Review each requested file path if Claude Code asks for permission.
-- [ ] Approve each request that stays inside ~/projects/while-you-wait.
-- [ ] Submit this scaffold request:
-- [ ] The plugin manifest in .claude-plugin/plugin.json gives the mod its identity.
-
-### Step 4: Add the Completion-Aware Typing Game
-
-- [ ] Connect the start hook to a playable typing game.
-- [ ] Add a completion hook that renders the finished state.
-- [ ] Verify that the input locks when Claude finishes.
-- [ ] Switch back to the Claude Code development session from the previous step.
-- [ ] Ask Claude to build both game states by sending this prompt:
-- [ ] The turn.start hook replaces the token with working. It writes the result to index.html.
-- [ ] The turn.complete hook replaces the token with done. It writes the result to done.html.
-- [ ] The e.agentId === undefined check keeps both hooks focused on the main conversation.
-
-### Step 5: Persist the High Score and Validate
-
-- [ ] Add persistent storage to the best-score display.
-- [ ] Test the saved score across later game renders.
-- [ ] Validate the finished plugin.
-- [ ] Switch back to the Claude Code session from earlier.
-- [ ] Ask Claude to update game/index.html by entering this prompt:
-- [ ] The BEST_KEY value gives every game render one shared storage address.
-- [ ] The loadBest() function retrieves the saved value when the page loads.
-- [ ] The saveBest() function stores a new value when the current score beats the previous best.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
-
-## What isn't done, and why
-
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services. The mod hooks into a live Claude Code session (turn.start / turn.complete events).
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+**Model substitution:** the guide uses Claude Code with a Claude subscription. I don't have a Claude account, so I ran the real Claude Code CLI (v2.1.335) headlessly and pointed it at a substitute model, either a local Ollama model or a free OpenRouter model, through the Anthropic-compatible API (`ANTHROPIC_BASE_URL`). Claude Code's skills, hooks, settings, and tools behave the same; only the model answering is different.  **Platform substitution:** the guide runs on macOS 15 with Ghostty and Safari. My box is headless Linux, so the opener is configurable (`WYW_OPENER`). The live runs used a stand-in that logs the page and screenshots it with headless Chrome (`tools/screenshot-browser.sh`). The game and hook code follow the guide's full-code reference rather than being generated live. I skipped the optional Intermission tour (installing jarrodwatts/intermission from its marketplace). The proof image is composed from the live session's open log and the screenshot taken at that moment, not a single screen capture.
 
 ---
 
 Original project: <https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe953f> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/docs/verification.txt):
+
+```text
+$ /workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude plugin validate ./while-you-wait | tail -1 && CLAUDE=/workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude bash package.sh >/dev/null && test -s while-you-wait.zip && grep -q 'FRIEND TEST OK' docs/friend-test.txt && grep -c opened docs/browser-open-log.txt && WD=$(mktemp -d) && mkdir -p $WD/w && for s in working done; do sed "s/__CLAUDE_STATUS__/$s/" while-you-wait/game/index.html > $WD/w/$( [ $s = working ] && echo index || echo done ).html; done && node tests/game.test.mjs $WD/w
+
+✔ Validation passed
+2
+ok working page shows Claude is working
+ok two finished phrases score 2 and set best 2
+ok a wrong character turns the field pink
+best after relaunch: 2 stored: 2
+ok best score survives closing and relaunching the browser (localStorage)
+ok done page: banner shown, input disabled
+GAME OK
+
+[exit code 0]
+```
+

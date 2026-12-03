@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-find-a-phone-with-claude-and-bluetooth](https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/ab537dfe-bcde-4c54-8796-b29f0e7ae967) |
 
@@ -15,11 +15,11 @@
 *Build a Swift tool to find an owned Bluetooth device using RSSI.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs a Mac (macOS-only tooling); physical hardware; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The software side is built and tested against a physics-based radio simulator: a redacted signal survey, hunt mode with median smoothing and a 10-second stale cut-off, parking-sensor clicks rendered to a WAV, a privacy-safe hunt recording, and the secret-mission home signal map. It has a real BLE backend (bleak), but no Bluetooth hardware was used.
 
 ## Overview
 
-Build a Swift tool to find an owned Bluetooth device using RSSI. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Bluetooth signal strength (RSSI) is noisy, but it's enough to find a lost device: walk around, and the smoothed reading climbs as you get closer. This version follows the guide's features, using a log-distance path-loss simulator so it can be tested without a radio.
 
 **The guide's goals:**
 
@@ -30,12 +30,15 @@ Build a Swift tool to find an owned Bluetooth device using RSSI. This repo docum
 
 ## Skills & tools
 
-Swift, CoreBluetooth, RSSI
+Python, Bluetooth LE, Signal smoothing, Privacy redaction, Audio synthesis, Simulation
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `findphone.py survey`: every nearby device with reading count, min/max, and spread. Names and addresses are redacted unless `--show-private` is used.
+- `findphone.py hunt`: follows one owned device by exact name. A 7-reading median smoother rejects spikes, the proximity label and click interval come from the smoothed RSSI, and the clicks go silent when the last reading is over 10 s old. `--wav` renders the parking-sensor click track, and `--record` saves a CSV with elapsed time and the strongest reading, containing only the target.
+- `findphone.py map`: the secret mission. It measures three conditions (line of sight, closed door, inside a sofa cushion), repeats the weakest one, and writes `signal-map.md`.
+- `SimRadio`: rssi = tx − 10·n·log10(d) − obstacle loss + Gaussian noise, with dropouts. `BleakRadio`: the real-hardware backend.
+- `test_findphone.py`: 5 tests (redaction, click mapping, median/stale logic, a hunt that gets warmer and records only the target, and the signal map).
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +50,52 @@ Swift, CoreBluetooth, RSSI
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+python findphone.py survey
+python findphone.py hunt --target "Sean's Earbuds" --record hunt.csv --wav hunt.wav
+python findphone.py map --out signal-map.md
+# real hardware (Linux/macOS/Windows with a BLE adapter):
+pip install bleak && python findphone.py survey --radio bleak
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/ab537dfe-bcde-4c54-8796-b29f0e7ae967>
+```bash
+mkdir -p docs && /workspace/nextwork-portfolio/.venv/bin/python findphone.py survey > docs/survey.txt && /workspace/nextwork-portfolio/.venv/bin/python findphone.py hunt --record docs/hunt.csv --wav docs/hunt-clicks.wav | tail -8 && /workspace/nextwork-portfolio/.venv/bin/python findphone.py map --out docs/signal-map.md > /dev/null && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_findphone.py
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Set Up the Mac and Claude Code
-
-- [ ] Confirm that the Mac is ready for Bluetooth scanning.
-- [ ] Install the Apple development tools with Swift 5.9 or later.
-- [ ] Install Claude Code inside an empty findphone folder.
-- [ ] Press Command-Space to open Spotlight.
-- [ ] Type Terminal into the search field.
-- [ ] Press Return to open Terminal.
-- [ ] Check the installed macOS version by running this command:
-- [ ] Find the ProductVersion line in the output.
-
-### Step 2: Make Nearby Bluetooth Signals Visible
-
-- [ ] Build the first survey scanner with Claude Code.
-- [ ] Run the scanner with Bluetooth access enabled.
-- [ ] Move an owned device to expose noisy RSSI readings.
-- [ ] Review each requested file if Claude Code asks for edit permission.
-- [ ] Send this build request to Claude Code:
-- [ ] The Package.swift manifest defines a macOS executable named findphone.
-- [ ] The Finder.swift file owns Bluetooth scanning plus the live survey.
-- [ ] Duplicate discoveries let the same peripheral report new signal readings.
-
-### Step 3: Turn the Scanner into Hunt Mode
-
-- [ ] Add a hunt mode that follows one confirmed owned device.
-- [ ] Find the exact name of your owned target without sharing the unredacted list.
-- [ ] Test the smoothed signal while moving toward the target.
-- [ ] Switch back to the Claude Code session running in your findphone folder.
-- [ ] Ask Claude Code to add hunt mode by pasting this prompt:
-- [ ] The exact target name keeps hunt mode focused on the owned device you choose.
-- [ ] The --owned requirement makes you confirm ownership before the app connects.
-- [ ] The newest seven readings produce the displayed median instead of exposing every jump.
-
-### Step 4: Add Parking-Sensor Sound
-
-- [ ] Add an AudioToolbox clicker to owned-device hunt mode.
-- [ ] Map smoothed signal strength to faster or slower clicks.
-- [ ] Confirm stale readings stop the sound after ten seconds.
-- [ ] Ask Claude Code from earlier to add the sound system by pasting this request:
-- [ ] The new Sound.swift file keeps audio playback separate from Bluetooth scanning.
-- [ ] The Clicker class loads /System/Library/Sounds/Tink.aiff through AudioToolbox.
-- [ ] One-shot timers keep click scheduling independent from the screen refresh.
-- [ ] A reading of -95 dBm produces one click per second.
-
-### Step 5: Redact, Record, and Find the Hidden Device
-
-- [ ] Add a redaction mode that hides unrelated device information.
-- [ ] Complete a timed hunt for an owned device.
-- [ ] Create privacy-safe evidence of the successful hunt.
-- [ ] Switch back to Claude Code in the findphone folder.
-- [ ] Request the final privacy controls by pasting this prompt:
-- [ ] The new --redact flag controls whether identifying Bluetooth details can reach Terminal.
-- [ ] Survey mode replaces every device name with Nearby device.
-- [ ] List mode replaces every paired-device name with Paired device.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+The guide builds a Swift package with Core Bluetooth and AudioToolbox on a Mac. My build machine is headless Linux with no Bluetooth adapter, so I wrote the same features in Python, with a simulator in place of the radio and a WAV file in place of live clicks.
 
 ## What isn't done, and why
 
-It needs physical hardware that isn't attached to my build machine (a headless Linux server). It needs a Mac with Bluetooth (CoreBluetooth/Swift) and a Bluetooth device I own.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+There's no hardware: no Bluetooth adapter, no owned device to hunt, and no Mac, so the guide's Swift/Core Bluetooth app wasn't built and nothing was found in a real room. The guide also has Claude Code write the app, and I wrote it myself. To finish, run `python findphone.py survey --radio bleak` on a machine with Bluetooth and hunt a device you own.
 
 ---
 
 Original project: <https://nextwork.ai/projects/ab537dfe-bcde-4c54-8796-b29f0e7ae967> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth/blob/main/docs/verification.txt):
+
+```text
+$ mkdir -p docs && /workspace/nextwork-portfolio/.venv/bin/python findphone.py survey > docs/survey.txt && /workspace/nextwork-portfolio/.venv/bin/python findphone.py hunt --record docs/hunt.csv --wav docs/hunt-clicks.wav | tail -8 && /workspace/nextwork-portfolio/.venv/bin/python findphone.py map --out docs/signal-map.md > /dev/null && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_findphone.py
+
+t= 23.0s  Sean's Earbuds:  -71.0 dBm  same room        clicks every 0.9 s
+t= 24.0s  Sean's Earbuds:  -68.0 dBm  same room        clicks every 0.806 s
+t= 25.0s  Sean's Earbuds:  -61.0 dBm  close            clicks every 0.585 s
+t= 26.0s  Sean's Earbuds:  -50.0 dBm  very close       clicks every 0.238 s
+t= 27.0s  Sean's Earbuds:  -50.0 dBm  very close       clicks every 0.238 s
+t= 28.0s  Sean's Earbuds:  -49.0 dBm  very close       clicks every 0.206 s
+t= 29.0s  Sean's Earbuds:  -47.0 dBm  very close       clicks every 0.143 s
+strongest reading -47 dBm at t=29.0s; clicks stop when the signal is stale (>10 s)
+.....                                                                    [100%]
+5 passed in 0.23s
+
+[exit code 0]
+```
+

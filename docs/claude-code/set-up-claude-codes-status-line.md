@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Claude Code |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-set-up-claude-codes-status-line](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/1b123e21-a5f0-5730-a342-17d9b54d1a83) |
 
@@ -15,7 +15,7 @@
 *Set up a live Claude Code status line showing model, context, and cost.*
 
 **Category:** Learning › Claude Code  
-**Status:** 🟡 Partially completed. I wrote the status-line script, including color-coded context warnings (secret mission), plus a safe installer. It's tested with fixture JSON in the shape Claude Code sends. It wasn't seen inside a live Claude Code session (needs a Claude account).
+**Status:** ✅ Completed. The status-line script, with color-coded context warnings (secret mission), and a safe installer are built and tested with fixtures. I installed it and saw it live at the bottom of a real interactive Claude Code session (model │ folder │ branch │ ctx % │ cost), and saved the exact JSON Claude Code piped to it as a test fixture.
 
 ## Overview
 
@@ -39,6 +39,8 @@ Claude Code, Node.js, CLI tooling, ANSI colors, Testing with fixtures
 - `install.sh`: backs up and merges into ~/.claude/settings.json.
 - `tests/`: 5 tests with 4 fixtures.
 - `demo.sh`: renders every fixture.
+- `docs/live-statusline-capture.md`: a terminal capture of the status line inside a live Claude Code session.
+- `tests/fixtures/real-session-2.1.335.json`: the real JSON Claude Code 2.1.335 sent to the script, which the verification renders again.
 
 ## Steps (following the NextWork guide)
 
@@ -59,12 +61,12 @@ bash install.sh   # then restart Claude Code
 I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line/blob/main/docs/verification.txt).
 
 ```bash
-node --test tests/*.test.js && bash demo.sh
+node --test tests/*.test.js && bash demo.sh && node statusline.js < tests/fixtures/real-session-2.1.335.json | grep -q 'ctx 1%' && echo 'OK real Claude Code session JSON renders'
 ```
 
-## What isn't done, and why
+## Notes
 
-The guide has Claude Code generate and install the status line in a signed-in session. This was built on a machine without a Claude account, so I wrote the script by hand and tested it with hand-written fixtures. The fixtures follow the documented status-line input fields (`model.display_name`, `workspace.current_dir`, `cost.total_cost_usd`, `context_window`). Field names may differ across Claude Code versions, and the script falls back gracefully.
+**Model substitution:** the guide uses Claude Code with a Claude subscription. I don't have a Claude account, so I ran the real Claude Code CLI (v2.1.335) headlessly and pointed it at a substitute model, either a local Ollama model or a free OpenRouter model, through the Anthropic-compatible API (`ANTHROPIC_BASE_URL`). Claude Code's skills, hooks, settings, and tools behave the same; only the model answering is different. The live capture is in `docs/live-statusline-capture.md`.
 
 ---
 
@@ -75,13 +77,13 @@ Original project: <https://nextwork.ai/projects/1b123e21-a5f0-5730-a342-17d9b54d
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line/blob/main/docs/verification.txt):
 
 ```text
-$ node --test tests/*.test.js && bash demo.sh
+$ node --test tests/*.test.js && bash demo.sh && node statusline.js < tests/fixtures/real-session-2.1.335.json | grep -q 'ctx 1%' && echo 'OK real Claude Code session JSON renders'
 
-✔ low context is green, shows model, folder, cost (1.312949ms)
-✔ medium context is yellow (0.227227ms)
-✔ high context is red with a warning (0.214236ms)
-✔ percent computed from token usage when used_percentage is absent (0.194919ms)
-✔ works as a stdin command and survives junk input (91.524853ms)
+✔ low context is green, shows model, folder, cost (0.951917ms)
+✔ medium context is yellow (0.171479ms)
+✔ high context is red with a warning (0.137692ms)
+✔ percent computed from token usage when used_percentage is absent (0.182963ms)
+✔ works as a stdin command and survives junk input (46.279559ms)
 ℹ tests 5
 ℹ suites 0
 ℹ pass 5
@@ -89,11 +91,13 @@ $ node --test tests/*.test.js && bash demo.sh
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 187.1716
+ℹ duration_ms 108.384565
 tests/fixtures/high.json:    Sonnet │ my-app │ ctx 91% ⚠ consider /compact │ $3.75
 tests/fixtures/low.json:     Opus │ my-app │ ctx 12% │ $0.42
 tests/fixtures/mid.json:     Sonnet │ my-app │ ctx 62% │ $1.20
+tests/fixtures/real-session-2.1.335.json: qwen2.5:3b │ sldemo │ ⎇ feature/statusline-demo │ ctx 1% │ $0.05
 tests/fixtures/tokens.json:  Haiku │ my-app │ ctx 45% │ $0.42
+OK real Claude Code session JSON renders
 
 [exit code 0]
 ```

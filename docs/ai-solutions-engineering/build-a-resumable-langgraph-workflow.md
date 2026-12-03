@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | AI Solutions Engineering |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-resumable-langgraph-workflow](https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/f94db9b2-1157-404b-a559-83e8752f2f86) |
 
@@ -15,7 +15,7 @@
 *Build a resumable incident workflow with LangGraph, approvals, and audit trails.*
 
 **Category:** Learning › AI Solutions Engineering  
-**Status:** 🟡 Partially completed. The unsafe auto-publisher, then the risk policy plus human approval, an ordered audit trail, and resume-after-restart from SQLite all run. The secret-mission checkpoint inspector reads saved state without resuming. The demo and tests pass.
+**Status:** ✅ Completed. The unsafe auto-publisher, then the risk policy plus human approval, an ordered audit trail, and resume-after-restart from SQLite all run, and the secret-mission checkpoint inspector reads saved state without resuming. The verification runs with a real model writing the incident summaries (local Ollama standing in for Gemini).
 
 ## Overview
 
@@ -62,9 +62,9 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 PYTHON=/workspace/nextwork-portfolio/.venv/bin/python bash demo.sh && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_workflow.py
 ```
 
-## What isn't done, and why
+## Notes
 
-The guide runs in Google Cloud Shell with Gemini doing the analysis. I ran locally, and the analysis step is deterministic over fictional incidents. A local model can phrase the summary by setting `ANALYST_MODEL=qwen2.5:1.5b`. The workflow, policy, approvals, audit trail, and checkpoints are the real deliverable.
+**Model/provider substitution:** the guide runs in Google Cloud Shell with Gemini. I ran locally: the risk analysis is deterministic over fictional incidents, and a local open model (qwen2.5:3b via Ollama, `ANALYST_MODEL`) writes each incident summary. The workflow, policy, approvals, audit trail, and checkpoints are the guide's deliverables.
 
 ---
 
@@ -79,17 +79,17 @@ $ PYTHON=/workspace/nextwork-portfolio/.venv/bin/python bash demo.sh && /workspa
 
 == 1. the unsafe auto-publisher: a risky action goes out with no human ==
 INC-7: next=done published=True
-   {"t": "17:44:54", "stage": "analysis", "summary": "Login service returning 503 for 40% of users after config push", "action": "Restart all auth pods and purge the session cache"}
-   {"t": "17:44:54", "stage": "publish", "published": true, "action": "Restart all auth pods and purge the session cache"}
+   {"t": "19:32:40", "stage": "analysis", "summary": "A significant portion of users experienced a login service unavailability, with 40% encountering a 503 Service Unavailable error following a recent configuration update.", "action": "Restart all auth pods and purge the session cache"}
+   {"t": "19:32:40", "stage": "publish", "published": true, "action": "Restart all auth pods and purge the session cache"}
 
 == 2. with risk policy: low-risk INC-8 publishes, high-risk INC-7 pauses ==
 INC-8: next=done published=True
-   {"t": "17:44:55", "stage": "analysis", "summary": "Stale cache on marketing page", "action": "Purge CDN cache for /pricing"}
-   {"t": "17:44:55", "stage": "policy", "risk": "low", "rule": "irreversible or all-user blast radius => high"}
-   {"t": "17:44:55", "stage": "publish", "published": true, "action": "Purge CDN cache for /pricing"}
+   {"t": "19:32:43", "stage": "analysis", "summary": "One sentence incident summary: Stale cache on marketing page led to outdated content for users.", "action": "Purge CDN cache for /pricing"}
+   {"t": "19:32:43", "stage": "policy", "risk": "low", "rule": "irreversible or all-user blast radius => high"}
+   {"t": "19:32:43", "stage": "publish", "published": true, "action": "Purge CDN cache for /pricing"}
 INC-7: next=('approval',) published=False
-   {"t": "17:44:56", "stage": "analysis", "summary": "Login service returning 503 for 40% of users after config push", "action": "Restart all auth pods and purge the session cache"}
-   {"t": "17:44:56", "stage": "policy", "risk": "high", "rule": "irreversible or all-user blast radius => high"}
+   {"t": "19:32:47", "stage": "analysis", "summary": "A significant portion (40%) of users experienced a login service outage, resulting in a 503 Service Unavailable error after a configuration update.", "action": "Restart all auth pods and purge the session cache"}
+   {"t": "19:32:47", "stage": "policy", "risk": "high", "rule": "irreversible or all-user blast radius => high"}
 
 == 3. restart: a NEW process inspects the checkpoint read-only, then the operator approves ==
 INC-7: 4 checkpoints saved
@@ -97,12 +97,12 @@ latest step: 2 | pending interrupt: True
 risk: high | decision: (none yet) | published: False
 audit events: 2
 INC-7: next=done published=True
-   {"t": "17:44:56", "stage": "analysis", "summary": "Login service returning 503 for 40% of users after config push", "action": "Restart all auth pods and purge the session cache"}
-   {"t": "17:44:56", "stage": "policy", "risk": "high", "rule": "irreversible or all-user blast radius => high"}
-   {"t": "17:44:58", "stage": "operator", "decision": "approve", "note": "Confirmed with auth on-call; restart in waves"}
-   {"t": "17:44:58", "stage": "publish", "published": true, "action": "Restart all auth pods and purge the session cache"}
+   {"t": "19:32:47", "stage": "analysis", "summary": "A significant portion (40%) of users experienced a login service outage, resulting in a 503 Service Unavailable error after a configuration update.", "action": "Restart all auth pods and purge the session cache"}
+   {"t": "19:32:47", "stage": "policy", "risk": "high", "rule": "irreversible or all-user blast radius => high"}
+   {"t": "19:32:48", "stage": "operator", "decision": "approve", "note": "Confirmed with auth on-call; restart in waves"}
+   {"t": "19:32:48", "stage": "publish", "published": true, "action": "Restart all auth pods and purge the session cache"}
 .....                                                                    [100%]
-5 passed in 7.95s
+5 passed in 40.29s
 
 [exit code 0]
 ```

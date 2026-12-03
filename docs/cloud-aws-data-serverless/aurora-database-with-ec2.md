@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Data & Serverless |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-aurora-database-with-ec2](https://github.com/SFitz911/nextwork-aurora-database-with-ec2) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/cee72c3a-f285-55a6-8217-3cee4023a3bf) |
 
@@ -15,7 +15,7 @@
 *Create an Amazon Aurora DB and connect it with Amazon EC2!*
 
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** 🟡 Partially completed. I wrote the Aurora MySQL cluster, writer instance, EC2 client, and SG-to-SG access as Terraform and verified them on a local AWS mock. I tested the EC2-to-database connection with real MySQL 8 containers on a private Docker network. Real Aurora wasn't created (it's paid).
+**Status:** ✅ Completed. Created an Aurora MySQL 3 cluster (db.t3.medium writer) and an EC2 client on real AWS. From the instance I connected to the writer endpoint, created the EMPLOYEES table, and inserted and read rows. The database security group only admits 3306 from the EC2 security group. Everything was torn down with no final snapshot.
 
 ## Overview
 
@@ -63,9 +63,63 @@ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspac
 
 - The guide hard-codes the DB password in `dbinfo.inc`. Here it's a sensitive Terraform variable (local default only), and the local test generates a throwaway password. In production, use AWS Secrets Manager.
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-aurora-database-with-ec2` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails. To get onto the instances I used EC2 Instance Connect with a throwaway SSH key that is only valid for 60 seconds. No key pairs were created in AWS and no keys were saved. The master password was random for each run, passed to Terraform as an environment variable, piped to the instance over SSH stdin, and never printed or committed.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-aurora-database-with-ec2/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 3 CHECKS PASSED
+$ ./real-extra.sh
+--- Aurora cluster
+aurora-mysql	8.0.mysql_aurora.3.10.3	available	nextwork-aurora.cluster-c8bsm2aio8m7.us-east-1.rds.amazonaws.com
+db.t3.medium	available	False
+mysql  Ver 15.1 Distrib 10.5.29-MariaDB, for Linux (x86_64) using  EditLine wrapper
+--- from EC2: connect to nextwork-aurora.cluster-c8bsm2aio8m7.us-east-1.rds.amazonaws.com, create the table, insert + read rows
++----------------------+
+| aurora_mysql_version |
++----------------------+
+| 8.0.42               |
++----------------------+
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sample             |
+| sys                |
++--------------------+
++----+--------------+-----------+
+| ID | NAME         | ADDRESS   |
++----+--------------+-----------+
+|  1 | Ada Lovelace | London    |
+|  2 | Grace Hopper | Arlington |
++----+--------------+-----------+
+```
+
+### Teardown
+
+Resources were up from 20:18 to 20:31 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 20:24 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var ami_id=ami-000d209a4fc9822c4 -var project_tag=nextwork-aurora-database-with-ec2
+Destroy complete! Resources: 5 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-aurora-database-with-ec2
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-aurora-database-with-ec2 (should be empty)
+=== teardown verified 20:31 CST ===
+$ aws rds describe-db-clusters / describe-db-instances  (after teardown: no output = nothing left)
+```
+
+### Cost
+
+Estimated cost of the real run: **about $0.03 (db.t3.medium Aurora writer for about 13 minutes plus a t2.micro)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-recover-iphone-photos-with-claude-code](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/970ea045-830e-4311-8f7b-af23ff830fd9) |
 
@@ -15,11 +15,11 @@
 *Build a safe local tool to recover, audit, and browse iPhone backup media.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs physical hardware; my personal data; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The full recovery tool is built and tested: it previews camera-roll paths from a copy of Manifest.db, recovers media into year folders with date-based names, writes a CSV audit of every outcome, and builds a local gallery plus a one-year gallery from the audit without copying media again (secret mission). It ran against a synthetic backup with the real on-disk layout, not a real iPhone backup.
 
 ## Overview
 
-Build a safe local tool to recover, audit, and browse iPhone backup media. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+A local iPhone backup hides photos behind hashed file names. `Manifest.db` is the index that maps each hash back to a path like `Media/DCIM/100APPLE/IMG_0001.JPG`. This tool reads a **copy** of that index, never writes to the backup, and turns the camera roll back into dated folders you can browse.
 
 **The guide's goals:**
 
@@ -30,12 +30,15 @@ Build a safe local tool to recover, audit, and browse iPhone backup media. This 
 
 ## Skills & tools
 
-iOS backups, Data recovery, Privacy
+Python, SQLite, iOS backup format, EXIF, Read-only forensics, Static HTML gallery
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `make_sample_backup.py`: builds a synthetic backup with the real layout: `Manifest.db`, `<first-2-hex>/<sha1>` files, plists, generated JPEGs with EXIF dates, a PNG, MOV/MP4/HEIC stubs, one missing file, and non-camera rows that must be ignored.
+- `recover.py preview`: copies Manifest.db to a temp folder and lists camera-roll media, marking missing files.
+- `recover.py recover`: copies media to `recovery-output/<year>/<YYYY-MM-DD_HHMMSS>_<name>`, using EXIF date, then the Manifest date, then the file time. It writes `audit.csv` (recovered/missing, date source, SHA-256), builds `gallery.html`, and proves the backup is hash-identical afterwards.
+- `recover.py gallery --year 2021`: the secret-mission one-year gallery, built from audit.csv with no media copied.
+- `test_recover.py`: end-to-end tests, including refusing an encrypted backup.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +50,59 @@ iOS backups, Data recovery, Privacy
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+pip install pillow
+python make_sample_backup.py sample-backup/DEMO        # or point at your own backup folder
+python recover.py preview sample-backup/DEMO
+python recover.py recover sample-backup/DEMO --out recovery-output
+python recover.py gallery --year 2021 --out recovery-output
+python -m http.server 8000 --bind 127.0.0.1 --directory recovery-output
+```
+On macOS, real backups live in `~/Library/Application Support/MobileSync/Backup/`.
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/970ea045-830e-4311-8f7b-af23ff830fd9>
+```bash
+rm -rf demo && /workspace/nextwork-portfolio/.venv/bin/python make_sample_backup.py demo/backup && /workspace/nextwork-portfolio/.venv/bin/python recover.py preview demo/backup && /workspace/nextwork-portfolio/.venv/bin/python recover.py recover demo/backup --out demo/recovery-output && /workspace/nextwork-portfolio/.venv/bin/python recover.py gallery --year 2021 --out demo/recovery-output && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_recover.py && rm -rf demo
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Set Up the Recovery Toolkit
-
-- [ ] Verify your existing Claude Code access plus a supported browser.
-- [ ] Install the pinned Python and ExifTool versions.
-- [ ] Install the pinned backup reader plus verify the complete toolkit.
-- [ ] Verify Claude Code by running this command:
-- [ ] Press Cmd+Space to open Spotlight.
-- [ ] Type Safari into the search field.
-- [ ] Press Enter to open Safari.
-- [ ] Press the Windows key to open Windows search.
-
-### Step 2: Find Your iPhone Backup
-
-- [ ] Locate the documented backup folder on your computer.
-- [ ] Select one authorized backup candidate without changing it.
-- [ ] Confirm that the candidate has the files required for recovery.
-- [ ] Press Cmd+Space to open Spotlight search.
-- [ ] Type Finder and press Enter to open Finder.
-- [ ] Click Go in the menu bar.
-- [ ] Select Go to Folder.
-- [ ] Enter ~/Library/Application Support/MobileSync/Backup/.
-
-### Step 3: Preview the Camera Roll Index
-
-- [ ] Create the iphone-recovery project with Claude Code.
-- [ ] Install the pinned project requirement from requirements.txt.
-- [ ] Preview camera-roll paths through a copied Manifest.db index.
-- [ ] Use your computer's file manager to create an empty folder named iphone-recovery on your Desktop.
-- [ ] Use the file manager's folder context menu to open a terminal inside iphone-recovery.
-- [ ] Start Claude Code in the current folder by running this command:
-- [ ] Ask Claude Code to create requirements.txt and recover.py from the project's Complete Code.
-- [ ] Tell Claude Code to preserve the exact dependency version and every safety check from the Complete Code.
-
-### Step 4: Recover and Audit Your Media
-
-- [ ] Confirm the recovery script preserves its read-only boundaries.
-- [ ] Recover supported camera-roll files into dated year folders.
-- [ ] Audit the recovery report against several recovered files.
-- [ ] Switch back to the Claude Code session from earlier.
-- [ ] Ask Claude Code to review recover.py without editing it.
-- [ ] Ask it to confirm that only recovery-output/working_index/Manifest.db is queried.
-- [ ] Ask it to confirm that source media is only read.
-- [ ] Ask it to confirm that every write stays below recovery-output.
-
-### Step 5: Browse the Recovery Gallery
-
-- [ ] Start a local-only server for the recovery gallery.
-- [ ] Inspect recovered media in your browser.
-- [ ] Verify the gallery summary against the CSV audit report.
-- [ ] Switch back to the terminal in your iphone-recovery folder from earlier.
-- [ ] Start the local gallery server by running this command:
-- [ ] The --bind 127.0.0.1 option limits the server to your computer.
-- [ ] The --directory recovery-output option serves the generated gallery and recovered media.
-- [ ] The 8000 value selects the local port used by the gallery address.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+Browsers can't show HEIC or most MOV files, so the gallery shows a labelled placeholder for those and the audit notes it. The guide pins ExifTool and the `ios-backup-browser` package; I read EXIF with Pillow and the index with Python's sqlite3 instead.
 
 ## What isn't done, and why
 
-It works on my own personal data and accounts, which I keep out of a public learning portfolio. It needs a real iPhone backup.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+Two things are missing. First, real hardware and data: I have no iPhone or real backup on my build machine, and a real backup is personal data I keep out of a public repo, so everything ran against a synthetic backup with the same structure. Second, the guide has Claude Code generate `recover.py` in a live session, and here I wrote it myself. To finish, run `recover.py` on your own unencrypted backup.
 
 ---
 
 Original project: <https://nextwork.ai/projects/970ea045-830e-4311-8f7b-af23ff830fd9> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code/blob/main/docs/verification.txt):
+
+```text
+$ rm -rf demo && /workspace/nextwork-portfolio/.venv/bin/python make_sample_backup.py demo/backup && /workspace/nextwork-portfolio/.venv/bin/python recover.py preview demo/backup && /workspace/nextwork-portfolio/.venv/bin/python recover.py recover demo/backup --out demo/recovery-output && /workspace/nextwork-portfolio/.venv/bin/python recover.py gallery --year 2021 --out demo/recovery-output && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_recover.py && rm -rf demo
+
+synthetic backup at demo/backup: 8 camera-roll rows (1 missing file), 2 non-camera rows, 1 directory row
+present  Media/DCIM/100APPLE/IMG_0001.JPG
+present  Media/DCIM/100APPLE/IMG_0002.JPG
+present  Media/DCIM/100APPLE/IMG_0003.JPG
+present  Media/DCIM/101APPLE/IMG_0104.PNG
+present  Media/DCIM/101APPLE/IMG_0105.MOV
+present  Media/DCIM/101APPLE/IMG_0106.HEIC
+MISSING  Media/DCIM/101APPLE/IMG_0107.JPG
+present  Media/DCIM/102APPLE/IMG_0201.MP4
+8 camera-roll media rows (index read from a temporary copy of Manifest.db)
+examined 8: recovered 7, missing 1; audit.csv + demo/recovery-output/gallery.html; original backup unchanged (11 files hash-identical)
+serve locally: python -m http.server 8000 --bind 127.0.0.1 --directory demo/recovery-output
+wrote demo/recovery-output/gallery-2021.html (2 items, no media copied)
+..                                                                       [100%]
+2 passed in 1.01s
+
+[exit code 0]
+```
+

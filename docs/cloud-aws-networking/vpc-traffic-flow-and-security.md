@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Networking |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-vpc-traffic-flow-and-security](https://github.com/SFitz911/nextwork-vpc-traffic-flow-and-security) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/fe5ed473-5874-57e1-a58f-d9b3d652330c) |
 
@@ -15,7 +15,7 @@
 *Let's continue building our Amazon VPC!*
 
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** 🟡 Partially completed. I wrote the route table, security group, and network ACL as Terraform and applied them to a local AWS mock, where the checks passed. Not deployed to real AWS.
+**Status:** ✅ Completed. Deployed for real on AWS: the public route table (0.0.0.0/0 → IGW), the web security group (HTTP 80) and a custom network ACL. 8/8 checks passed against the live account, then everything was torn down.
 
 ## Overview
 
@@ -72,9 +72,34 @@ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspac
 - **Security groups vs NACLs:** SGs are stateful, allow-only, and attach to ENIs. NACLs are stateless, ordered allow/deny rules, and attach to subnets.
 - A custom NACL denies everything by default. The console wizard adds allow-all rules, and I mirrored that here.
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-vpc-traffic-flow-and-security` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-vpc-traffic-flow-and-security/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 8 CHECKS PASSED
+```
+
+### Teardown
+
+Resources were up from 19:19 to 19:20 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 19:20 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-vpc-traffic-flow-and-security
+Destroy complete! Resources: 7 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-vpc-traffic-flow-and-security
+```
+
+### Cost
+
+Estimated cost of the real run: **$0.00 (route tables, security groups and NACLs are free)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

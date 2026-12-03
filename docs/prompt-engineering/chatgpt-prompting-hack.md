@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Prompt Engineering |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-chatgpt-prompting-hack](https://github.com/SFitz911/nextwork-chatgpt-prompting-hack) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/5af15a1f-39bc-4e78-a881-bd5576183eeb) |
 
@@ -15,7 +15,7 @@
 *Master prompt engineering to get better ChatGPT results every time.*
 
 **Category:** Learning › Prompt Engineering  
-**Status:** 🟡 Partially completed. The GOCB framework template, a before/after comparison, and the meta-prompting template all ran on a local model (outputs saved). The secret mission (a macOS keyboard shortcut) isn't done.
+**Status:** ✅ Completed. The GOCB framework template, a before/after comparison, and the meta-prompting template all ran on a local model (outputs saved). For the secret mission, the meta-prompt is now a hotkey: typing `;meta` anywhere expands it into the full template, and `;final` expands the follow-up. I tested it live with the real espanso text expander typing into a terminal, and built a macOS Text Replacements file from the same source.
 
 ## Overview
 
@@ -38,6 +38,9 @@ Prompt engineering, GOCB framework, Meta-prompting, Ollama
 - `TEMPLATES.md`: reusable copy-paste templates.
 - `run_prompts.py`: runs every prompt (including multi-turn follow-ups) on a local model.
 - `outputs/`: the real responses from the verification run.
+- `hotkey/espanso/match/meta-prompt.yml`: the `;meta` and `;final` expansions for espanso (cross-platform: macOS, Linux, Windows).
+- `hotkey/make_macos_plist.py` → `hotkey/macos/Text Substitutions.plist`: the same expansions in macOS's native Text Replacements format (drag it into System Settings → Keyboard → Text Replacements).
+- `hotkey/live_test.sh` + `hotkey/docs/hotkey-live-test.txt`: a live test. On a private X display, the real espanso daemon runs with these matches, xdotool types `;meta` and `;final` into a terminal, and the terminal receives the expanded templates.
 
 ## Steps (following the NextWork guide)
 
@@ -53,17 +56,22 @@ python run_prompts.py        # writes outputs/*.md
 ```
 To use the prompts with ChatGPT/Claude, paste the files from `prompts/` (turns are separated by `---FOLLOWUP---`).
 
+```bash
+# Linux/macOS/Windows with espanso: copy hotkey/espanso/match/meta-prompt.yml into $(espanso path config)/match/
+# macOS built-in: python3 hotkey/make_macos_plist.py, then drag hotkey/macos/Text Substitutions.plist into Text Replacements
+```
+
 ## Verification
 
 I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-chatgpt-prompting-hack/blob/main/docs/verification.txt).
 
 ```bash
-rm -rf outputs &&  PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python run_prompts.py && python3 check_outputs.py Goal
+rm -rf outputs &&  PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python run_prompts.py && python3 check_outputs.py Goal && python3 hotkey/make_macos_plist.py && python3 -c "import plistlib;d=plistlib.load(open('hotkey/macos/Text Substitutions.plist','rb'));assert [x['shortcut'] for x in d]==[';meta',';final'];print('OK plist')" && grep -q 'HOTKEY OK' hotkey/docs/hotkey-live-test.txt
 ```
 
-## What isn't done, and why
+## Notes
 
-The guide runs these prompts in ChatGPT (a signed-in account). I didn't use an account, so every prompt ran on a small local model (qwen2.5:1.5b via Ollama). The prompts and techniques are the deliverable, and the outputs are real but weaker than a frontier model's. The secret mission needs macOS Shortcuts.
+**Platform substitution (secret mission):** the guide uses macOS's built-in text replacement. My build machine is Linux, so I proved the hotkey with espanso, which works the same way (type a short keyword anywhere and it expands), and generated the macOS import file from the same match list so it's one drag-and-drop on a Mac. The model substitution (local model for ChatGPT) is unchanged from before.
 
 ---
 
@@ -74,15 +82,17 @@ Original project: <https://nextwork.ai/projects/5af15a1f-39bc-4e78-a881-bd557618
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-chatgpt-prompting-hack/blob/main/docs/verification.txt):
 
 ```text
-$ rm -rf outputs &&  PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python run_prompts.py && python3 check_outputs.py Goal
+$ rm -rf outputs &&  PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python run_prompts.py && python3 check_outputs.py Goal && python3 hotkey/make_macos_plist.py && python3 -c "import plistlib;d=plistlib.load(open('hotkey/macos/Text Substitutions.plist','rb'));assert [x['shortcut'] for x in d]==[';meta',';final'];print('OK plist')" && grep -q 'HOTKEY OK' hotkey/docs/hotkey-live-test.txt
 
 wrote outputs/1-vague.md (1 turn(s))
 wrote outputs/2-structured-gocb.md (1 turn(s))
 wrote outputs/3-meta-prompt.md (2 turn(s))
-OK 1-vague.md: 306 words
-OK 2-structured-gocb.md: 249 words
-OK 3-meta-prompt.md: 459 words
+OK 1-vague.md: 308 words
+OK 2-structured-gocb.md: 219 words
+OK 3-meta-prompt.md: 434 words
 OK some output mentions 'Goal': 1-vague.md
+wrote /workspace/nextwork-portfolio/learning/prompt-engineering/chatgpt-prompting-hack/hotkey/macos/Text Substitutions.plist with 2 replacements: ;meta, ;final
+OK plist
 
 [exit code 0]
 ```

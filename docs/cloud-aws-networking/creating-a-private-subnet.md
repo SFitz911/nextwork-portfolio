@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Networking |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-creating-a-private-subnet](https://github.com/SFitz911/nextwork-creating-a-private-subnet) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/4e96e29d-98b8-551e-ae93-da39c36e30fd) |
 
@@ -15,7 +15,7 @@
 *Let's set up a private section in your VPC!*
 
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** 🟡 Partially completed. I wrote the private subnet, private route table, and restrictive NACL as Terraform and applied them to a local AWS mock, where the checks passed. Not deployed to real AWS.
+**Status:** ✅ Completed. Deployed for real on AWS: a private subnet with its own route table (no internet route) and a NACL that only admits the public subnet. 11/11 checks passed against the live account, then everything was torn down.
 
 ## Overview
 
@@ -67,9 +67,34 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
 ```
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-creating-a-private-subnet` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-creating-a-private-subnet/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 11 CHECKS PASSED
+```
+
+### Teardown
+
+Resources were up from 19:21 to 19:22 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 19:22 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-creating-a-private-subnet
+Destroy complete! Resources: 11 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-creating-a-private-subnet
+```
+
+### Cost
+
+Estimated cost of the real run: **$0.00 (networking objects only, no hourly resources)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

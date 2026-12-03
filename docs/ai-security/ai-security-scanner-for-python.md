@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | AI Security |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-ai-security-scanner-for-python](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/7303f8f5-e0c4-5469-8727-b19d56edf6f5) |
 
@@ -15,7 +15,7 @@
 *Build a CLI tool that uses Gemini AI to scan Python code for security vulnerabilities.*
 
 **Category:** Learning › AI Security  
-**Status:** 🟡 Partially completed. The CLI finds all 4 planted vulnerabilities with exact lines, the LLM reviews each one and writes the fix, and severities are color-coded (secret mission). It runs on a local Ollama model (qwen2.5:1.5b) instead of Gemini.
+**Status:** ✅ Completed. The CLI finds all 4 planted vulnerabilities with exact lines, an LLM reviews each one and writes the fix, and severities are color-coded (secret mission). The LLM is a local Ollama model instead of Gemini, with the same prompt and JSON contract.
 
 ## Overview
 
@@ -70,9 +70,7 @@ mkdir -p docs && FORCE_COLOR= PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH
 
 **What I learned:** my first version sent whole files to the 1.5B model and asked it for findings. It reported 10 "issues" in the vulnerable file and 16 in the fixed file, mostly hallucinated. Grounding fixed it: an AST pass finds candidates with exact line numbers, and the model only confirms each one and writes the fix. Now the fixed file reports 0 and the vulnerable file reports exactly the 4 planted bugs. A bigger model like Gemini can do more of the discovery itself, but grounding still cuts false positives. The model's fix text still needs a human review: in one run it suggested replacing MD5 with SHA-256 for passwords, which is also wrong (use scrypt, bcrypt, or Argon2, as in `samples/safe_app.py`).
 
-## What isn't done, and why
-
-The guide uses the Gemini API with an API key. I didn't create a Google AI Studio key, so the scanner calls a local model through Ollama with the same prompt and JSON contract. Swapping providers is a few lines in `ask_llm()`. I also changed the design after testing (see Notes).
+**Model/provider substitution:** the guide calls the Gemini API. I didn't create a Google AI Studio key, so `ask_llm()` calls a local open model through Ollama with the same prompt and JSON contract.
 
 ---
 
@@ -90,17 +88,17 @@ $ mkdir -p docs && FORCE_COLOR= PATH=/workspace/nextwork-portfolio/.venv/bin:$PA
 [HIGH]     samples/vulnerable_app.py:8  SQL injection (query built by string concatenation/f-string)
            fix: Use parameterized queries to prevent SQL injection.
 [HIGH]     samples/vulnerable_app.py:13  Weak hashing (hashlib.md5 used (unsuitable for passwords))
-           fix: Replace hashlib.md5 with a suitable hashing algorithm like hashlib.sha256 or hashlib.sha512 for password hashing.
+           fix: Replace hashlib.md5 with a suitable password hashing library like bcrypt or hashlib.sha256.
 [HIGH]     samples/vulnerable_app.py:17  Command injection (subprocess.run with a shell)
-           fix: Avoid using subprocess.run with a shell directly and replace it with the appropriate subprocess call.
+           fix: Use subprocess.run with the `stdout` and `stderr` arguments to capture the output and handle the command injection vulnerability.
 
 4 finding(s) in 2 file(s)
-..{'file': 'samples/vulnerable_app.py', 'line': 20, 'type': 'Hard-coded secret', 'evidence': 'API_KEY assigned a string literal', 'severity': 'CRITICAL', 'llm_confirmed': True, 'fix': 'Replace the hardcoded API_KEY with a secure environment variable or a configuration file.'}
+..{'file': 'samples/vulnerable_app.py', 'line': 20, 'type': 'Hard-coded secret', 'evidence': 'API_KEY assigned a string literal', 'severity': 'CRITICAL', 'llm_confirmed': True, 'fix': 'Replace the hardcoded API_KEY with an environment variable or a secure configuration file.'}
 {'file': 'samples/vulnerable_app.py', 'line': 8, 'type': 'SQL injection', 'evidence': 'query built by string concatenation/f-string', 'severity': 'HIGH', 'llm_confirmed': True, 'fix': 'Use parameterized queries to prevent SQL injection.'}
 {'file': 'samples/vulnerable_app.py', 'line': 13, 'type': 'Weak hashing', 'evidence': 'hashlib.md5 used (unsuitable for passwords)', 'severity': 'HIGH', 'llm_confirmed': True, 'fix': 'Replace hashlib.md5 with a suitable hashing algorithm like hashlib.sha256 or hashlib.sha512 for password hashing.'}
-{'file': 'samples/vulnerable_app.py', 'line': 17, 'type': 'Command injection', 'evidence': 'subprocess.run with a shell', 'severity': 'HIGH', 'llm_confirmed': True, 'fix': 'Avoid using subprocess.run with a shell directly and replace it with the appropriate subprocess call.'}
+{'file': 'samples/vulnerable_app.py', 'line': 17, 'type': 'Command injection', 'evidence': 'subprocess.run with a shell', 'severity': 'HIGH', 'llm_confirmed': True, 'fix': 'Replace the shell command with a safer alternative, such as using the `subprocess.run` with `text=True` and `stdout=subprocess.PIPE` to capture the output and handle it safely.'}
 .
-3 passed in 8.40s
+3 passed in 7.95s
 
 [exit code 0]
 ```

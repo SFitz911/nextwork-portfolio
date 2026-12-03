@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Data & Serverless |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-query-data-with-dynamodb](https://github.com/SFitz911/nextwork-query-data-with-dynamodb) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/0001cf4c-8256-52ae-b09c-6e99ed36462f) |
 
@@ -15,7 +15,7 @@
 *Let's supercharge our DynamoDB skills with queries!*
 
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** 🟡 Partially completed. I wrote the tables as Terraform and applied them to a local AWS mock. Then I loaded data, ran GetItem, Query, GSI, and filter queries, and a two-table transaction including a rollback case, and the checks passed. Not deployed to real AWS.
+**Status:** ✅ Completed. On real DynamoDB I ran GetItem with a projection, partition-key queries, a GSI query, a FilterExpression, and a transaction, including a failed condition that cancels the whole transaction. 12/12 checks passed, then everything was torn down.
 
 ## Overview
 
@@ -64,9 +64,75 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
 ```
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-query-data-with-dynamodb` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-query-data-with-dynamodb/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 12 CHECKS PASSED
+$ ./real-extra.sh
+{
+    "UnprocessedItems": {}
+}
+{
+    "UnprocessedItems": {}
+}
+{
+    "UnprocessedItems": {}
+}
+{
+    "UnprocessedItems": {}
+}
+{
+    "Item": {
+        "Title": {
+            "S": "Build a Virtual Private Cloud"
+        "Price": {
+            "N": "0"
+        "ContentType": {
+            "S": "Project"
+        "Services": {
+            "SS": [
+                "Amazon VPC"
+        "Published": {
+            "BOOL": true
+        "Id": {
+            "N": "1"
+        "Difficulty": {
+            "S": "Easy peasy"
+}
+--- item counts per table
+ContentCatalog: 5 items
+Forum: 2 items
+Post: 3 items
+Comment: 4 items
+--- query: all comments on one post (partition-key query)
+2026-11-20T10:05:00Z	Query when you know the partition key.	User B
+2026-11-20T11:00:00Z	Scan reads the whole table, avoid it.	User C
+```
+
+### Teardown
+
+Resources were up from 20:06 to 20:08 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 20:07 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-query-data-with-dynamodb
+Destroy complete! Resources: 4 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-query-data-with-dynamodb
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-query-data-with-dynamodb (should be empty)
+=== teardown verified 20:08 CST ===
+```
+
+### Cost
+
+Estimated cost of the real run: **$0.00 (on-demand tables, inside the always-free tier)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

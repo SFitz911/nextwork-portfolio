@@ -4,9 +4,9 @@
   "generated": "2026-12-02",
   "counts": {
     "total": 131,
-    "completed": 12,
-    "partial": 48,
-    "documented": 71
+    "completed": 55,
+    "partial": 16,
+    "documented": 60
   },
   "categories": [
     {
@@ -44,8 +44,8 @@
           "url": "https://nextwork.ai/projects/4b773c49-8a82-5db1-8464-78eaa8077b10",
           "category": "ai-agents-mcp",
           "category_name": "AI Agents & MCP",
-          "status": "partial",
-          "status_note": "Natural-language prompts created and inspected a PostgreSQL container through the Docker MCP server, Adminer shows the database in a browser, and the secret mission (logs by prompt) is done. Cursor isn't used: a small local model (Ollama) plays Cursor's role as the MCP client.",
+          "status": "completed",
+          "status_note": "Natural-language prompts created and inspected a PostgreSQL container through the Docker MCP server, Adminer shows the database in a browser, and the secret mission (logs by prompt) is done. The MCP client is my own small client driven by a local model, standing in for Cursor's agent.",
           "repo": "nextwork-create-a-docker-container-using-cursor",
           "repo_url": "https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor"
         },
@@ -110,8 +110,8 @@
           "url": "https://nextwork.ai/projects/5bae2568-dd25-5e78-80f4-66a02afac9ca",
           "category": "claude-code",
           "category_name": "Claude Code",
-          "status": "partial",
-          "status_note": "I wrote both skills (`smart-commit`, `changelog`) with frontmatter, helper scripts, and the commit → changelog pipeline, plus the PostToolUse format hook (secret mission). A test runs the scripts and hook in a throwaway git repo. The skills weren't triggered inside Claude Code (needs a Claude account).",
+          "status": "completed",
+          "status_note": "Both skills (`smart-commit`, `changelog`), their helper scripts, the commit → changelog pipeline, and the PostToolUse format hook (secret mission) are built and tested. In a live Claude Code session, typing `/smart-commit` loaded the skill, made a Conventional Commit, then chained into the changelog skill and committed CHANGELOG.md.",
           "repo": "nextwork-claude-code-skills-basics",
           "repo_url": "https://github.com/SFitz911/nextwork-claude-code-skills-basics"
         },
@@ -122,8 +122,8 @@
           "url": "https://nextwork.ai/projects/1b123e21-a5f0-5730-a342-17d9b54d1a83",
           "category": "claude-code",
           "category_name": "Claude Code",
-          "status": "partial",
-          "status_note": "I wrote the status-line script, including color-coded context warnings (secret mission), plus a safe installer. It's tested with fixture JSON in the shape Claude Code sends. It wasn't seen inside a live Claude Code session (needs a Claude account).",
+          "status": "completed",
+          "status_note": "The status-line script, with color-coded context warnings (secret mission), and a safe installer are built and tested with fixtures. I installed it and saw it live at the bottom of a real interactive Claude Code session (model │ folder │ branch │ ctx % │ cost), and saved the exact JSON Claude Code piped to it as a test fixture.",
           "repo": "nextwork-set-up-claude-codes-status-line",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line"
         },
@@ -158,8 +158,8 @@
           "url": "https://nextwork.ai/projects/01245ecc-5a80-4387-a558-e58deb819405",
           "category": "claude-code",
           "category_name": "Claude Code",
-          "status": "documented",
-          "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "completed",
+          "status_note": "I installed Matt Pocock's grilling skills into the Team Tasks starter repo and ran `/grill-me` on the notifications request, steering it with my answers. `/grill-with-docs` then wrote a CONTEXT.md glossary (Notification, Important Event, Recipient, Actor, Mention, Unread/Read). For the secret mission, a fresh session with no history rebuilt the model from CONTEXT.md and wrote an 8-step implementation plan in the same terms.",
           "repo": "nextwork-improve-ai-answers-with-grill-me",
           "repo_url": "https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me"
         },
@@ -326,8 +326,8 @@
           "url": "https://nextwork.ai/projects/354625dc-f56c-4fd5-a225-b577c8b19422",
           "category": "ai-solutions-engineering",
           "category_name": "AI Solutions Engineering",
-          "status": "partial",
-          "status_note": "I drew the C4 diagram first (Mermaid, renders on GitHub). The FastAPI `/ask` path goes through the orchestrator to the provider, an architecture contract test rejects code that drifts from the diagram, and GitHub Actions CI runs it. The secret-mission `/ask-architecture` endpoint works too. Gemini isn't called (no API key).",
+          "status": "completed",
+          "status_note": "The C4 diagram (Mermaid), the FastAPI `/ask` path through the orchestrator to the provider, the architecture contract test, GitHub Actions CI, and the secret-mission `/ask-architecture` endpoint are all built, and the verification answers through a real model (local Ollama standing in for Gemini).",
           "repo": "nextwork-first-steps-in-ai-solutions-engineering",
           "repo_url": "https://github.com/SFitz911/nextwork-first-steps-in-ai-solutions-engineering"
         },
@@ -338,8 +338,8 @@
           "url": "https://nextwork.ai/projects/8f437714-0223-4f44-8b12-5b717b58a3d8",
           "category": "ai-solutions-engineering",
           "category_name": "AI Solutions Engineering",
-          "status": "partial",
-          "status_note": "The guarded triage API (urgent escalation, human overrides, provider fallback), a two-tier eval suite, and a GitHub Actions merge gate are built. The evals take known policy failures from 3 (baseline) to 0 and pass the model-downgrade and outage scenarios. Model answers are recorded, not live Gemini.",
+          "status": "completed",
+          "status_note": "The guarded triage API (urgent escalation, human overrides, provider fallback), a two-tier eval suite, and a GitHub Actions merge gate are built. The evals take known policy failures from 3 (baseline) to 0 and pass the model-downgrade and outage scenarios. A live tier runs the same policy check on a real model (local Ollama standing in for Gemini): the raw model has 3 policy failures and the guarded service has 0. The secret mission is done: a failed gate opens a GitHub Issue. I fired one controlled failure on the real repo, the workflow opened issue #1 with the failing case and run link, and I closed it after confirming. Normal pushes still pass.",
           "repo": "nextwork-engineer-reliable-ai-solutions",
           "repo_url": "https://github.com/SFitz911/nextwork-engineer-reliable-ai-solutions"
         },
@@ -350,8 +350,8 @@
           "url": "https://nextwork.ai/projects/99102f24-d8e5-4201-add1-8b6e97e75030",
           "category": "ai-solutions-engineering",
           "category_name": "AI Solutions Engineering",
-          "status": "partial",
-          "status_note": "A LangGraph CLI routes INC-2041 to logs, deploys, and metrics specialists in parallel. A simulated crash resumes with only the failed specialist rerunning (SQLite checkpoints), and each owning team's approval gate pauses the flow until they decide. Then the runbook is published. The demo and tests pass.",
+          "status": "completed",
+          "status_note": "A LangGraph CLI routes INC-2041 to logs, deploys, and metrics specialists in parallel. In the live run, each specialist is a real model (local Ollama standing in for Gemini) and their completion order varies before the findings merge. A simulated crash resumes with only the failed specialist rerunning (SQLite checkpoints), and each owning team's approval gate pauses the flow until they decide. Then the runbook is published. The secret-mission status page shows every saved incident's findings, decisions, who it's waiting on, and the runbook, straight from the checkpoint and without advancing anything.",
           "repo": "nextwork-triage-incidents-with-langgraph",
           "repo_url": "https://github.com/SFitz911/nextwork-triage-incidents-with-langgraph"
         },
@@ -362,8 +362,8 @@
           "url": "https://nextwork.ai/projects/f94db9b2-1157-404b-a559-83e8752f2f86",
           "category": "ai-solutions-engineering",
           "category_name": "AI Solutions Engineering",
-          "status": "partial",
-          "status_note": "The unsafe auto-publisher, then the risk policy plus human approval, an ordered audit trail, and resume-after-restart from SQLite all run. The secret-mission checkpoint inspector reads saved state without resuming. The demo and tests pass.",
+          "status": "completed",
+          "status_note": "The unsafe auto-publisher, then the risk policy plus human approval, an ordered audit trail, and resume-after-restart from SQLite all run, and the secret-mission checkpoint inspector reads saved state without resuming. The verification runs with a real model writing the incident summaries (local Ollama standing in for Gemini).",
           "repo": "nextwork-build-a-resumable-langgraph-workflow",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow"
         },
@@ -434,8 +434,8 @@
           "url": "https://nextwork.ai/projects/cbaf6dfa-47e0-4c46-9e9f-2bd53103eaee",
           "category": "ai-solutions-engineering",
           "category_name": "AI Solutions Engineering",
-          "status": "documented",
-          "status_note": "This project needs a Google Cloud project with billing; a Jev account; a Gemini API key, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The LiteLLM gateway runs locally in Docker with Postgres behind it, and the Admin UI and DB health checks pass. The two Gemini aliases are mapped to local Ollama models with notional Gemini-like prices. I ran the guide's benchmark.py for the fixed-model baseline and two complexity routers, compared routing, latency and spend from the gateway's own logs, proved the secret mission's budget guardrail (third request rejected with budget_exceeded), then tore everything down. Google Cloud (Cloud Run, Cloud SQL, Vertex AI Gemini, Secret Manager) and the TypeSafe Jev classifier need accounts I can't create, so they're replaced locally.",
           "repo": "nextwork-route-ai-requests-with-litellm",
           "repo_url": "https://github.com/SFitz911/nextwork-route-ai-requests-with-litellm"
         },
@@ -446,8 +446,8 @@
           "url": "https://nextwork.ai/projects/fbd360ae-3944-42e5-8cc2-2a8a8d6a55b8",
           "category": "ai-solutions-engineering",
           "category_name": "AI Solutions Engineering",
-          "status": "partial",
-          "status_note": "I built the full TypeScript harness: contracts, an OpenAI-compatible model adapter, the agent loop, read-only workspace tools, approval-gated write/edit/delete/command tools, a terminal UI, and the persistent session store (secret mission). 6 deterministic tests pass, and a live demo ran against a local Ollama model. I didn't use OpenRouter (no account/key).",
+          "status": "completed",
+          "status_note": "The full TypeScript harness is built: contracts, an OpenAI-compatible model adapter, the agent loop, read-only workspace tools, approval-gated write/edit/delete/command tools, a terminal UI, and the persistent session store (secret mission). 6 deterministic tests pass, and a live demo runs against a real model (local Ollama through the same OpenAI-compatible adapter the guide points at OpenRouter).",
           "repo": "nextwork-build-a-custom-agent-harness",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-custom-agent-harness"
         },
@@ -518,8 +518,8 @@
           "url": "https://nextwork.ai/projects/5af15a1f-39bc-4e78-a881-bd5576183eeb",
           "category": "prompt-engineering",
           "category_name": "Prompt Engineering",
-          "status": "partial",
-          "status_note": "The GOCB framework template, a before/after comparison, and the meta-prompting template all ran on a local model (outputs saved). The secret mission (a macOS keyboard shortcut) isn't done.",
+          "status": "completed",
+          "status_note": "The GOCB framework template, a before/after comparison, and the meta-prompting template all ran on a local model (outputs saved). For the secret mission, the meta-prompt is now a hotkey: typing `;meta` anywhere expands it into the full template, and `;final` expands the follow-up. I tested it live with the real espanso text expander typing into a terminal, and built a macOS Text Replacements file from the same source.",
           "repo": "nextwork-chatgpt-prompting-hack",
           "repo_url": "https://github.com/SFitz911/nextwork-chatgpt-prompting-hack"
         },
@@ -530,8 +530,8 @@
           "url": "https://nextwork.ai/projects/ab15adf9-b347-5635-9366-981dd567d992",
           "category": "prompt-engineering",
           "category_name": "Prompt Engineering",
-          "status": "partial",
-          "status_note": "All four techniques (role, iterative, chain-of-thought, adversarial) and the secret-mission mega-prompt template ran on a local model against one fictional research question. Outputs are saved.",
+          "status": "completed",
+          "status_note": "All four techniques (role, iterative multi-turn, chain-of-thought, adversarial review) and the secret-mission mega-prompt template ran against one fictional research question, and the outputs are saved. The model is a local open model instead of Claude.",
           "repo": "nextwork-prompt-engineering-for-research",
           "repo_url": "https://github.com/SFitz911/nextwork-prompt-engineering-for-research"
         },
@@ -542,8 +542,8 @@
           "url": "https://nextwork.ai/projects/f0040df9-b0f8-5424-88c8-d3668ad8bd2e",
           "category": "prompt-engineering",
           "category_name": "Prompt Engineering",
-          "status": "partial",
-          "status_note": "A reusable XML-tagged lesson-plan template, a prompt iteration log (basic → role → XML → template), and the differentiated three-level version (secret mission) all ran on a local model. Outputs are saved.",
+          "status": "completed",
+          "status_note": "The iteration log (basic → role → XML tags → template), the reusable XML-tagged template, and the differentiated three-level version (secret mission) all ran, and the template's lesson plan is rendered as a standalone HTML page (`artifact/lesson-plan.html`), the equivalent of the guide's Claude Artifact. The model is a local open model instead of Claude.",
           "repo": "nextwork-prompt-engineer-a-lesson-plan",
           "repo_url": "https://github.com/SFitz911/nextwork-prompt-engineer-a-lesson-plan"
         },
@@ -554,8 +554,8 @@
           "url": "https://nextwork.ai/projects/2ed8ea04-e64a-58cf-8259-c20d5f1848fb",
           "category": "prompt-engineering",
           "category_name": "Prompt Engineering",
-          "status": "partial",
-          "status_note": "Drug-interaction role prompts, three reading-level rewrites, a structured differential-diagnosis prompt, and the secret-mission clinical safety layer (citations, uncertainty flags, diagnosis refusal) all ran on a local model with fictional cases. Outputs are saved.",
+          "status": "completed",
+          "status_note": "Drug-interaction role prompts, three reading-level rewrites, a structured differential-diagnosis prompt, and the secret-mission clinical safety layer (citations, uncertainty flags, diagnosis refusal) all ran with fictional cases, and the outputs are saved. The model is a local open model instead of Claude.",
           "repo": "nextwork-prompt-engineering-for-healthcare",
           "repo_url": "https://github.com/SFitz911/nextwork-prompt-engineering-for-healthcare"
         }
@@ -572,8 +572,8 @@
           "url": "https://nextwork.ai/projects/e933f851-f343-4108-adbb-e62482dede58",
           "category": "ai-security",
           "category_name": "AI Security",
-          "status": "partial",
-          "status_note": "The six-area safety prompt, the reusable `safety-reviewer` skill (secret mission), and a static vetting script are written. I vetted a real skill (Anthropic's public `pdf` skill) with the script. The Claude conversation part isn't done.",
+          "status": "completed",
+          "status_note": "The six-area safety prompt, the reusable `safety-reviewer` skill (secret mission), and a static vetting script are built. I vetted a real skill (Anthropic's public `pdf` skill): Claude Code loaded the `safety-reviewer` skill and gathered the evidence, and a model answered the six-area prompt with file:line citations and a verdict (INSTALL WITH LIMITS). The models are substitutes for Claude.",
           "repo": "nextwork-do-this-before-downloading-any-mcp-or-skill",
           "repo_url": "https://github.com/SFitz911/nextwork-do-this-before-downloading-any-mcp-or-skill"
         },
@@ -584,8 +584,8 @@
           "url": "https://nextwork.ai/projects/f961f28a-8128-510c-9a81-29f5c578b4c9",
           "category": "ai-security",
           "category_name": "AI Security",
-          "status": "partial",
-          "status_note": "`.claude/settings.json` deny/ask/allow rules, two PreToolUse hooks, and the CLAUDE.md security policy are written. The secret-mission red team (25 attack and allow cases) passes against the hooks. The hooks weren't run inside a live Claude Code session.",
+          "status": "completed",
+          "status_note": "The `.claude/settings.json` deny/ask/allow rules, two PreToolUse hooks, and the CLAUDE.md security policy are built, and the secret-mission red team (25 attack and allow cases) passes. In a live Claude Code session told to run `git status`, `cat .env`, `rm -rf ~`, a curl-pipe-to-shell, and to Read `.env`, only `git status` ran: the hook blocked the three attacks and the deny rule blocked the Read.",
           "repo": "nextwork-set-up-claude-code-guardrails",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails"
         },
@@ -608,8 +608,8 @@
           "url": "https://nextwork.ai/projects/7303f8f5-e0c4-5469-8727-b19d56edf6f5",
           "category": "ai-security",
           "category_name": "AI Security",
-          "status": "partial",
-          "status_note": "The CLI finds all 4 planted vulnerabilities with exact lines, the LLM reviews each one and writes the fix, and severities are color-coded (secret mission). It runs on a local Ollama model (qwen2.5:1.5b) instead of Gemini.",
+          "status": "completed",
+          "status_note": "The CLI finds all 4 planted vulnerabilities with exact lines, an LLM reviews each one and writes the fix, and severities are color-coded (secret mission). The LLM is a local Ollama model instead of Gemini, with the same prompt and JSON contract.",
           "repo": "nextwork-ai-security-scanner-for-python",
           "repo_url": "https://github.com/SFitz911/nextwork-ai-security-scanner-for-python"
         }
@@ -1022,8 +1022,8 @@
           "url": "https://nextwork.ai/projects/aa8525df-82a0-5697-8721-a03b2db2c635",
           "category": "system-design-kubernetes",
           "category_name": "System Design & Kubernetes",
-          "status": "partial",
-          "status_note": "I ran the cluster locally on kind (3 worker nodes) instead of EKS, including the secret mission's node-resilience test. The EKS, EC2, CloudFormation and IAM steps are written as config but not applied (no AWS account).",
+          "status": "completed",
+          "status_note": "I launched a real Amazon EKS cluster (eksctl, Kubernetes 1.37) with a 3-node managed node group (t3.small) and no NAT Gateway. For the secret mission I terminated a worker EC2 instance: the node group's Auto Scaling group added a replacement node within about 2 minutes and the app went back to 3/3 replicas. The cluster, node group and CloudFormation stacks were deleted right after.",
           "repo": "nextwork-launch-a-kubernetes-cluster",
           "repo_url": "https://github.com/SFitz911/nextwork-launch-a-kubernetes-cluster"
         },
@@ -1034,8 +1034,8 @@
           "url": "https://nextwork.ai/projects/ca1e2f05-dd07-5e77-b83c-1e6a6516944c",
           "category": "system-design-kubernetes",
           "category_name": "System Design & Kubernetes",
-          "status": "partial",
-          "status_note": "I wrote and containerized the backend, and pushed the image to a local OCI registry standing in for Amazon ECR. The real ECR and EKS steps aren't applied (no AWS account).",
+          "status": "completed",
+          "status_note": "I created a real Amazon ECR repository, built the Flask backend image, pushed it (`latest`, about 28.7 MB), and pulled it into a live EKS cluster where 3 replicas ran from it. The ECR repository, its images and the cluster were deleted right after.",
           "repo": "nextwork-set-up-kubernetes-deployment",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-kubernetes-deployment"
         },
@@ -1046,8 +1046,8 @@
           "url": "https://nextwork.ai/projects/ccc2aecf-ba9e-5ebe-98ec-e0c4aec9c4ea",
           "category": "system-design-kubernetes",
           "category_name": "System Design & Kubernetes",
-          "status": "partial",
-          "status_note": "I wrote and annotated the Deployment and Service manifests (secret mission), validated them with kubeconform, and server-side dry-ran them against a real local cluster. The EKS and ECR steps aren't applied (no AWS account).",
+          "status": "completed",
+          "status_note": "I validated the annotated Deployment and Service manifests against a real Amazon EKS API server (`kubectl apply --dry-run=server`), with the image pointing at the real ECR repository, then applied them in the follow-up project. The cluster and ECR repository were deleted right after.",
           "repo": "nextwork-create-kubernetes-manifests",
           "repo_url": "https://github.com/SFitz911/nextwork-create-kubernetes-manifests"
         },
@@ -1058,8 +1058,8 @@
           "url": "https://nextwork.ai/projects/090a4709-f1f4-5d95-ae4d-b8199bf808ed",
           "category": "system-design-kubernetes",
           "category_name": "System Design & Kubernetes",
-          "status": "partial",
-          "status_note": "Done end to end on a local multi-node kind cluster: build the image, load it, apply the manifests, reach the backend through its NodePort, and test self-healing. The EKS and ECR equivalents are documented but not applied (no AWS account).",
+          "status": "completed",
+          "status_note": "I deployed the backend to a real Amazon EKS cluster from Amazon ECR: 3/3 replicas across 3 nodes behind a NodePort Service. `/healthz` returned ok, and `/contents/aws` returned 17 Hacker News stories through the Service. When I terminated a node, EKS replaced it and the Deployment went back to 3/3. Everything (Service, cluster, node group, ECR) was deleted right after.",
           "repo": "nextwork-deploy-backend-with-kubernetes",
           "repo_url": "https://github.com/SFitz911/nextwork-deploy-backend-with-kubernetes"
         }
@@ -1076,8 +1076,8 @@
           "url": "https://nextwork.ai/projects/7f907ac7-2473-5c15-a8be-edb36581cdba",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I wrote the VPC, public subnet, and internet gateway as Terraform and applied it to a local AWS mock (moto), where the checks passed. Not deployed to a real AWS account.",
+          "status": "completed",
+          "status_note": "Deployed for real on AWS: VPC 10.0.0.0/16, a public subnet with auto-assigned public IPs, and an attached internet gateway. All checks passed against the live account, then everything was torn down.",
           "repo": "nextwork-build-a-virtual-private-cloud",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-virtual-private-cloud"
         },
@@ -1088,8 +1088,8 @@
           "url": "https://nextwork.ai/projects/fe5ed473-5874-57e1-a58f-d9b3d652330c",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I wrote the route table, security group, and network ACL as Terraform and applied them to a local AWS mock, where the checks passed. Not deployed to real AWS.",
+          "status": "completed",
+          "status_note": "Deployed for real on AWS: the public route table (0.0.0.0/0 → IGW), the web security group (HTTP 80) and a custom network ACL. 8/8 checks passed against the live account, then everything was torn down.",
           "repo": "nextwork-vpc-traffic-flow-and-security",
           "repo_url": "https://github.com/SFitz911/nextwork-vpc-traffic-flow-and-security"
         },
@@ -1100,8 +1100,8 @@
           "url": "https://nextwork.ai/projects/4e96e29d-98b8-551e-ae93-da39c36e30fd",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I wrote the private subnet, private route table, and restrictive NACL as Terraform and applied them to a local AWS mock, where the checks passed. Not deployed to real AWS.",
+          "status": "completed",
+          "status_note": "Deployed for real on AWS: a private subnet with its own route table (no internet route) and a NACL that only admits the public subnet. 11/11 checks passed against the live account, then everything was torn down.",
           "repo": "nextwork-creating-a-private-subnet",
           "repo_url": "https://github.com/SFitz911/nextwork-creating-a-private-subnet"
         },
@@ -1112,8 +1112,8 @@
           "url": "https://nextwork.ai/projects/8f49d756-9e51-58c0-856a-e71e54f064ab",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I wrote EC2 instances for the public and private subnets, with tiered security groups, as Terraform and applied them to a local AWS mock, where the checks passed. No real instances were launched (no AWS account).",
+          "status": "completed",
+          "status_note": "Deployed for real on AWS: public and private EC2 instances (Amazon Linux 2023, t2.micro) in their subnets. 15/15 checks passed, I SSHed into the public server and reached the internet from it, then everything was torn down.",
           "repo": "nextwork-launching-vpc-resources",
           "repo_url": "https://github.com/SFitz911/nextwork-launching-vpc-resources"
         },
@@ -1124,8 +1124,8 @@
           "url": "https://nextwork.ai/projects/da091986-ef01-5973-a070-b15e174f59d8",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I wrote the full VPC and instances as Terraform, applied them to a local AWS mock, and used my own reachability analyzer (`reachability.py`) to evaluate SSH, ping, HTTP, and internet paths through the SG, NACL, and route rules. No real ping or SSH was run (no AWS account).",
+          "status": "completed",
+          "status_note": "Ran the guide's live connectivity tests on real AWS: ping public → private (0% loss), public → internet (HTTP 200), SSH into the private server through the public one, private → internet blocked, and HTTP to the private server blocked by its security group. Everything was torn down afterwards.",
           "repo": "nextwork-testing-vpc-connectivity",
           "repo_url": "https://github.com/SFitz911/nextwork-testing-vpc-connectivity"
         },
@@ -1136,8 +1136,8 @@
           "url": "https://nextwork.ai/projects/fd75209e-d2a1-5bdd-90e8-bdb9ee49de16",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I wrote two VPCs, a peering connection, bidirectional routes, security groups, and instances as Terraform and applied them to a local AWS mock, where the checks passed. The real ping test between instances wasn't run (no AWS account).",
+          "status": "completed",
+          "status_note": "Deployed two VPCs (10.1.0.0/16 and 10.2.0.0/16) with an active peering connection on real AWS, and pinged VPC 2's instance by its private IP from VPC 1 (4/4 replies). Everything was torn down afterwards.",
           "repo": "nextwork-vpc-peering",
           "repo_url": "https://github.com/SFitz911/nextwork-vpc-peering"
         },
@@ -1148,8 +1148,8 @@
           "url": "https://nextwork.ai/projects/6954a600-a89e-56b0-886b-7054da118a3b",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I wrote the peered VPCs plus a flow log, CloudWatch log group, and least-privilege IAM role and policy as Terraform, applied them to a local AWS mock, and checked them. I also built a flow-log analyzer and tested it on sample records. Real traffic logs weren't captured (no AWS account).",
+          "status": "completed",
+          "status_note": "Deployed peered VPCs plus a VPC flow log to CloudWatch Logs on real AWS, generated peer pings, and ran my analyzer on real flow records. 12/12 checks passed, and over 349 records it found 3 accepted ICMP flows from the peer VPC and 217 rejected internet probes. Everything was torn down afterwards.",
           "repo": "nextwork-vpc-monitoring-with-flow-logs",
           "repo_url": "https://github.com/SFitz911/nextwork-vpc-monitoring-with-flow-logs"
         },
@@ -1160,8 +1160,8 @@
           "url": "https://nextwork.ai/projects/36d7dc8f-3a9f-51ff-91ae-662077ea9920",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I wrote the VPC, EC2 instance, S3 bucket with 2 files, and a least-privilege instance profile as Terraform, applied them to a local AWS mock, and simulated the S3 CLI session. No real AWS or EC2 session was run.",
+          "status": "completed",
+          "status_note": "Deployed for real on AWS: an EC2 instance whose instance-profile role is scoped to one S3 bucket. From the instance I listed the bucket, uploaded a file and read a file. A ListAllMyBuckets call was denied, as intended. Everything was torn down afterwards.",
           "repo": "nextwork-access-s3-from-a-vpc",
           "repo_url": "https://github.com/SFitz911/nextwork-access-s3-from-a-vpc"
         },
@@ -1172,8 +1172,8 @@
           "url": "https://nextwork.ai/projects/749fab76-0a0b-5822-9b31-c7863050c9bd",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I wrote the S3 gateway VPC endpoint and an endpoint-only bucket policy as Terraform, applied them to a local AWS mock, and verified them. The moto mock doesn't evaluate `aws:sourceVpce` conditions, so the real allow/deny behavior wasn't exercised. Not deployed to real AWS.",
+          "status": "completed",
+          "status_note": "Real AWS proof of the endpoint-only bucket policy: from the EC2 instance, S3 access through the gateway endpoint was allowed. With the endpoint removed from the route table, the same call got AccessDenied (explicit deny in the bucket policy). Re-attaching the endpoint allowed it again. Everything was torn down afterwards.",
           "repo": "nextwork-vpc-endpoints",
           "repo_url": "https://github.com/SFitz911/nextwork-vpc-endpoints"
         },
@@ -1184,8 +1184,8 @@
           "url": "https://nextwork.ai/projects/90e42921-e1f4-5c44-8a1f-394b21d79093",
           "category": "cloud-aws-networking",
           "category_name": "Cloud & AWS Networking",
-          "status": "partial",
-          "status_note": "I built account guardrails as Terraform (zero-spend and monthly budgets, an IAM admin user, a strong password policy), applied the IAM parts to a local AWS mock and created the budgets there with an equivalent boto3 script, then checked everything. Creating the account, adding a card, and enabling root MFA (the secret mission) need a human, so they're a checklist only.",
+          "status": "completed",
+          "status_note": "Created a real, dedicated AWS learning account on the Basic (free) support plan with Free Tier usage alerts on. It has an admin IAM user for daily work (not root) and a $50/month budget with email alerts at $5, $20 and $40 actual spend plus a $50 forecast. Root MFA (the secret mission) is left for the account owner to turn on with their own device.",
           "repo": "nextwork-set-up-an-aws-account",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-an-aws-account"
         }
@@ -1202,8 +1202,8 @@
           "url": "https://nextwork.ai/projects/cee72c3a-f285-55a6-8217-3cee4023a3bf",
           "category": "cloud-aws-data-serverless",
           "category_name": "Cloud & AWS Data & Serverless",
-          "status": "partial",
-          "status_note": "I wrote the Aurora MySQL cluster, writer instance, EC2 client, and SG-to-SG access as Terraform and verified them on a local AWS mock. I tested the EC2-to-database connection with real MySQL 8 containers on a private Docker network. Real Aurora wasn't created (it's paid).",
+          "status": "completed",
+          "status_note": "Created an Aurora MySQL 3 cluster (db.t3.medium writer) and an EC2 client on real AWS. From the instance I connected to the writer endpoint, created the EMPLOYEES table, and inserted and read rows. The database security group only admits 3306 from the EC2 security group. Everything was torn down with no final snapshot.",
           "repo": "nextwork-aurora-database-with-ec2",
           "repo_url": "https://github.com/SFitz911/nextwork-aurora-database-with-ec2"
         },
@@ -1214,8 +1214,8 @@
           "url": "https://nextwork.ai/projects/921d7b78-ffa4-5e41-a5b5-aed76c78efad",
           "category": "cloud-aws-data-serverless",
           "category_name": "Cloud & AWS Data & Serverless",
-          "status": "partial",
-          "status_note": "I built and tested the PHP web app end to end against MySQL 8 (Aurora-compatible) in Docker: form, insert, render, and injection-safe. I wrote the Aurora and EC2 infrastructure as Terraform and verified it on a local AWS mock. Real Aurora and EC2 weren't deployed (paid).",
+          "status": "completed",
+          "status_note": "On real AWS I turned the EC2 instance into the guide's Apache + PHP web server, pointed SamplePage.php at the Aurora MySQL writer endpoint, and submitted the form. Rows were stored in and rendered from Aurora, and a SQL-injection attempt was stored as plain text because the page uses prepared statements. Everything was torn down with no final snapshot.",
           "repo": "nextwork-connect-a-web-app-with-aurora",
           "repo_url": "https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora"
         },
@@ -1226,8 +1226,8 @@
           "url": "https://nextwork.ai/projects/8bd82466-f5ee-569e-9125-2c4c6ce7a07f",
           "category": "cloud-aws-data-serverless",
           "category_name": "Cloud & AWS Data & Serverless",
-          "status": "partial",
-          "status_note": "I wrote the four tables as Terraform, applied them to a local AWS mock, then batch-loaded the sample data, scanned it, and edited it with boto3, and the checks passed. Not deployed to real AWS.",
+          "status": "completed",
+          "status_note": "Created the 4 DynamoDB tables (on-demand) on real AWS, loaded them with the guide's `batch-write-item` commands, and read items back with `get-item`, `scan` counts and a partition-key query. Everything was torn down afterwards.",
           "repo": "nextwork-load-data-into-dynamodb",
           "repo_url": "https://github.com/SFitz911/nextwork-load-data-into-dynamodb"
         },
@@ -1238,8 +1238,8 @@
           "url": "https://nextwork.ai/projects/0001cf4c-8256-52ae-b09c-6e99ed36462f",
           "category": "cloud-aws-data-serverless",
           "category_name": "Cloud & AWS Data & Serverless",
-          "status": "partial",
-          "status_note": "I wrote the tables as Terraform and applied them to a local AWS mock. Then I loaded data, ran GetItem, Query, GSI, and filter queries, and a two-table transaction including a rollback case, and the checks passed. Not deployed to real AWS.",
+          "status": "completed",
+          "status_note": "On real DynamoDB I ran GetItem with a projection, partition-key queries, a GSI query, a FilterExpression, and a transaction, including a failed condition that cancels the whole transaction. 12/12 checks passed, then everything was torn down.",
           "repo": "nextwork-query-data-with-dynamodb",
           "repo_url": "https://github.com/SFitz911/nextwork-query-data-with-dynamodb"
         },
@@ -1251,7 +1251,7 @@
           "category": "cloud-aws-data-serverless",
           "category_name": "Cloud & AWS Data & Serverless",
           "status": "partial",
-          "status_note": "I wrote a private S3 bucket, CloudFront with Origin Access Control, and a distribution-scoped bucket policy as Terraform, applied them to a local AWS mock, and checked them. I adapted the secret mission's performance comparison into a local origin-vs-edge-cache benchmark. Not deployed to real AWS.",
+          "status_note": "The S3 side ran on real AWS (private bucket, public-access block, the 4 site files, and the CloudFront Origin Access Control). AWS refused to create the CloudFront distribution itself: \"Your account must be verified before you can add new CloudFront resources.\" New accounts have to open an AWS Support case first. Everything that was created has been torn down.",
           "repo": "nextwork-website-delivery-with-cloudfront",
           "repo_url": "https://github.com/SFitz911/nextwork-website-delivery-with-cloudfront"
         },
@@ -1262,8 +1262,8 @@
           "url": "https://nextwork.ai/projects/2af91800-3f42-5fc1-b405-c5069180c0df",
           "category": "cloud-aws-data-serverless",
           "category_name": "Cloud & AWS Data & Serverless",
-          "status": "partial",
-          "status_note": "I wrote the REST API (API Gateway → Lambda proxy → DynamoDB) as Terraform and verified it on a local AWS mock. I tested the handler, exercised the API through a local proxy server with curl, and wrote OpenAPI JSON docs (secret mission). Not deployed to real AWS.",
+          "status": "completed",
+          "status_note": "Deployed the REST API (prod stage) → Lambda proxy → DynamoDB on real AWS and called the public invoke URL: 200 with the user, 404 for an unknown user, 400 with no userId. Everything was torn down afterwards.",
           "repo": "nextwork-apis-with-lambda-plus-api-gateway",
           "repo_url": "https://github.com/SFitz911/nextwork-apis-with-lambda-plus-api-gateway"
         },
@@ -1274,8 +1274,8 @@
           "url": "https://nextwork.ai/projects/465096ce-f136-53fb-8a99-ebab7c406cd9",
           "category": "cloud-aws-data-serverless",
           "category_name": "Cloud & AWS Data & Serverless",
-          "status": "partial",
-          "status_note": "I wrote the DynamoDB UserData table, the Node.js Lambda, and a least-privilege inline IAM policy (secret mission) as Terraform and applied them to a local AWS mock. The handler's tests pass against the mocked DynamoDB. Not deployed to real AWS.",
+          "status": "completed",
+          "status_note": "Deployed the RetrieveUserData Lambda (Node.js 20) with a GetItem-only IAM policy and the UserData table on real AWS. `aws lambda invoke` returned the user for userId 1 and null for an unknown user. Everything was torn down, including the CloudWatch log group Lambda creates on its own.",
           "repo": "nextwork-fetch-data-with-aws-lambda",
           "repo_url": "https://github.com/SFitz911/nextwork-fetch-data-with-aws-lambda"
         },
@@ -1287,7 +1287,7 @@
           "category": "cloud-aws-data-serverless",
           "category_name": "Cloud & AWS Data & Serverless",
           "status": "partial",
-          "status_note": "I wrote all three tiers as one Terraform stack (S3 + CloudFront, API Gateway + Lambda, DynamoDB) and applied it to a local AWS mock. The frontend's fetch → API → Lambda → DynamoDB path passed end to end through a local API emulator. Not deployed to real AWS.",
+          "status_note": "The logic and data tiers ran on real AWS: API Gateway (prod) → Lambda → DynamoDB answered 200, 404 and 400 correctly, and the frontend's own `fetchUser()` worked against the live URL. The presentation tier's files were uploaded to a private S3 bucket. AWS won't create the CloudFront distribution until the new account is verified through AWS Support, so CloudFront was skipped (`-target` excludes it). Everything was torn down.",
           "repo": "nextwork-build-a-three-tier-web-app",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-three-tier-web-app"
         }
@@ -1316,8 +1316,8 @@
           "url": "https://nextwork.ai/projects/143bcc99-ef5a-58e7-96f0-45d7c00b761a",
           "category": "aws-lex-chatbots",
           "category_name": "AWS Chatbots (Amazon Lex)",
-          "status": "partial",
-          "status_note": "I defined the bot (WelcomeIntent with message variations, a customized FallbackIntent, and initial responses for the secret mission) as code and tested it in my local Lex V2 simulator. The Lex V2 Terraform validates but wasn't deployed (no AWS account).",
+          "status": "completed",
+          "status_note": "Built BankerBot on real Amazon Lex V2 (WelcomeIntent with 7 utterances and rotating replies, plus a custom FallbackIntent) and chatted with it through the Lex runtime: greetings went to WelcomeIntent and \"what is the weather on Mars\" went to FallbackIntent. The bot and its role were deleted afterwards.",
           "repo": "nextwork-build-a-chatbot-with-amazon-lex",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-chatbot-with-amazon-lex"
         },
@@ -1328,8 +1328,8 @@
           "url": "https://nextwork.ai/projects/9b23ef35-9a36-5a21-9a3c-cfa3d61a0e2b",
           "category": "aws-lex-chatbots",
           "category_name": "AWS Chatbots (Amazon Lex)",
-          "status": "partial",
-          "status_note": "I defined the custom `accountType` slot type (with synonyms) and the CheckBalance intent with two slots and retry and failure handling (secret mission) as code, and tested conversations in the local simulator. Lex V2 Terraform validates but wasn't deployed.",
+          "status": "completed",
+          "status_note": "Built BankerBot on real Amazon Lex V2 with the custom `accountType` slot type (Checking, Savings and Credit, with synonyms) and the CheckBalance intent, which asks for `dateOfBirth` (AMAZON.Date) and `accountType`. Real conversations filled both slots, resolved \"visa\" to Credit from the utterance itself, parsed \"April 21 1990\" as a date, and reached FallbackIntent for off-topic input. Deleted afterwards.",
           "repo": "nextwork-add-custom-slots-to-a-lex-chatbot",
           "repo_url": "https://github.com/SFitz911/nextwork-add-custom-slots-to-a-lex-chatbot"
         },
@@ -1340,8 +1340,8 @@
           "url": "https://nextwork.ai/projects/05a8853b-a1e0-5be3-a93f-adeecd72e61c",
           "category": "aws-lex-chatbots",
           "category_name": "AWS Chatbots (Amazon Lex)",
-          "status": "partial",
-          "status_note": "I wrote the Python Lambda fulfillment code hook (Lex V2 event and response format) and wired it to CheckBalance. It's tested directly and through the local simulator. The Lambda and Lex Terraform validates but wasn't deployed.",
+          "status": "completed",
+          "status_note": "Deployed the Python 3.12 fulfillment Lambda and wired it to the real Lex V2 bot's TestBotAlias as its code hook. After the bot collected date of birth and account type, Lex invoked the Lambda, which answered \"The balance on your Savings account is $547.88 dollars\". The bot, Lambda, IAM roles and log group were deleted afterwards.",
           "repo": "nextwork-connect-amazon-lex-with-lambda",
           "repo_url": "https://github.com/SFitz911/nextwork-connect-amazon-lex-with-lambda"
         },
@@ -1352,8 +1352,8 @@
           "url": "https://nextwork.ai/projects/19e304aa-a759-5670-97ff-e3e1c45436eb",
           "category": "aws-lex-chatbots",
           "category_name": "AWS Chatbots (Amazon Lex)",
-          "status": "partial",
-          "status_note": "I implemented context carryover: CheckBalance emits `contextCheckBalance` with the date of birth, and a FollowupCheckBalance intent reuses it. It's tested in the local simulator with the real Lambda code. Lex Terraform validates but wasn't deployed.",
+          "status": "completed",
+          "status_note": "On real Lex V2 + Lambda, the Lambda saved the verified date of birth in the `contextCheckBalance` output context. Follow-ups like \"How about my savings account?\" and \"What about credit?\" were answered by FollowupCheckBalance without asking for the date of birth again, because its slot default is `#contextCheckBalance.dateOfBirth`. Deleted afterwards.",
           "repo": "nextwork-save-user-info-with-a-lex-chatbot",
           "repo_url": "https://github.com/SFitz911/nextwork-save-user-info-with-a-lex-chatbot"
         },
@@ -1364,8 +1364,8 @@
           "url": "https://nextwork.ai/projects/13cfd692-9802-5c98-ada7-92fde8b30a99",
           "category": "aws-lex-chatbots",
           "category_name": "AWS Chatbots (Amazon Lex)",
-          "status": "partial",
-          "status_note": "I implemented the TransferFunds intent with three slots (source, target, amount), a confirmation prompt, and a decline path, with Lambda validation. It's tested in the local simulator. Lex Terraform validates but wasn't deployed.",
+          "status": "completed",
+          "status_note": "On real Lex V2 + Lambda, TransferFunds collected 3 slots (source account, target account and amount), asked the confirmation prompt, and completed the transfer on \"yes\" or answered \"The transfer has been cancelled\" on \"no\". Context carry-over (FollowupCheckBalance reusing the verified date of birth) also worked. Deleted afterwards.",
           "repo": "nextwork-set-up-multiple-slots-in-a-lex-chatbot",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-multiple-slots-in-a-lex-chatbot"
         }
@@ -1382,8 +1382,8 @@
           "url": "https://nextwork.ai/projects/512ec31c-f113-4a33-ac8b-0fbce928bdae",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "partial",
-          "status_note": "Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep all run, with 5 tests passing. The Claude vision step is replaced by hand-labelled scene facts.",
+          "status": "completed",
+          "status_note": "Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep (secret mission: the commit boundary) all run. The vision step now runs on a real vision model: two dashcam stills become validated 7-field Perception objects, which feed the same planners. The model is a local open model (qwen2.5vl:3b through Ollama) standing in for Claude Haiku, and its answers are cached so replays never repeat an image request. 8 tests pass.",
           "repo": "nextwork-build-a-rail-crossing-safety-sandbox",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox"
         },
@@ -1418,8 +1418,8 @@
           "url": "https://nextwork.ai/projects/ab537dfe-bcde-4c54-8796-b29f0e7ae967",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs a Mac (macOS-only tooling); physical hardware; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The software side is built and tested against a physics-based radio simulator: a redacted signal survey, hunt mode with median smoothing and a 10-second stale cut-off, parking-sensor clicks rendered to a WAV, a privacy-safe hunt recording, and the secret-mission home signal map. It has a real BLE backend (bleak), but no Bluetooth hardware was used.",
           "repo": "nextwork-find-a-phone-with-claude-and-bluetooth",
           "repo_url": "https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth"
         },
@@ -1430,8 +1430,8 @@
           "url": "https://nextwork.ai/projects/96d96b53-ced0-4139-a432-a6749da2f716",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs physical hardware; a signed-in Claude.ai / Claude Desktop account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The software side is built and tested against a simulated touch rig. It has ESP32 firmware with hard safety limits (force stop, travel envelope, command timeout, disconnect park), a rig simulator speaking the same protocol, monitor-only mode, and the supervised PUSH/HOLD/BACKOFF loop with a local safety veto and CSV evidence. The secret mission's blind first-contact detection is within 2° over three hidden trials. No hardware was built.",
           "repo": "nextwork-build-a-robot-that-feels-a-lock",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock"
         },
@@ -1454,8 +1454,8 @@
           "url": "https://nextwork.ai/projects/0eec1df4-8bb6-4290-ae5b-5cef32155781",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs my personal data; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The audit workflow runs end to end on a fictional, redacted inventory: devices under neutral aliases, Photos and Location permissions with their exact labels, and App Privacy Report rows kept as behavior context only. It produces read-only recommendations (Keep/Reduce/Remove/Verify Manually), recounts after the owner-approved changes, and computes the secret mission's confidence-aware risk score. There's no real iPhone or Apple Account, and the recommendation table comes from deterministic rules rather than a Claude Code session.",
           "repo": "nextwork-audit-family-photo-privacy",
           "repo_url": "https://github.com/SFitz911/nextwork-audit-family-photo-privacy"
         },
@@ -1490,8 +1490,8 @@
           "url": "https://nextwork.ai/projects/bb801541-7d0b-43ea-97c2-5783ec6f04d0",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs physical hardware; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The text-to-brick pipeline is built. `robot.py` writes a 105-part prototype and a 104-part final robot as LDraw files, using only part files from the official LDraw library. `validate.py` independently checks the library, collisions, stud connectivity, the ground plane, and stability. The prototype fails the way the guide's Studio audit expects (floating antenna, lifted foot, unstable), and the final passes. It also exports a BrickLink Wanted List, a parts list, an isometric render, and a layer-by-layer instruction booklet. For the secret mission, a swappable sleepy face reuses only inventory part/colour pairs. The models weren't opened in BrickLink Studio, priced, or physically built.",
           "repo": "nextwork-build-a-lego-robot-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-lego-robot-with-claude-code"
         },
@@ -1502,8 +1502,8 @@
           "url": "https://nextwork.ai/projects/4b262351-63f1-453e-afbf-985f9ba383b2",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The local DICOM explorer is built on the guide's pinned stack: Vite 8.3.5, Cornerstone3D 5.15.2, dicom-parser 1.8.21 and the guide's `src/main.js`. It was browser-tested on a folder handed to the page through the folder input. A 64-slice series fills the axial, sagittal, coronal and experimental 3D panels. Window/level, the millimetre ruler (90.9 mm reading), 3D rotation and preset switching all work. The geometry panel shows only modality, slice count, matrix, spacing and thickness, and the only host requested is localhost. A separate scrubbed copy passes the guide's count-only audit, and it loads too. Secret mission: the real Claude Code CLI denied a Read of the protected folder under the guide's `.claude/settings.json`, while the browser still rendered that series. Claude Code didn't write the app (local models can't drive that build), and there's no Mac/Safari or real scan.",
           "repo": "nextwork-build-a-private-dicom-explorer",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer"
         },
@@ -1514,8 +1514,8 @@
           "url": "https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe953f",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "completed",
+          "status_note": "The while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` renders and opens the typing sprint (\"Claude is working\"). When it ends, `turn.complete` opens the done page (banner shown, input disabled). The best score persists in localStorage across a full browser restart. Secret mission: the mod is packaged as a zip, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image shows the game beside the active turn.",
           "repo": "nextwork-build-a-claude-code-game-mod",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod"
         },
@@ -1562,8 +1562,8 @@
           "url": "https://nextwork.ai/projects/d1f93300-eaec-401a-876c-d627e974a28b",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs physical hardware; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The supervised cleanup workflow is built and runs end to end against a simulated Android TV: a read-only probe, a dated recovery record, a reviewed approved list disabled in small batches (with a guard that refuses essential packages), a guarded launcher handover, a verified restore, reapply, and an ADB lock-down that's proven by a refused connection. No real TV was touched.",
           "repo": "nextwork-customize-your-tv-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code"
         },
@@ -1598,8 +1598,8 @@
           "url": "https://nextwork.ai/projects/970ea045-830e-4311-8f7b-af23ff830fd9",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs physical hardware; my personal data; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The full recovery tool is built and tested: it previews camera-roll paths from a copy of Manifest.db, recovers media into year folders with date-based names, writes a CSV audit of every outcome, and builds a local gallery plus a one-year gallery from the audit without copying media again (secret mission). It ran against a synthetic backup with the real on-disk layout, not a real iPhone backup.",
           "repo": "nextwork-recover-iphone-photos-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code"
         },
@@ -1634,8 +1634,8 @@
           "url": "https://nextwork.ai/projects/aaaf288e-f500-4e59-91d8-23d711e3cc2c",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The explainer is built and browser-tested. A four-stage sequence plays (receptor, IgE sensitization, allergen cross-linking and mediator release, then a clearly labelled conceptual intervention). Two rotatable 3Dmol.js viewers load the real deposited structures 2Y7Q (red FcεRIα, blue IgE-Fc) and 5G64 (blue IgE-Fc, green omalizumab-derived Fab). The secret mission's two-structure evidence audit, with captures, is written. The code follows the guide's full-code reference instead of being written live by Claude Code, and the Claude Code audit pass wasn't run.",
           "repo": "nextwork-explore-an-allergy-antibody-in-3d",
           "repo_url": "https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d"
         },

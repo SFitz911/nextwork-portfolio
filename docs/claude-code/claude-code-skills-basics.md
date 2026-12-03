@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Claude Code |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-claude-code-skills-basics](https://github.com/SFitz911/nextwork-claude-code-skills-basics) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/5bae2568-dd25-5e78-80f4-66a02afac9ca) |
 
@@ -15,7 +15,7 @@
 *Build Git-powered Claude Code Skills that auto-commit and generate changelogs.*
 
 **Category:** Learning › Claude Code  
-**Status:** 🟡 Partially completed. I wrote both skills (`smart-commit`, `changelog`) with frontmatter, helper scripts, and the commit → changelog pipeline, plus the PostToolUse format hook (secret mission). A test runs the scripts and hook in a throwaway git repo. The skills weren't triggered inside Claude Code (needs a Claude account).
+**Status:** ✅ Completed. Both skills (`smart-commit`, `changelog`), their helper scripts, the commit → changelog pipeline, and the PostToolUse format hook (secret mission) are built and tested. In a live Claude Code session, typing `/smart-commit` loaded the skill, made a Conventional Commit, then chained into the changelog skill and committed CHANGELOG.md.
 
 ## Overview
 
@@ -39,6 +39,7 @@ Claude Code skills, Git, Conventional Commits, Bash, Claude Code hooks
 - .claude/skills/changelog/: SKILL.md and scripts/changelog.sh.
 - .claude/hooks/format.sh and .claude/settings.json: the PostToolUse hook (secret mission).
 - tests/run.sh: an end-to-end check in a temporary repo.
+- `docs/claude-code-session.md`: a live Claude Code run. `/smart-commit` → stage + `feat(src): …` commit → the changelog skill → `docs(changelog): update` commit.
 
 ## Steps (following the NextWork guide)
 
@@ -59,12 +60,12 @@ bash tests/run.sh
 I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-code-skills-basics/blob/main/docs/verification.txt).
 
 ```bash
-bash tests/run.sh
+bash tests/run.sh && test -s docs/claude-code-session.md && grep -q 'Tool call' docs/claude-code-session.md && echo 'OK live Claude Code transcript present'
 ```
 
-## What isn't done, and why
+## Notes
 
-Skills are instructions that Claude Code loads when the description matches. Without a Claude account I couldn't watch Claude pick them up. What *is* proven: the SKILL.md files are well-formed, and every script they tell Claude to run works (`tests/run.sh`).
+**Model substitution:** the guide uses Claude Code with a Claude subscription. I don't have a Claude account, so I ran the real Claude Code CLI (v2.1.335) headlessly and pointed it at a substitute model, either a local Ollama model or a free OpenRouter model, through the Anthropic-compatible API (`ANTHROPIC_BASE_URL`). Claude Code's skills, hooks, settings, and tools behave the same; only the model answering is different. The full session transcript is in `docs/claude-code-session.md`.
 
 ---
 
@@ -75,7 +76,7 @@ Original project: <https://nextwork.ai/projects/5bae2568-dd25-5e78-80f4-66a02afa
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-code-skills-basics/blob/main/docs/verification.txt):
 
 ```text
-$ bash tests/run.sh
+$ bash tests/run.sh && test -s docs/claude-code-session.md && grep -q 'Tool call' docs/claude-code-session.md && echo 'OK live Claude Code transcript present'
 
 suggested: feat(src): update calc.py
 suggested: fix(src): update calc.py
@@ -83,15 +84,16 @@ suggested: docs(root): update README.md
 ## 2026-12-02 (since v0.1.0)
 
 ### Features
-- **calc**: add total() (8eaec1b)
+- **calc**: add total() (11672d5)
 
 ### Fixes
-- **calc**: ignore None values (258ba39)
+- **calc**: ignore None values (5839f9c)
 
 ### Docs
-- usage section (7650e2b)
+- usage section (367e8c1)
 ALL SKILL CHECKS PASSED
-formatted /tmp/tmp.3wtu4cASWU/src/messy.py. Tip: run /smart-commit when this change is done.
+OK live Claude Code transcript present
+formatted /tmp/tmp.sTSO7GnFDF/src/messy.py. Tip: run /smart-commit when this change is done.
 
 [exit code 0]
 ```

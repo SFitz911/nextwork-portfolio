@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Data & Serverless |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-apis-with-lambda-plus-api-gateway](https://github.com/SFitz911/nextwork-apis-with-lambda-plus-api-gateway) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/2af91800-3f42-5fc1-b405-c5069180c0df) |
 
@@ -15,7 +15,7 @@
 *Learn to build a serverless API using AWS Lambda and API Gateway!*
 
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** 🟡 Partially completed. I wrote the REST API (API Gateway → Lambda proxy → DynamoDB) as Terraform and verified it on a local AWS mock. I tested the handler, exercised the API through a local proxy server with curl, and wrote OpenAPI JSON docs (secret mission). Not deployed to real AWS.
+**Status:** ✅ Completed. Deployed the REST API (prod stage) → Lambda proxy → DynamoDB on real AWS and called the public invoke URL: 200 with the user, 404 for an unknown user, 400 with no userId. Everything was torn down afterwards.
 
 ## Overview
 
@@ -72,9 +72,44 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 (cd lambda && npm install --silent --no-audit --no-fund >/dev/null) && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
 ```
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials. API Gateway's real HTTPS endpoint isn't available on the mock, so `local-api.mjs` emulates the Lambda proxy integration for local requests.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-apis-with-lambda-plus-api-gateway` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-apis-with-lambda-plus-api-gateway/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 8 CHECKS PASSED
+$ ./real-extra.sh
+$ curl 'https://om663t8ogb.execute-api.us-east-1.amazonaws.com/prod/users?userId=1'
+{"email":"test@example.com","name":"Test User","userId":"1"}  [HTTP 200]
+$ curl 'https://om663t8ogb.execute-api.us-east-1.amazonaws.com/prod/users?userId=999'
+{"message":"No user data found"}  [HTTP 404]
+$ curl 'https://om663t8ogb.execute-api.us-east-1.amazonaws.com/prod/users'
+{"message":"userId query parameter is required"}  [HTTP 400]
+```
+
+### Teardown
+
+Resources were up from 20:10 to 20:11 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 20:11 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-apis-with-lambda-plus-api-gateway
+Destroy complete! Resources: 12 destroyed.
+$ aws logs delete-log-group --log-group-name /aws/lambda/RetrieveUserData   (auto-created by Lambda, not managed by Terraform)
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-apis-with-lambda-plus-api-gateway
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-apis-with-lambda-plus-api-gateway (should be empty)
+=== teardown verified 20:11 CST ===
+```
+
+### Cost
+
+Estimated cost of the real run: **$0.00 (a few API Gateway and Lambda requests, fractions of a cent)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

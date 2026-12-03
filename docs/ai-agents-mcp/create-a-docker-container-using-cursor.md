@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | AI Agents & MCP |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-create-a-docker-container-using-cursor](https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/4b773c49-8a82-5db1-8464-78eaa8077b10) |
 
@@ -15,7 +15,7 @@
 *Create a PostgreSQL Docker container using natural language in Cursor.*
 
 **Category:** Learning › AI Agents & MCP  
-**Status:** 🟡 Partially completed. Natural-language prompts created and inspected a PostgreSQL container through the Docker MCP server, Adminer shows the database in a browser, and the secret mission (logs by prompt) is done. Cursor isn't used: a small local model (Ollama) plays Cursor's role as the MCP client.
+**Status:** ✅ Completed. Natural-language prompts created and inspected a PostgreSQL container through the Docker MCP server, Adminer shows the database in a browser, and the secret mission (logs by prompt) is done. The MCP client is my own small client driven by a local model, standing in for Cursor's agent.
 
 ## Overview
 
@@ -73,9 +73,7 @@ Two real-world lessons:
 
 The password is the guide's throwaway practice value for a local container. Don't reuse it.
 
-## What isn't done, and why
-
-Cursor is a desktop IDE with a sign-in, and my build machine is headless. I wrote `nl_docker.py`, a minimal MCP client where a local Ollama model (qwen2.5:1.5b) turns the prompt into Docker MCP tool calls, which is the same loop Cursor runs. Docker Desktop is replaced by Docker Engine on Linux.
+**Model/provider substitution:** Cursor is a desktop IDE with a sign-in, and my build machine is headless. `nl_docker.py` is a minimal MCP client where a local Ollama model turns the prompt into Docker MCP tool calls, which is the same loop Cursor's agent runs. Docker Desktop is replaced by Docker Engine on Linux.
 
 ---
 

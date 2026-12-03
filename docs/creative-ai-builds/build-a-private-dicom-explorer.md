@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-build-a-private-dicom-explorer](https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/4b262351-63f1-453e-afbf-985f9ba383b2) |
 
@@ -15,11 +15,11 @@
 *Build a local DICOM viewer with MPR, 3D views, and a privacy-aware audit.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The local DICOM explorer is built on the guide's pinned stack: Vite 8.3.5, Cornerstone3D 5.15.2, dicom-parser 1.8.21 and the guide's `src/main.js`. It was browser-tested on a folder handed to the page through the folder input. A 64-slice series fills the axial, sagittal, coronal and experimental 3D panels. Window/level, the millimetre ruler (90.9 mm reading), 3D rotation and preset switching all work. The geometry panel shows only modality, slice count, matrix, spacing and thickness, and the only host requested is localhost. A separate scrubbed copy passes the guide's count-only audit, and it loads too. Secret mission: the real Claude Code CLI denied a Read of the protected folder under the guide's `.claude/settings.json`, while the browser still rendered that series. Claude Code didn't write the app (local models can't drive that build), and there's no Mac/Safari or real scan.
 
 ## Overview
 
-Build a local DICOM viewer with MPR, 3D views, and a privacy-aware audit. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Medical scans carry identifiers in their headers. This viewer opens a scan folder only through the browser's own file picker, so nothing is uploaded. The coding agent is fenced off from the scan folders by permission rules. It renders three anatomical planes plus a rotatable 3D volume, and shows geometry without identifying fields.
 
 **The guide's goals:**
 
@@ -30,12 +30,17 @@ Build a local DICOM viewer with MPR, 3D views, and a privacy-aware audit. This r
 
 ## Skills & tools
 
-DICOM, Medical imaging (MPR, 3D), Privacy auditing, Claude Code
+Cornerstone3D, DICOM, Vite, Browser File API, Privacy engineering, pydicom / deid, Claude Code permissions
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- Privacy boundary from the guide: `.claude/settings.json` (deny `Read(~/Documents/Private-DICOM/**)` and the scrubbed folder, block reads outside the workspace, no bypass/auto mode), `CLAUDE.md` privacy rules, and `.gitignore` excluding `*.dcm` and scan folders. The scans live in `~/Documents/Private-DICOM` and `~/Documents/Deidentified-DICOM`, outside the project.
+- `package.json` pins the guide's versions. `index.html` + `src/style.css` are the dark 2×2 shell: folder input, Window/Level, Ruler and 3D-preset toolbar, a geometry panel, and an "educational, not for diagnosis" note. `src/main.js` is the guide's final reference (series grouping by UID, frame of reference, orientation and matrix; preload before `createAndCacheVolume`; ORTHOGRAPHIC MPR + VOLUME_3D; tool groups; presets; safe stats).
+- `vite.config.js` (my addition): Vite 8 externalizes Node's `events`, which a Cornerstone dependency (xmlbuilder2) extends, so the guide's stack stopped at initialization. Aliasing the browser `events` package fixes it. In `npm run dev` the codec workers still stalled at "Preloading" on this box, so the tests use `npm run build` + `vite preview`, which works.
+- `tools/make_phantom.py`: no real scans exist here, so this writes a synthetic 64-slice 128×128 CT phantom (body ellipse, bone cylinder, contrast sphere, dense rods) with fictional identifiers.
+- `tools/browser_check.mjs` (headless Chrome standing in for Safari): picks the folder through the input and checks the load status, stats, enabled controls, window/level drag, ruler (`90.9 mm`), 3D rotation, and a preset switch to CT-MIP. It confirms no page errors and no non-local hosts, and prints counts only. Screenshots: `docs/viewer-loaded.png`, `docs/window-level.png`, `docs/ruler.png`, `docs/volume-3d-rotated-ct-mip.png`.
+- Scrubbed copy: `deid 0.4.13` + `pydicom 3.0.2` and the guide's `tools/audit_deid.py`. The default recipe stripped the UIDs and kept InstitutionName, so the audit counted 0 cleaned files and failed closed. A small explicit recipe (`tools/deid.dicom`) gives 64/64 checked, 0 reusing original identifiers, and 64 flagged `PatientIdentityRemoved=YES` (`docs/audit-deid*.txt`, `docs/deid-findings.md`, `docs/scrubbed-copy-loaded.png`).
+- Secret mission (`docs/secret-mission-claude-code.md`): the real Claude Code 2.1.335 CLI ran in the project with the guide's settings and a scripted stand-in model (`tools/mock_model.py`) that does nothing except request `Read(~/Documents/Private-DICOM/IM0001.dcm)`. Claude Code refused: "File is in a directory that is denied by your permission settings", even with Read pre-allowed. In a control run, the same scripted read of `index.html` was allowed. The browser loaded that same protected series (`docs/viewer-loaded.png`).
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +52,49 @@ DICOM, Medical imaging (MPR, 3D), Privacy auditing, Claude Code
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+npm install
+python3 tools/make_phantom.py ~/Documents/Private-DICOM          # or use your own scan folder
+npm run build && npx vite preview                                 # open the printed localhost URL, click Load DICOM folder
+node tools/browser_check.mjs http://localhost:4173/ ~/Documents/Private-DICOM /tmp/shots
+# scrubbed copy + audit (separate terminal, never inside Claude Code)
+deid --overwrite --outfolder ~/Documents/Deidentified-DICOM identifiers --action all --deid tools/deid.dicom --input ~/Documents/Private-DICOM
+python3 tools/audit_deid.py ~/Documents/Private-DICOM ~/Documents/Deidentified-DICOM
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/4b262351-63f1-453e-afbf-985f9ba383b2>
-
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
-
-### Step 1: Set Up a Privacy-First Workspace
-
-- [ ] Install or verify the required macOS tools.
-- [ ] Create separate folders for the project and medical files.
-- [ ] Start Claude Code with the privacy permissions active.
-- [ ] Press Cmd+Space to open macOS search.
-- [ ] Type Terminal in the search bar.
-- [ ] Press Enter to open Terminal.
-- [ ] Check the installed Node.js version by running this command:
-- [ ] Download the official node-v26.13.0.pkg installer.
-
-### Step 2: Render the First Local Slice
-
-- [ ] Create the dark viewer shell with a browser-controlled folder picker.
-- [ ] Install the pinned browser imaging dependencies.
-- [ ] Render the first compatible local slice in Safari.
-- [ ] Use private-dicom-explorer as the private package name.
-- [ ] Use 8.3.5 for vite.
-- [ ] Use 5.15.2 for @cornerstonejs/core.
-- [ ] Use 5.15.2 for @cornerstonejs/dicom-image-loader.
-- [ ] Use 5.15.2 for @cornerstonejs/tools.
-
-### Step 3: Build MPR and Experimental 3D
-
-- [ ] Replace the temporary stack preview with the local-series loader.
-- [ ] Preload compatible slices before creating the shared volume.
-- [ ] Render axial, sagittal, coronal, and experimental 3D views in Safari.
-- [ ] The loader parses selected files locally through parseCandidate().
-- [ ] Each group matches the series UID, frame of reference UID, orientation, rows, and columns.
-- [ ] Multi-frame objects are excluded from this experimental path.
-- [ ] The largest compatible multi-slice group is selected.
-- [ ] Instances are sorted by instance number before their image IDs are created.
-
-### Step 4: Add Inspection Tools and Safe Statistics
-
-- [ ] Assign inspection tools to the MPR viewports.
-- [ ] Connect the ruler controls and 3D presets.
-- [ ] Display a non-identifying scan summary.
-- [ ] In src/main.js, replace the existing import section with this completed section:
-- [ ] The tools package provides windowing, measurement, scrolling, rotation, and tool-group management.
-- [ ] The CONSTANTS export provides the available 3D rendering presets.
-- [ ] The ToolEnums name keeps mouse bindings separate from the viewport enums stored in Enums.
-- [ ] Find the top-level state declarations below the element references.
-
-### Step 5: Create and Audit a Scrubbed Copy
-
-- [ ] Create a separate header-scrubbed copy outside the project workspace.
-- [ ] Audit selected identifier fields without printing their values.
-- [ ] Load the scrubbed copy through Safari's folder picker.
-- [ ] Press Cmd+Space to open macOS search.
-- [ ] Type Terminal into the search bar.
-- [ ] Press Enter to open a separate Terminal window.
-- [ ] Move this Terminal to ~/Projects/private-dicom-explorer by running this command:
-- [ ] Install deid at 0.4.13 with pydicom at 3.0.2 by running this command:
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+```bash
+PY=$HOME/.nw-dicom-venv/bin/python; P=$PWD; T=$(mktemp -d) && mkdir -p $T/clean && $PY tools/make_phantom.py $T/orig 16 64 && (cd $T && $HOME/.nw-dicom-venv/bin/deid --overwrite --outfolder $T/clean identifiers --action all --deid $P/tools/deid.dicom --input $T/orig >/dev/null 2>&1) && $PY tools/audit_deid.py $T/orig $T/clean && grep -q 'denied by your permission settings' docs/secret-mission-claude-code.md && grep -q 'ALLOWED' docs/secret-mission-claude-code.md && grep -q 'Private-DICOM' .claude/settings.json && node -e "const p=require('./package.json');if(p.dependencies['@cornerstonejs/core']!=='5.15.2'||p.devDependencies.vite!=='8.3.5')process.exit(1)" && echo DICOM OK
+```
 
 ## What isn't done, and why
 
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services. The secret mission also relies on macOS/Safari folder permissions.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+The guide has Claude Code create the app on a Mac and tests it in Safari with a real scan. Here the app is the guide's reference code plus my HTML/CSS shell and a Vite fix, because local models can't drive that multi-step Claude Code build. It was tested in headless Chrome on Linux with a synthetic phantom series; there are no real scans and no personal data. The secret mission's denial is genuine Claude Code permission enforcement, but the model making the request is a scripted stand-in. `npm run dev` stalls while preloading on this box, so use `npm run build` + `vite preview`.
 
 ---
 
 Original project: <https://nextwork.ai/projects/4b262351-63f1-453e-afbf-985f9ba383b2> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer/blob/main/docs/verification.txt):
+
+```text
+$ PY=$HOME/.nw-dicom-venv/bin/python; P=$PWD; T=$(mktemp -d) && mkdir -p $T/clean && $PY tools/make_phantom.py $T/orig 16 64 && (cd $T && $HOME/.nw-dicom-venv/bin/deid --overwrite --outfolder $T/clean identifiers --action all --deid $P/tools/deid.dicom --input $T/orig >/dev/null 2>&1) && $PY tools/audit_deid.py $T/orig $T/clean && grep -q 'denied by your permission settings' docs/secret-mission-claude-code.md && grep -q 'ALLOWED' docs/secret-mission-claude-code.md && grep -q 'Private-DICOM' .claude/settings.json && node -e "const p=require('./package.json');if(p.dependencies['@cornerstonejs/core']!=='5.15.2'||p.devDependencies.vite!=='8.3.5')process.exit(1)" && echo DICOM OK
+
+wrote 16 synthetic CT slices (64x64) to /tmp/tmp.4OsGCF8IkY/orig
+Original DICOM files checked: 16
+Cleaned DICOM files checked: 16
+Cleaned files reusing checked original identifier values: 0
+Cleaned files declaring PatientIdentityRemoved=YES: 16
+Original non-DICOM or unreadable files skipped: 0
+Cleaned non-DICOM or unreadable files skipped: 0
+This is a narrow comparison audit, not a certification of de-identification.
+DICOM OK
+
+[exit code 0]
+```
+

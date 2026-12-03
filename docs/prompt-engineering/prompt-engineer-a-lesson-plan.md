@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Prompt Engineering |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-prompt-engineer-a-lesson-plan](https://github.com/SFitz911/nextwork-prompt-engineer-a-lesson-plan) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/f0040df9-b0f8-5424-88c8-d3668ad8bd2e) |
 
@@ -15,7 +15,7 @@
 *Build a reusable prompt template that generates lesson plans with Claude.*
 
 **Category:** Learning › Prompt Engineering  
-**Status:** 🟡 Partially completed. A reusable XML-tagged lesson-plan template, a prompt iteration log (basic → role → XML → template), and the differentiated three-level version (secret mission) all ran on a local model. Outputs are saved.
+**Status:** ✅ Completed. The iteration log (basic → role → XML tags → template), the reusable XML-tagged template, and the differentiated three-level version (secret mission) all ran, and the template's lesson plan is rendered as a standalone HTML page (`artifact/lesson-plan.html`), the equivalent of the guide's Claude Artifact. The model is a local open model instead of Claude.
 
 ## Overview
 
@@ -39,6 +39,7 @@ Role prompting, XML-tagged prompts, Iterative refinement, Prompt templates, Inst
 - `prompts/5-differentiated.md`: three levels (secret mission).
 - `run_prompts.py`: runs every prompt (including multi-turn follow-ups) on a local model.
 - `outputs/`: the real responses from the verification run.
+- `render_artifact.py` → `artifact/lesson-plan.html`: the lesson plan as a standalone page, standing in for the Claude Artifact.
 
 ## Steps (following the NextWork guide)
 
@@ -50,9 +51,9 @@ Role prompting, XML-tagged prompts, Iterative refinement, Prompt templates, Inst
 ## How to run
 
 ```bash
-ollama pull qwen2.5:1.5b
+ollama pull qwen2.5:3b
 pip install ollama
-python run_prompts.py        # writes outputs/*.md
+MODEL=qwen2.5:3b python run_prompts.py        # writes outputs/*.md
 ```
 To use the prompts with ChatGPT/Claude, paste the files from `prompts/` (turns are separated by `---FOLLOWUP---`).
 
@@ -61,12 +62,12 @@ To use the prompts with ChatGPT/Claude, paste the files from `prompts/` (turns a
 I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-prompt-engineer-a-lesson-plan/blob/main/docs/verification.txt).
 
 ```bash
-rm -rf outputs &&  PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python run_prompts.py && python3 check_outputs.py Exit Ticket
+rm -rf outputs &&  PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python run_prompts.py && python3 check_outputs.py Exit Ticket && python3 render_artifact.py && grep -qi 'objective' artifact/lesson-plan.html && echo 'OK artifact rendered'
 ```
 
-## What isn't done, and why
+## Notes
 
-The guide runs these prompts in Claude (rendered as an Artifact) (a signed-in account). I didn't use an account, so every prompt ran on a small local model (qwen2.5:1.5b via Ollama). The prompts and techniques are the deliverable, and the outputs are real but weaker than a frontier model's. The lesson plan is Markdown rather than a Claude Artifact.
+**Model substitution:** the guide runs these prompts in Claude. I don't have an account there, so every prompt ran on a local open model (qwen2.5:3b via Ollama). The prompts and techniques are the deliverable and work the same in any chat model; paste the files from `prompts/` into Claude to use them there. A 3B model's answers are weaker than a frontier model's, so judge the outputs as evidence that each technique was run, not as expert content.
 
 ---
 
@@ -77,20 +78,22 @@ Original project: <https://nextwork.ai/projects/f0040df9-b0f8-5424-88c8-d3668ad8
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-prompt-engineer-a-lesson-plan/blob/main/docs/verification.txt):
 
 ```text
-$ rm -rf outputs &&  PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python run_prompts.py && python3 check_outputs.py Exit Ticket
+$ rm -rf outputs &&  PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python run_prompts.py && python3 check_outputs.py Exit Ticket && python3 render_artifact.py && grep -qi 'objective' artifact/lesson-plan.html && echo 'OK artifact rendered'
 
 wrote outputs/1-basic.md (1 turn(s))
 wrote outputs/2-role.md (1 turn(s))
 wrote outputs/3-xml.md (1 turn(s))
 wrote outputs/4-template.md (1 turn(s))
 wrote outputs/5-differentiated.md (1 turn(s))
-OK 1-basic.md: 317 words
-OK 2-role.md: 462 words
-OK 3-xml.md: 584 words
-OK 4-template.md: 540 words
-OK 5-differentiated.md: 580 words
+OK 1-basic.md: 533 words
+OK 2-role.md: 571 words
+OK 3-xml.md: 583 words
+OK 4-template.md: 597 words
+OK 5-differentiated.md: 517 words
 OK some output mentions 'Exit': 2-role.md
 OK some output mentions 'Ticket': 2-role.md
+wrote artifact/lesson-plan.html 4318 bytes
+OK artifact rendered
 
 [exit code 0]
 ```

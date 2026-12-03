@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Claude Code |
-| **Status** | 📝 Documented only |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-improve-ai-answers-with-grill-me](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/01245ecc-5a80-4387-a558-e58deb819405) |
 
@@ -15,11 +15,11 @@
 *Turn vague AI prompts into precise plans using Matt Pocock's grilling skills.*
 
 **Category:** Learning › Claude Code  
-**Status:** 📝 Documented only. This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** ✅ Completed. I installed Matt Pocock's grilling skills into the Team Tasks starter repo and ran `/grill-me` on the notifications request, steering it with my answers. `/grill-with-docs` then wrote a CONTEXT.md glossary (Notification, Important Event, Recipient, Actor, Mention, Unread/Read). For the secret mission, a fresh session with no history rebuilt the model from CONTEXT.md and wrote an 8-step implementation plan in the same terms.
 
 ## Overview
 
-Turn vague AI prompts into precise plans using Matt Pocock's grilling skills. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Vague requests ("notify users when important things happen") produce vague code. The grilling skills make the agent interview you first. `/grill-me` asks the frontier questions, and `/grill-with-docs` also writes the settled vocabulary into `CONTEXT.md`, so the next agent doesn't have to rediscover it.
 
 **The guide's goals:**
 
@@ -30,12 +30,15 @@ Turn vague AI prompts into precise plans using Matt Pocock's grilling skills. Th
 
 ## Skills & tools
 
-Claude Code skills, Requirements elicitation, Prompting
+Claude Code, Agent skills, Requirements interviews, Domain modeling, Context engineering
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `setup.sh`: clones the NextWork Team Tasks starter and installs the five grilling skills project-scoped with `npx skills add mattpocock/skills`.
+- `docs/claude-code-session.md`: the full transcripts. Session 1 is `/grill-me` with my steering answers, session 2 is `/grill-with-docs`, and session 3 is the fresh-agent handoff (secret mission).
+- `artifacts/CONTEXT.md`: the glossary `/grill-with-docs` wrote.
+- `artifacts/IMPLEMENTATION-PLAN.md`: the plan a fresh agent wrote from CONTEXT.md alone.
+- `artifacts/skills-lock.json`: exactly which skill versions were installed.
 
 ## Steps (following the NextWork guide)
 
@@ -45,59 +48,43 @@ Claude Code skills, Requirements elicitation, Prompting
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+bash setup.sh            # starter repo + skills
+cd grilling-starter && claude
+/setup-matt-pocock-skills   # optional one-time config for the other Pocock skills; grilling doesn't need it
+/grill-me We need to add notifications to the app. Users should be notified when important things happen.
+/grill-with-docs <same request>
+```
+Check the saved artifacts with `python3 check_artifacts.py`.
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/01245ecc-5a80-4387-a558-e58deb819405>
+```bash
+python3 check_artifacts.py
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Install Matt Pocock's Skills
-
-- [ ] Install Matt Pocock's skills on your AI coding agent.
-- [ ] Confirm that the repository setup command appears in your agent.
-- [ ] Confirm that both grilling commands appear in your agent.
-- [ ] Press Cmd+Space (macOS) or the Windows key (Windows) to open system search.
-- [ ] Type Terminal (macOS) or Windows Terminal (Windows).
-- [ ] Press Enter to open it.
-- [ ] Install the managed Claude Code plugin by running this command:
-- [ ] Check your Node.js version by running this command:
-
-### Step 2: Run Your First Grilling Session
-
-- [ ] Open the Team Tasks starter repo or an existing repo of your own.
-- [ ] Configure Matt Pocock's engineering skills for the repository.
-- [ ] Run /grill-me on one feature request.
-- [ ] Open a new terminal window by pressing Cmd+N (macOS) or Ctrl+Shift+N (Windows).
-- [ ] Move to your Desktop by running this command:
-- [ ] Download the GitHub starter repo and enter its folder by running these commands:
-- [ ] Confirm the repo downloaded by running this command:
-- [ ] Keep using the second terminal inside the grilling-starter folder.
-
-### Step 3: Write Docs While You Grill with /grill-with-docs
-
-- [ ] Return to the repository you configured in the previous step.
-- [ ] Run /grill-with-docs on the same feature request.
-- [ ] Inspect the vocabulary saved in CONTEXT.md.
-- [ ] Return to the coding agent session you used in the previous step.
-- [ ] Confirm that the session is still open inside the grilling-starter repository.
-- [ ] Return to the coding agent session you used in the previous step.
-- [ ] Confirm that the session is still open inside your existing project repository.
-- [ ] Start the documented grilling session by sending this request to your agent:
-
-### Step 4: Secret mission
-
-- [ ] Follow this step in the guide.
-
-## What isn't done, and why
-
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+**Model substitution:** the guide uses Claude Code with a Claude subscription. I don't have a Claude account, so I ran the real Claude Code CLI (v2.1.335) headlessly and pointed it at a substitute model, either a local Ollama model or a free OpenRouter model, through the Anthropic-compatible API (`ANTHROPIC_BASE_URL`). Claude Code's skills, hooks, settings, and tools behave the same; only the model answering is different. The full session transcript is in `docs/claude-code-session.md`. The first `/grill-me` round asked about the tech stack instead of reading the repo, so my steering answer told it to read `server.js` and `src/`. After that it found the existing event system and asked only the mention-parsing question, which is the steer-the-agent moment the guide wants you to notice.
 
 ---
 
 Original project: <https://nextwork.ai/projects/01245ecc-5a80-4387-a558-e58deb819405> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me/blob/main/docs/verification.txt):
+
+```text
+$ python3 check_artifacts.py
+
+CONTEXT.md terms: Notification, Important Event, Recipient, Actor, Mention, Unread, Read
+fresh-agent plan reuses 6/7 glossary terms: Notification, Important Event, Recipient, Actor, Unread, Read
+plan has 8 numbered steps
+OK transcripts cover /grill-me, /grill-with-docs, the grilling skill call, and the fresh-agent handoff
+
+[exit code 0]
+```
+

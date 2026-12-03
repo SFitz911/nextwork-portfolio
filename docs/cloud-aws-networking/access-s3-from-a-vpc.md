@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Networking |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-access-s3-from-a-vpc](https://github.com/SFitz911/nextwork-access-s3-from-a-vpc) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/36d7dc8f-3a9f-51ff-91ae-662077ea9920) |
 
@@ -15,7 +15,7 @@
 *Get resources in your VPC to interact with S3!*
 
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** 🟡 Partially completed. I wrote the VPC, EC2 instance, S3 bucket with 2 files, and a least-privilege instance profile as Terraform, applied them to a local AWS mock, and simulated the S3 CLI session. No real AWS or EC2 session was run.
+**Status:** ✅ Completed. Deployed for real on AWS: an EC2 instance whose instance-profile role is scoped to one S3 bucket. From the instance I listed the bucket, uploaded a file and read a file. A ListAllMyBuckets call was denied, as intended. Everything was torn down afterwards.
 
 ## Overview
 
@@ -72,9 +72,59 @@ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspac
 
 - I didn't create access keys on purpose. If you follow the guide's access-key path, never put keys in code or Git, and delete them afterwards.
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-access-s3-from-a-vpc` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails. To get onto the instances I used EC2 Instance Connect with a throwaway SSH key that is only valid for 60 seconds. No key pairs were created in AWS and no keys were saved. Rather than the guide's access keys, the instance uses an IAM role, so there are no long-lived keys on the instance. My first run couldn't SSH in because the runner's outbound IP rotates, so SSH is now allowed from anywhere for the few minutes the instance exists. That's still only usable with a 60-second Instance Connect key.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-access-s3-from-a-vpc/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 4 CHECKS PASSED
+$ ./real-extra.sh
++ aws sts get-caller-identity --query Arn --output text
++ sed -E 's/[0-9]{12}/<ACCOUNT_ID>/'
+arn:aws:sts::<ACCOUNT_ID>:assumed-role/NextWorkEC2S3Access/i-072abeee4b0c9935e
++ aws s3 ls s3://nextwork-vpc-project-dfac8d67
+2026-12-03 01:58:24         17 nextwork-file-1.txt
+2026-12-03 01:58:24         17 nextwork-file-2.txt
+2026-12-03 01:59:01         11 uploaded-from-ec2.txt
++ echo 'hi from EC2 in the NextWork VPC'
++ aws s3 cp /tmp/from-ec2.txt s3://nextwork-vpc-project-dfac8d67/
+Completed 32 Bytes/32 Bytes (677 Bytes/s) with 1 file(s) remaining
+upload: ../../tmp/from-ec2.txt to s3://nextwork-vpc-project-dfac8d67/from-ec2.txt
++ aws s3 ls s3://nextwork-vpc-project-dfac8d67
+2026-12-03 01:59:09         32 from-ec2.txt
+2026-12-03 01:58:24         17 nextwork-file-1.txt
+2026-12-03 01:58:24         17 nextwork-file-2.txt
+2026-12-03 01:59:01         11 uploaded-from-ec2.txt
++ aws s3 cp s3://nextwork-vpc-project-dfac8d67/nextwork-file-1.txt -
+Hello from file 1+ aws s3 ls
++ tail -1
++ cut -c1-120
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListBuckets operation: User: arn:aws:sts::<ACCOUNT_ID>:a
+(the last call, ListAllMyBuckets, is denied on purpose: the role is scoped to this one bucket)
+```
+
+### Teardown
+
+Resources were up from 19:58 to 20:00 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 19:59 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var ami_id=ami-000d209a4fc9822c4 -var project_tag=nextwork-access-s3-from-a-vpc -var ssh_cidr=0.0.0.0/0
+Destroy complete! Resources: 16 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-access-s3-from-a-vpc
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-access-s3-from-a-vpc (should be empty)
+=== teardown verified 20:00 CST ===
+```
+
+### Cost
+
+Estimated cost of the real run: **about $0.01 (one t2.micro for about 2 minutes; S3 requests and storage are fractions of a cent)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

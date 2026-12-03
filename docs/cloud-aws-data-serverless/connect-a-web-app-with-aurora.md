@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Data & Serverless |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-connect-a-web-app-with-aurora](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/921d7b78-ffa4-5e41-a5b5-aed76c78efad) |
 
@@ -15,7 +15,7 @@
 *Create a web app that runs on EC2 and connect it to Aurora DB.*
 
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** 🟡 Partially completed. I built and tested the PHP web app end to end against MySQL 8 (Aurora-compatible) in Docker: form, insert, render, and injection-safe. I wrote the Aurora and EC2 infrastructure as Terraform and verified it on a local AWS mock. Real Aurora and EC2 weren't deployed (paid).
+**Status:** ✅ Completed. On real AWS I turned the EC2 instance into the guide's Apache + PHP web server, pointed SamplePage.php at the Aurora MySQL writer endpoint, and submitted the form. Rows were stored in and rendered from Aurora, and a SQL-injection attempt was stored as plain text because the page uses prepared statements. Everything was torn down with no final snapshot.
 
 ## Overview
 
@@ -65,9 +65,49 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh && ./web-e2e.sh
 ```
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-connect-a-web-app-with-aurora` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails. To get onto the instances I used EC2 Instance Connect with a throwaway SSH key that is only valid for 60 seconds. No key pairs were created in AWS and no keys were saved. The page was requested on the instance itself (`curl localhost`), so no web port was opened to the internet. The database password was random for each run, piped over SSH stdin into `dbinfo.inc` (mode 640, group apache), and never printed or committed. My first attempt was interrupted mid-deploy, so I resumed it, tore it down and ran it again cleanly. Both are in the spend ledger.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 3 CHECKS PASSED
+$ ./real-extra.sh
+aurora-mysql	8.0.mysql_aurora.3.10.3	available
+--- install Apache + PHP + mysqli on the instance
+Server version: Apache/2.4.71 (Amazon Linux)
+PHP 8.5.13 (cli) (built: Nov 17 2026 14:30:51) (NTS gcc x86_64)
+--- deploy SamplePage.php and dbinfo.inc (DB_SERVER = Aurora writer endpoint; password sent over SSH stdin, not printed)
+dbinfo.inc written
+--- submit the form twice (one SQL-injection attempt) and read the page back
+POST -> HTTP 200
+POST -> HTTP 200
+<h1>NextWork Employee Directory</h1>
+<tr><td>1</td><td>Ada Lovelace</td><td>London</td></tr>
+<tr><td>2</td><td>Robert&#039;); DROP TABLE EMPLOYEES;--</td><td>Bobby Tables Lane</td></tr>
+```
+
+### Teardown
+
+Resources were up from 20:45 to 20:59 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 20:53 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var ami_id=ami-000d209a4fc9822c4 -var project_tag=nextwork-connect-a-web-app-with-aurora
+Destroy complete! Resources: 5 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-connect-a-web-app-with-aurora
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-connect-a-web-app-with-aurora (should be empty)
+=== teardown verified 20:59 CST ===
+```
+
+### Cost
+
+Estimated cost of the real run: **about $0.03 for this run, plus about $0.03 for an earlier interrupted attempt (db.t3.medium Aurora writer plus a t2.micro, about 14 minutes each)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

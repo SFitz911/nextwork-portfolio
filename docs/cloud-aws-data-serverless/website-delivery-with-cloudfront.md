@@ -15,7 +15,7 @@
 *Learn why Content Delivery Networks (CDNs) exist with Amazon CloudFront!*
 
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** 🟡 Partially completed. I wrote a private S3 bucket, CloudFront with Origin Access Control, and a distribution-scoped bucket policy as Terraform, applied them to a local AWS mock, and checked them. I adapted the secret mission's performance comparison into a local origin-vs-edge-cache benchmark. Not deployed to real AWS.
+**Status:** 🟡 Partially completed. The S3 side ran on real AWS (private bucket, public-access block, the 4 site files, and the CloudFront Origin Access Control). AWS refused to create the CloudFront distribution itself: "Your account must be verified before you can add new CloudFront resources." New accounts have to open an AWS Support case first. Everything that was created has been torn down.
 
 ## Overview
 
@@ -72,9 +72,49 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh && python3 perf_compare.py
 ```
 
+## Real AWS deployment (2026-12-02)
+
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-website-delivery-with-cloudfront` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-website-delivery-with-cloudfront/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+random_id.suffix: Creation complete after 0s [id=FzBc_w]
+aws_cloudfront_origin_access_control.oac: Creation complete after 1s [id=EODB07BZZX6MU]
+aws_s3_bucket.site: Creation complete after 1s [id=nextwork-three-tier-17305cff]
+aws_s3_object.site["script.js"]: Creation complete after 0s [id=script.js]
+aws_s3_object.site["style.css"]: Creation complete after 0s [id=style.css]
+aws_s3_object.site["config.js"]: Creation complete after 0s [id=config.js]
+aws_s3_object.site["index.html"]: Creation complete after 0s [id=index.html]
+aws_s3_bucket_public_access_block.site: Creation complete after 0s [id=nextwork-three-tier-17305cff]
+Error: creating CloudFront Distribution: operation error CloudFront: CreateDistributionWithTags, https response error StatusCode: 403, RequestID: 6d133de1-79ba-494b-9e9b-57a28d1d054e, AccessDenied: Your account must be verified before you can add new CloudFront resources. To verify your account, please contact AWS Support (https://console.aws.amazon.com/support/home#/) and include this error message.
+```
+
+(The `real-extra.sh` live checks then had no distribution to test, so the full transcript shows them failing harmlessly against an empty domain.)
+
+### Teardown
+
+Resources were up from 20:11 to 20:12 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 20:12 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-website-delivery-with-cloudfront
+Destroy complete! Resources: 8 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-website-delivery-with-cloudfront
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-website-delivery-with-cloudfront (should be empty)
+=== teardown verified 20:12 CST ===
+```
+
+### Cost
+
+Estimated cost of the real run: **$0.00 (an S3 bucket with 4 small files for about a minute)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
+
 ## What isn't done, and why
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+The CloudFront distribution: AWS blocks new accounts from creating CloudFront resources until the account is verified through an AWS Support case, which only the account owner can open. Once that's done, `./real-aws-run.sh .` deploys the whole thing unchanged. `real-extra.sh` then waits for the distribution and checks HTTPS delivery, the HTTP→HTTPS redirect, edge caching (`x-cache` Miss → Hit), and that the bucket stays private when accessed directly (403). The Terraform and checks are unchanged and still pass on the local mock.
 
 ---
 

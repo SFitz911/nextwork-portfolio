@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-explore-an-allergy-antibody-in-3d](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/aaaf288e-f500-4e59-91d8-23d711e3cc2c) |
 
@@ -15,11 +15,11 @@
 *Build an interactive 3D explainer of IgE allergy evidence with Claude Code.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The explainer is built and browser-tested. A four-stage sequence plays (receptor, IgE sensitization, allergen cross-linking and mediator release, then a clearly labelled conceptual intervention). Two rotatable 3Dmol.js viewers load the real deposited structures 2Y7Q (red FcεRIα, blue IgE-Fc) and 5G64 (blue IgE-Fc, green omalizumab-derived Fab). The secret mission's two-structure evidence audit, with captures, is written. The code follows the guide's full-code reference instead of being written live by Claude Code, and the Claude Code audit pass wasn't run.
 
 ## Overview
 
-Build an interactive 3D explainer of IgE allergy evidence with Claude Code. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Allergy explainers often blur what is measured and what is hoped for. This page pairs a simple four-stage animation with two deposited RCSB PDB structures you can rotate, and labels the designed-antibody stage as conceptual.
 
 **The guide's goals:**
 
@@ -30,12 +30,13 @@ Build an interactive 3D explainer of IgE allergy evidence with Claude Code. This
 
 ## Skills & tools
 
-Claude Code, Molecular visualization (PDB 2Y7Q, 5G64), Science communication
+3Dmol.js, Structural biology (PDB), HTML/CSS/JS, Playwright, Science communication
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `index.html`, `styles.css`, `script.js`: the explainer. I added one fix: with the 3Dmol UI build the embedded `data-selectN`/`data-styleN` chain colors weren't applied (every chain rendered grey), so `script.js` re-applies the same attributes through the 3Dmol API once each structure loads.
+- `check.mjs` + `serve_and_check.sh`: Playwright confirms the sequence passes through all four stages and ends on the "not proof" caption, both structures load with their chains (2Y7Q: A–D, 5G64: A–D, H, I, L, M) and colors, and the page throws no errors.
+- `EVIDENCE-AUDIT.md` + `docs/structure-1.png`, `docs/structure-2.png` (secret mission): both binding complexes captured, plus three bullets separating direct structural evidence from the conceptual treatment.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +48,35 @@ Claude Code, Molecular visualization (PDB 2Y7Q, 5G64), Science communication
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+python3 -m http.server 8777   # then open http://127.0.0.1:8777/
+bash serve_and_check.sh       # browser check + screenshots (needs internet for 3Dmol.js and RCSB)
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/aaaf288e-f500-4e59-91d8-23d711e3cc2c>
-
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
-
-### Step 1: Set Up the Claude Code Project
-
-- [ ] Create the allergy-antibody-explorer folder on your Desktop.
-- [ ] Start a verified Claude Code session inside the project folder.
-- [ ] Generate a linked three-file starter page that displays its heading in Chrome.
-- [ ] Click Finder in the Dock to open a Finder window.
-- [ ] Press Shift-Command-D to open the Desktop folder.
-- [ ] Create a new folder by pressing Shift-Command-N.
-- [ ] Type allergy-antibody-explorer and press Return.
-- [ ] Press Cmd+Space to open Spotlight.
-
-### Step 2: Animate the Allergy Mechanism
-
-- [ ] Build a labeled mechanism scene with IgE, FcεRI, a food allergen, inflammatory mediators, plus a conceptual designed antibody.
-- [ ] Animate four visual states with reduced-motion support.
-- [ ] Verify that the sequence communicates the biology without presenting the conceptual intervention as clinical evidence.
-- [ ] In the Claude Code session from earlier, ask Claude to add the complete mechanism panel inside index.html. Specify a mast-cell membrane, two FcεRI receptors, two IgE labels, a food allergen, inflammatory mediators, plus a conceptual designed antibody.
-- [ ] Ask Claude to include four progress dots, a Play allergy sequence button, a Reset button, plus a short mechanism source note.
-- [ ] Refresh the local index.html page in Chrome.
-- [ ] Check that Claude placed the mechanism panel inside the page body in index.html.
-- [ ] Confirm that the existing link to styles.css remains in the document head.
-
-### Step 3: Reveal the IgE-Receptor Contact in 3D
-
-- [ ] Test the evidence limit of the flat allergy animation.
-- [ ] Resolve the evidence gap with a deposited molecular structure.
-- [ ] Verify the receptor and IgE chain colors through interaction with the finished viewer.
-- [ ] Switch back to the local page in Chrome.
-- [ ] Refresh the page.
-- [ ] Click Play allergy sequence.
-- [ ] The deposited molecular evidence section contains the title Rotate the proteins and inspect the binding partners.
-- [ ] The viewer uses the classes viewer_3Dmoljs molecule-viewer with data-pdb="2Y7Q".
-
-### Step 4: Add the Antibody Structure and Design Story
-
-- [ ] Add the deposited 5G64 structure with separate colors for IgE-Fc and Fab fragments.
-- [ ] Present the computational generation process and laboratory results as a five-stage research loop.
-- [ ] Add the remaining tests, source links, submission field, and scientific disclaimer.
-- [ ] Switch back to the Claude Code session in your allergy-antibody-explorer folder.
-- [ ] Ask Claude Code to append the final 5G64 structure card inside the existing .structure-grid. Specify a gray cartoon base style. Specify blue chains A and B. Specify green chains H, I, L, and M.
-- [ ] Ask Claude Code to include the RCSB record link, the two-color legend, the touching-partners label, and the final green swatch style from the finished design.
-- [ ] Refresh index.html in Chrome.
-- [ ] Rotate the 5G64 structure with the primary mouse button.
-
-### Step 5: Test and Capture the Final Explainer
-
-- [ ] Review index.html, styles.css, and script.js for implementation issues.
-- [ ] Test the finished explainer in Google Chrome and Safari.
-- [ ] Complete the written and visual submission artifacts.
-- [ ] Matching IDs connect the page controls to their script selectors.
-- [ ] Accessible labels identify every interactive element.
-- [ ] Every JavaScript declaration supports the finished page.
-- [ ] Text contrast keeps each label readable.
-- [ ] Responsive styles prevent small-screen overflow.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+```bash
+bash serve_and_check.sh | grep -q 'EXPLAINER OK' && test -s docs/structure-1.png && test -s docs/structure-2.png
+```
 
 ## What isn't done, and why
 
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+The guide has Claude Code write the three files step by step and run a final audit of the code and claims. I used the guide's full-code reference and checked it with a browser test instead, because the local model can't drive a multi-step Claude Code build. That will be worth redoing when a capable model is available. I didn't test in Safari (Linux box), only Chrome.
 
 ---
 
 Original project: <https://nextwork.ai/projects/aaaf288e-f500-4e59-91d8-23d711e3cc2c> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d/blob/main/docs/verification.txt):
+
+```text
+$ bash serve_and_check.sh | grep -q 'EXPLAINER OK' && test -s docs/structure-1.png && test -s docs/structure-2.png
+
+
+[exit code 0]
+```
+

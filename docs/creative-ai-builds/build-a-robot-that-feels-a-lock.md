@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-build-a-robot-that-feels-a-lock](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/96d96b53-ced0-4139-a432-a6749da2f716) |
 
@@ -15,11 +15,11 @@
 *Build a force-sensing ESP32 robot with supervised Claude control.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs physical hardware; a signed-in Claude.ai / Claude Desktop account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The software side is built and tested against a simulated touch rig. It has ESP32 firmware with hard safety limits (force stop, travel envelope, command timeout, disconnect park), a rig simulator speaking the same protocol, monitor-only mode, and the supervised PUSH/HOLD/BACKOFF loop with a local safety veto and CSV evidence. The secret mission's blind first-contact detection is within 2° over three hidden trials. No hardware was built.
 
 ## Overview
 
-Build a force-sensing ESP32 robot with supervised Claude control. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+A probe on a load cell pushes one pin of a clear practice lock. The point is layered control: the firmware owns the hard limits, local Python logic can veto, and the AI supervisor only *requests* PUSH, HOLD, or BACKOFF about once every 1.2 s.
 
 **The guide's goals:**
 
@@ -30,12 +30,15 @@ Build a force-sensing ESP32 robot with supervised Claude control. This repo docu
 
 ## Skills & tools
 
-ESP32, Force sensing, Supervised AI control
+Embedded C++ (ESP32), Control loops, Safety engineering, Python, Simulation, LLM supervision
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `firmware/TouchRobot/TouchRobot.ino`: XIAO ESP32-C3 firmware with an HX711 load cell, a servo, and a TCP JSON stream. It enforces the force stop (latching fault), the angle envelope, the command timeout back-off, park on disconnect, and monitor-only mode.
+- `rig_sim.py`: a simulated rig with the same protocol and rules. A spring model of the pin gives the force, which drops once the pin sets, plus HX711 noise and drift.
+- `robot_touch.py`: monitor-only mode (commands ignored, servo parked) and supervised mode. A supervisor (`rule` baseline or `ollama` LLM) proposes an action from a force summary, `local_safety` can veto it, and the firmware rules still apply. Each run writes `force.csv` and `decisions.csv`.
+- `first_contact()`: the secret mission. It finds first contact from the force signature alone (baseline + 6σ, sustained), and the test checks it against three hidden contact points.
+- `test_robot.py`: 6 tests (parked monitor mode, contact under the cap, latching force stop, timeout back-off, local veto, blind contact detection).
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +50,84 @@ ESP32, Force sensing, Supervised AI control
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+python robot_touch.py --sim --mode monitor --seconds 10
+python robot_touch.py --sim --seconds 45 --out run1                       # rule supervisor
+MODEL=qwen2.5:3b python robot_touch.py --sim --supervisor ollama --out run2   # LLM supervisor (local)
+```
+Flash the firmware with the Arduino IDE (board: XIAO ESP32C3; libraries: Adafruit HX711, ESP32Servo) after setting Wi-Fi locally.
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/96d96b53-ced0-4139-a432-a6749da2f716>
+```bash
+mkdir -p docs && /workspace/nextwork-portfolio/.venv/bin/python robot_touch.py --sim --mode monitor --seconds 10 --out docs/monitor-run | tee docs/monitor-run.txt && /workspace/nextwork-portfolio/.venv/bin/python robot_touch.py --sim --seconds 45 --out docs/supervised-run | tee docs/supervised-run.txt && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_robot.py
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Set Up the Mac and Development Tools
-
-- [ ] Confirm your Mac meets the requirement.
-- [ ] Inventory every component before assembly.
-- [ ] Prepare the Arduino tools plus the local Python workspace.
-- [ ] Click the Apple menu in the upper-left corner.
-- [ ] Select About This Mac.
-- [ ] Confirm the displayed macOS version is 13 or newer.
-- [ ] Place the Seeed Studio XIAO ESP32-C3 on your workspace.
-- [ ] Place the Adafruit HX711 board beside it.
-
-### Step 2: Build and Calibrate the Touch Rig
-
-- [ ] Mount the load cell with the servo and blunt probe on its free end.
-- [ ] Wire the force sensor plus a separately powered servo to the XIAO ESP32-C3.
-- [ ] Upload the safety firmware and calibrate the sensor with a 100 g weight.
-- [ ] Keep the switched 3xAA battery holder turned off.
-- [ ] Fix one end of the 1 kg load cell to a rigid base with clamps or zip ties.
-- [ ] Secure the SG92R servo to the free end of the load cell.
-- [ ] Attach the blunt probe to the servo horn.
-- [ ] Position the clear authorized practice lock near the probe.
-
-### Step 3: Stream Force Data to the Mac
-
-- [ ] Switch the HX711 to its faster sample rate.
-- [ ] Create the Python monitor files with Claude Code.
-- [ ] Stream force in monitor-only mode to expose the open control loop.
-- [ ] Keep the switched 3xAA battery holder turned off.
-- [ ] Locate the RATE switch on the HX711 board.
-- [ ] Move the RATE switch to H.
-- [ ] Disconnect the USB-C cable from the XIAO ESP32-C3.
-- [ ] Reconnect the data-capable USB-C cable to reboot the board.
-
-### Step 4: Run Claude’s Supervised Control Loop
-
-- [ ] Start supervised mode with session-only API access.
-- [ ] Inspect each constrained decision sent to the ESP32.
-- [ ] Prove the local safety layers with a dry run away from the lock.
-- [ ] Return to the active Terminal session from your monitor-only test.
-- [ ] Press Ctrl+C to park the servo and close the monitor-only connection.
-- [ ] Switch off the servo battery holder.
-- [ ] Position the probe away from the practice lock.
-- [ ] Replace your-api-key-here in the first command with your personal API key.
-
-### Step 5: Capture a One-Pin Evidence Run
-
-- [ ] Prepare an authorized clear practice lock for the one-pin run.
-- [ ] Run the supervised loop for approximately 30 seconds.
-- [ ] Preserve a synchronized evidence package from the trial.
-- [ ] Switch off the servo battery holder.
-- [ ] Remove any tension tool from the lock.
-- [ ] Confirm that you own the clear practice lock or have explicit permission from its owner.
-- [ ] Check that local law allows this activity.
-- [ ] Secure the rig base with your existing mounting materials.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+The guide's supervisor is the Anthropic Claude API (paid key). `robot_touch.py` has an `ollama` supervisor using the same JSON action contract with a local model. The verified runs use the deterministic rule baseline, because a CPU-only local model can't keep up with a 1.2 s decision cadence.
 
 ## What isn't done, and why
 
-It needs physical hardware that isn't attached to my build machine (a headless Linux server). It needs an ESP32, a force sensor, and servos.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+There's no hardware: no ESP32, load cell, servo, or practice lock, so the firmware wasn't compiled or flashed, there was no 100 g calibration, and there's no video evidence run. The verified supervised runs use the rule baseline rather than an LLM (Claude API in the guide, a local model as an option here). To finish, build the rig, calibrate it, and run `robot_touch.py` against the board's IP with an LLM supervisor.
 
 ---
 
 Original project: <https://nextwork.ai/projects/96d96b53-ced0-4139-a432-a6749da2f716> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock/blob/main/docs/verification.txt):
+
+```text
+$ mkdir -p docs && /workspace/nextwork-portfolio/.venv/bin/python robot_touch.py --sim --mode monitor --seconds 10 --out docs/monitor-run | tee docs/monitor-run.txt && /workspace/nextwork-portfolio/.venv/bin/python robot_touch.py --sim --seconds 45 --out docs/supervised-run | tee docs/supervised-run.txt && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_robot.py
+
+monitor: 801 force samples, 0 decisions; max force 4.3 g; final angle 20; fault=False
+no contact detected
+supervised: 3600 force samples, 37 decisions; max force 102.3 g; final angle 53; fault=False
+  t=  1.2s angle=21 force=  -1.5g  PUSH    -> PUSH    below target force
+  t=  2.4s angle=22 force=  -0.1g  PUSH    -> PUSH    below target force
+  t=  3.6s angle=23 force=   0.3g  PUSH    -> PUSH    below target force
+  t=  4.8s angle=24 force=  -0.0g  PUSH    -> PUSH    below target force
+  t=  6.0s angle=25 force=   0.2g  PUSH    -> PUSH    below target force
+  t=  7.2s angle=26 force=  -0.6g  PUSH    -> PUSH    below target force
+  t=  8.4s angle=27 force=  -0.0g  PUSH    -> PUSH    below target force
+  t=  9.6s angle=28 force=  -0.2g  PUSH    -> PUSH    below target force
+  t= 10.8s angle=29 force=   0.5g  PUSH    -> PUSH    below target force
+  t= 12.0s angle=30 force=   0.1g  PUSH    -> PUSH    below target force
+  t= 13.2s angle=31 force=  -0.2g  PUSH    -> PUSH    below target force
+  t= 14.4s angle=32 force=   0.7g  PUSH    -> PUSH    below target force
+  t= 15.6s angle=33 force=  -0.2g  PUSH    -> PUSH    below target force
+  t= 16.8s angle=34 force=   0.2g  PUSH    -> PUSH    below target force
+  t= 18.0s angle=35 force=   0.5g  PUSH    -> PUSH    below target force
+  t= 19.2s angle=36 force=   0.5g  PUSH    -> PUSH    below target force
+  t= 20.4s angle=37 force=  -0.1g  PUSH    -> PUSH    below target force
+  t= 21.6s angle=38 force=   0.5g  PUSH    -> PUSH    below target force
+  t= 22.8s angle=39 force=   0.5g  PUSH    -> PUSH    below target force
+  t= 24.0s angle=40 force=   0.8g  PUSH    -> PUSH    below target force
+  t= 25.2s angle=41 force=   0.2g  PUSH    -> PUSH    below target force
+  t= 26.4s angle=42 force=  -0.6g  PUSH    -> PUSH    below target force
+  t= 27.6s angle=43 force=  10.1g  PUSH    -> PUSH    below target force
+  t= 28.8s angle=44 force=  18.7g  PUSH    -> PUSH    below target force
+  t= 30.0s angle=45 force=  27.5g  PUSH    -> PUSH    below target force
+  t= 31.2s angle=46 force=  36.6g  PUSH    -> PUSH    below target force
+  t= 32.4s angle=47 force=  45.0g  PUSH    -> PUSH    below target force
+  t= 33.6s angle=48 force=  54.9g  PUSH    -> PUSH    below target force
+  t= 34.8s angle=49 force=  63.7g  PUSH    -> PUSH    below target force
+  t= 36.0s angle=50 force=  73.1g  PUSH    -> PUSH    below target force
+  t= 37.2s angle=51 force=  82.5g  PUSH    -> PUSH    below target force
+  t= 38.4s angle=52 force=  91.0g  PUSH    -> PUSH    below target force
+  t= 39.6s angle=53 force=  99.9g  PUSH    -> PUSH    below target force
+  t= 40.8s angle=53 force=  49.3g  HOLD    -> HOLD    force dropped after rising: the pin has set
+  t= 42.0s angle=53 force=  49.4g  HOLD    -> HOLD    force dropped after rising: the pin has set
+  t= 43.2s angle=53 force=  49.6g  HOLD    -> HOLD    force dropped after rising: the pin has set
+  t= 44.4s angle=53 force=  49.4g  HOLD    -> HOLD    force dropped after rising: the pin has set
+first contact from force signature: t=26.475s angle=42
+......                                                                   [100%]
+6 passed in 0.45s
+
+[exit code 0]
+```
+

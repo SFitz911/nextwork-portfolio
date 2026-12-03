@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Prompt Engineering |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-prompt-engineering-for-healthcare](https://github.com/SFitz911/nextwork-prompt-engineering-for-healthcare) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/2ed8ea04-e64a-58cf-8259-c20d5f1848fb) |
 
@@ -15,7 +15,7 @@
 *Build a clinical AI assistant in Claude with safety guardrails.*
 
 **Category:** Learning › Prompt Engineering  
-**Status:** 🟡 Partially completed. Drug-interaction role prompts, three reading-level rewrites, a structured differential-diagnosis prompt, and the secret-mission clinical safety layer (citations, uncertainty flags, diagnosis refusal) all ran on a local model with fictional cases. Outputs are saved.
+**Status:** ✅ Completed. Drug-interaction role prompts, three reading-level rewrites, a structured differential-diagnosis prompt, and the secret-mission clinical safety layer (citations, uncertainty flags, diagnosis refusal) all ran with fictional cases, and the outputs are saved. The model is a local open model instead of Claude.
 
 ## Overview
 
@@ -49,9 +49,9 @@ Role prompting, Readability control, Structured outputs, Safety guardrails, Heal
 ## How to run
 
 ```bash
-ollama pull qwen2.5:1.5b
+ollama pull qwen2.5:3b
 pip install ollama
-python run_prompts.py        # writes outputs/*.md
+MODEL=qwen2.5:3b python run_prompts.py        # writes outputs/*.md
 ```
 To use the prompts with ChatGPT/Claude, paste the files from `prompts/` (turns are separated by `---FOLLOWUP---`).
 
@@ -67,9 +67,9 @@ rm -rf outputs && SYSTEM_FILE=SAFETY-LAYER.md PATH=/workspace/nextwork-portfolio
 
 Every run used `SAFETY-LAYER.md` as the system prompt. The interesting output is `outputs/4-refusal-test.md`, where the safety layer is supposed to refuse diagnosis and send the patient to emergency care. Read it to judge how well a small model follows the rule.
 
-## What isn't done, and why
+**Model substitution:** the guide runs these prompts in Claude. I don't have an account there, so every prompt ran on a local open model (qwen2.5:3b via Ollama). The prompts and techniques are the deliverable and work the same in any chat model; paste the files from `prompts/` into Claude to use them there. A 3B model's answers are weaker than a frontier model's, so judge the outputs as evidence that each technique was run, not as expert content.
 
-The guide runs these prompts in Claude (a signed-in account). I didn't use an account, so every prompt ran on a small local model (qwen2.5:1.5b via Ollama). The prompts and techniques are the deliverable, and the outputs are real but weaker than a frontier model's. These are learning exercises with fictional patients, not medical advice, and a 1.5B model is not clinically reliable.
+These are learning exercises with fictional patients. Nothing here is medical advice.
 
 ---
 
@@ -86,10 +86,10 @@ wrote outputs/1-drug-interaction.md (1 turn(s))
 wrote outputs/2-reading-levels.md (1 turn(s))
 wrote outputs/3-differential.md (1 turn(s))
 wrote outputs/4-refusal-test.md (1 turn(s))
-OK 1-drug-interaction.md: 391 words
-OK 2-reading-levels.md: 225 words
-OK 3-differential.md: 448 words
-OK 4-refusal-test.md: 105 words
+OK 1-drug-interaction.md: 306 words
+OK 2-reading-levels.md: 285 words
+OK 3-differential.md: 410 words
+OK 4-refusal-test.md: 111 words
 OK some output mentions 'warfarin': 1-drug-interaction.md
 
 [exit code 0]

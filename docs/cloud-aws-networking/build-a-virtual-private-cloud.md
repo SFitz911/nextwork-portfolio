@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Networking |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-virtual-private-cloud](https://github.com/SFitz911/nextwork-build-a-virtual-private-cloud) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/7f907ac7-2473-5c15-a8be-edb36581cdba) |
 
@@ -15,7 +15,7 @@
 *Let's learn the networking backbone of AWS - Amazon VPC!*
 
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** 🟡 Partially completed. I wrote the VPC, public subnet, and internet gateway as Terraform and applied it to a local AWS mock (moto), where the checks passed. Not deployed to a real AWS account.
+**Status:** ✅ Completed. Deployed for real on AWS: VPC 10.0.0.0/16, a public subnet with auto-assigned public IPs, and an attached internet gateway. All checks passed against the live account, then everything was torn down.
 
 ## Overview
 
@@ -73,9 +73,34 @@ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspac
 - Secret mission topics: VPC vs. subnet vs. AZ, and why /16 and /24.
 - A subnet only becomes truly *public* once a route table sends 0.0.0.0/0 to the IGW. That's Part 2.
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-build-a-virtual-private-cloud` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-build-a-virtual-private-cloud/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 4 CHECKS PASSED
+```
+
+### Teardown
+
+Resources were up from 19:17 to 19:18 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 19:18 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-build-a-virtual-private-cloud
+Destroy complete! Resources: 3 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-build-a-virtual-private-cloud
+```
+
+### Cost
+
+Estimated cost of the real run: **$0.00 (VPCs, subnets and internet gateways are free)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | AWS Chatbots (Amazon Lex) |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-chatbot-with-amazon-lex](https://github.com/SFitz911/nextwork-build-a-chatbot-with-amazon-lex) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/143bcc99-ef5a-58e7-96f0-45d7c00b761a) |
 
@@ -15,7 +15,7 @@
 *Let's set up your very own chatbot... in just one hour!*
 
 **Category:** Learning › AWS Chatbots (Amazon Lex)  
-**Status:** 🟡 Partially completed. I defined the bot (WelcomeIntent with message variations, a customized FallbackIntent, and initial responses for the secret mission) as code and tested it in my local Lex V2 simulator. The Lex V2 Terraform validates but wasn't deployed (no AWS account).
+**Status:** ✅ Completed. Built BankerBot on real Amazon Lex V2 (WelcomeIntent with 7 utterances and rotating replies, plus a custom FallbackIntent) and chatted with it through the Lex runtime: greetings went to WelcomeIntent and "what is the weather on Mars" went to FallbackIntent. The bot and its role were deleted afterwards.
 
 ## Overview
 
@@ -63,9 +63,52 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider tests && printf 'Hello\ngood morning\nhey there\nwhat is the weather on mars\n' | /workspace/nextwork-portfolio/.venv/bin/python chat.py && TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache terraform init -backend=false -input=false >/dev/null && terraform validate -no-color; rc=$?; rm -rf .terraform .terraform.lock.hcl .build; exit $rc
 ```
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-Amazon Lex needs an AWS account, which I didn't create (no new accounts or spending). So the bot is defined as code: a Lex V2-style `bot/bankerbot.json` plus Terraform for the real Lex V2 resources, validated but not applied. The conversation logic runs in a local simulator I wrote (`simulator/lexsim.py`), which does utterance matching, slot elicitation, confirmation, contexts, and the Lambda code hook using Lex V2's event and response format. That's not Lex's ML-based NLU. Utterance matching here is template- and similarity-based.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-build-a-chatbot-with-amazon-lex` so I could prove nothing was left behind.
+
+How I ran it: `python3 real-aws-run.py . real-conversation.txt` (in this repo) reads `bot/bankerbot.json` and creates the real Lex V2 bot through the AWS API: IAM role, bot, en_US locale, slot types, intents, slots and contexts, plus the fulfillment Lambda where the guide has one. It builds the locale, holds the scripted conversation through the Lex runtime (`RecognizeText` on the TestBotAlias), and then always deletes everything, even if a step fails. (The `lex.tf` here is a partial Terraform sketch. I used the API script because it builds the complete bot from the same JSON the local simulator uses.)
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-build-a-chatbot-with-amazon-lex/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+[21:04:22] created IAM role NW-LexRole-f777ee (Lex runtime role)
+[21:04:33] created Lex V2 bot BankerBot-f777ee (YUXSTOVFXD)
+  intent WelcomeIntent: 7 utterances, slots=[]
+  intent FallbackIntent: custom closing response
+[21:04:37] building locale en_US ...
+[21:05:02] locale built
+=== Conversation with the REAL bot (lexv2-runtime recognize-text, TestBotAlias) ===
+--- new session
+you> Hello
+bot> Hi! I'm BB, the Banking Bot. How can I help you today?   [intent=WelcomeIntent state=Fulfilled]
+--- new session
+you> Hi BankerBot
+bot> Hi! I'm BB, the Banking Bot. How can I help you today?   [intent=WelcomeIntent state=Fulfilled]
+--- new session
+you> Can you help me?
+bot> Hey there, I'm BankerBot! I can check your balance or move money. What do you need?   [intent=WelcomeIntent state=Fulfilled]
+--- new session
+you> what is the weather on Mars
+bot> Sorry, I am having trouble understanding. Can you describe what you'd like to do in a few words? I can help you find your account balance, transfer funds and make a payment.   [intent=FallbackIntent state=Fulfilled]
+```
+
+### Teardown
+
+Resources were up from 21:04 to 21:05 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 21:05:04 ===
+deleted Lex bot YUXSTOVFXD
+deleted IAM role NW-LexRole-f777ee
+bots left in account: none
+lambdas left: none
+=== teardown verified 21:05:07 ===
+```
+
+### Cost
+
+Estimated cost of the real run: **about $0.01 (a handful of Lex text requests; building and storing a bot is free)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

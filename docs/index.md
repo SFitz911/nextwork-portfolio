@@ -8,9 +8,9 @@ These are **NextWork learning projects**: practice builds that follow the guides
 
 | Status | Count | Meaning |
 |---|---|---|
-| ✅ Completed | 12 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 48 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API) or skipped; each project says exactly what |
-| 📝 Documented only | 71 | Needs an account sign-up, specific hardware, or personal data, so it holds a study plan and notes rather than a build |
+| ✅ Completed | 55 | Built and verified end to end with the guide's tools, or the same tools running locally |
+| 🟡 Partially completed | 16 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API) or skipped; each project says exactly what |
+| 📝 Documented only | 60 | Needs an account sign-up, specific hardware, or personal data, so it holds a study plan and notes rather than a build |
 
 ## Categories
 

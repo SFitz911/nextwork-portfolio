@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-audit-family-photo-privacy](https://github.com/SFitz911/nextwork-audit-family-photo-privacy) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/0eec1df4-8bb6-4290-ae5b-5cef32155781) |
 
@@ -15,11 +15,11 @@
 *Use Claude Code to audit old devices and app access to family photos.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs my personal data; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The audit workflow runs end to end on a fictional, redacted inventory: devices under neutral aliases, Photos and Location permissions with their exact labels, and App Privacy Report rows kept as behavior context only. It produces read-only recommendations (Keep/Reduce/Remove/Verify Manually), recounts after the owner-approved changes, and computes the secret mission's confidence-aware risk score. There's no real iPhone or Apple Account, and the recommendation table comes from deterministic rules rather than a Claude Code session.
 
 ## Overview
 
-Use Claude Code to audit old devices and app access to family photos. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Old devices and over-permissioned apps are how family photos leak. The guide audits them from the owner's iPhone settings with Claude Code as a read-only organizer. The owner makes every change. This build keeps the same data-minimization rules: aliases only, owner answers treated as statements and never as machine dates, and a contacted domain never treated as proof of tracking.
 
 **The guide's goals:**
 
@@ -30,12 +30,15 @@ Use Claude Code to audit old devices and app access to family photos. This repo 
 
 ## Skills & tools
 
-Privacy auditing, Claude Code
+Privacy auditing, Data minimization, Python, Risk scoring, Claude Code (dontAsk)
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `audit-notes.txt`: the redacted inventory (fictional): 5 devices, 5 Photos permissions, 3 Location permissions, 2 App Privacy Report rows, and baseline counts.
+- `recommend.py`: the guide's read-only prompt rules as code. It outputs only Keep/Reduce/Remove/Verify Manually, never infers a last-seen date, and never lets a domain contact justify Remove on its own.
+- `recount.py` + `audit-notes-after.txt`: the same four counts after the owner applies only the approved changes (devices 5→4, Photos full access 3→1, Always location 2→1).
+- `risk_score.py` (secret mission): every point comes from a named rule in a published schema, scaled by confidence. Behavior evidence adds at most 1 point and is context only.
+- `test_audit.py`: 5 tests covering allowed recommendations, no invented dates, the domain-contact rule, reproducible scores, and the recounts.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +50,41 @@ Privacy auditing, Claude Code
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+python recommend.py        # read-only recommendation table
+python risk_score.py       # secret mission: ranked, explainable risk scores
+python recount.py audit-notes.txt audit-notes-after.txt
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-audit-family-photo-privacy/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-audit-family-photo-privacy/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/0eec1df4-8bb6-4290-ae5b-5cef32155781>
-
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
-
-### Step 1: Set Up a Private Audit Workspace
-
-- [ ] Confirm that the Mac and iPhone meet the audit requirements.
-- [ ] Authenticate a verified Claude Code installation with eligible paid access.
-- [ ] Create the only redacted file intended for Claude Code to inspect.
-- [ ] Click the Apple menu in the top-left corner of the Mac screen.
-- [ ] Select About This Mac.
-- [ ] Confirm that the Mac runs macOS 13.0 or later.
-- [ ] Confirm that the Mac has at least 4 GB of memory.
-- [ ] On the iPhone, open Settings.
-
-### Step 2: Check App Privacy Report Status
-
-- [ ] Check the current App Privacy Report state.
-- [ ] Inspect available behavior evidence without retaining sensitive details.
-- [ ] Record the report status and its role in the audit.
-- [ ] Open Settings on the iPhone.
-- [ ] Tap Privacy & Security.
-- [ ] Tap App Privacy Report.
-- [ ] Ask the owner to approve activation if Turn on App Privacy Report is displayed.
-- [ ] Tap Turn on App Privacy Report after the owner approves.
-
-### Step 3: Build a Redacted Access Inventory
-
-- [ ] Inventory every signed-in device with a neutral alias.
-- [ ] Inventory broad Photos access plus Location Services access set to Always.
-- [ ] Attach limited domain context before recording baseline counts.
-- [ ] Return to the Settings app on the owner's iPhone.
-- [ ] Tap the owner's name at the top of Settings.
-- [ ] Scroll through the complete device list from the first entry to the last.
-- [ ] Keep each device entry closed to avoid exposing details that this audit does not need.
-- [ ] Switch back to audit-notes.txt in TextEdit.
-
-### Step 4: Generate Read-Only Recommendations
-
-- [ ] Set Terminal's working directory to family-photo-audit.
-- [ ] Generate a confidence-labeled recommendation table in restricted mode.
-- [ ] Record only the recommendation labels accepted by the owner.
-- [ ] Return to the Terminal window from the setup step.
-- [ ] Type cd followed by one space.
-- [ ] In Finder, select Documents in the sidebar.
-- [ ] Drag family-photo-audit from Finder into Terminal.
-- [ ] Press Return in Terminal.
-
-### Step 5: Apply Approved Fixes and Recount
-
-- [ ] Review connected devices with the owner.
-- [ ] Reduce selected Photos access and Location Services access.
-- [ ] Recount every category from the baseline.
-- [ ] Switch back to Settings on the iPhone.
-- [ ] Tap Privacy & Security.
-- [ ] Tap Safety Check.
-- [ ] Tap Manage Sharing & Access.
-- [ ] Review the connected devices with the owner.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+```bash
+/workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_audit.py && /workspace/nextwork-portfolio/.venv/bin/python recommend.py | grep -q 'Verify Manually' && /workspace/nextwork-portfolio/.venv/bin/python risk_score.py | head -3
+```
 
 ## What isn't done, and why
 
-It works on my own personal data and accounts, which I keep out of a public learning portfolio. It audits my own old devices and app access to family photos.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+The guide audits a real iPhone and Apple Account (Safety Check, Settings, App Privacy Report) with the owner. I don't have one to audit, and I won't use personal devices, so the inventory is fictional. The guide also has Claude Code produce the recommendation table in dontAsk mode. Here the same rules are deterministic code, because the local model couldn't reliably drive that Claude Code session.
 
 ---
 
 Original project: <https://nextwork.ai/projects/0eec1df4-8bb6-4290-ae5b-5cef32155781> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-audit-family-photo-privacy/blob/main/docs/verification.txt):
+
+```text
+$ /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_audit.py && /workspace/nextwork-portfolio/.venv/bin/python recommend.py | grep -q 'Verify Manually' && /workspace/nextwork-portfolio/.venv/bin/python risk_score.py | head -3
+
+.....                                                                    [100%]
+5 passed in 0.05s
+ 5.0  P5  Remove          App E (coupon app)       photos_full_access, photos_unused_purpose, behavior_context_present (max 1, context only)
+ 4.0  L1  Reduce          App B (social)           location_always, location_unexpected_or_unsure, behavior_context_present (max 1, context only)
+ 2.4  D5  Verify Manually Windows PC               device_not_recognized, device_use_unsure
+
+[exit code 0]
+```
+

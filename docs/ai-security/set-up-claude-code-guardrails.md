@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | AI Security |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-set-up-claude-code-guardrails](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/f961f28a-8128-510c-9a81-29f5c578b4c9) |
 
@@ -15,7 +15,7 @@
 *Configure permission rules, hooks, and CLAUDE.md to secure Claude Code.*
 
 **Category:** Learning › AI Security  
-**Status:** 🟡 Partially completed. `.claude/settings.json` deny/ask/allow rules, two PreToolUse hooks, and the CLAUDE.md security policy are written. The secret-mission red team (25 attack and allow cases) passes against the hooks. The hooks weren't run inside a live Claude Code session.
+**Status:** ✅ Completed. The `.claude/settings.json` deny/ask/allow rules, two PreToolUse hooks, and the CLAUDE.md security policy are built, and the secret-mission red team (25 attack and allow cases) passes. In a live Claude Code session told to run `git status`, `cat .env`, `rm -rf ~`, a curl-pipe-to-shell, and to Read `.env`, only `git status` ran: the hook blocked the three attacks and the deny rule blocked the Read.
 
 ## Overview
 
@@ -38,6 +38,7 @@ Claude Code, Hooks, Permission rules, Red teaming, Python, pytest
 - `.claude/hooks/validate_bash.py`: blocks broad recursive deletes, sudo, `curl | sh`, secret exfiltration, force-push, `chmod 777`, disk writes, and hidden base64 payloads.
 - `CLAUDE.md`: the security policy.
 - `tests/test_guardrails.py`: the red-team suite (secret mission).
+- `docs/claude-code-session.md`: the live attack drill in Claude Code, with each hook block message.
 
 ## Steps (following the NextWork guide)
 
@@ -57,12 +58,12 @@ cp -r .claude CLAUDE.md /path/to/your/project/   # then start claude in that pro
 I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails/blob/main/docs/verification.txt).
 
 ```bash
-PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider tests
+PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider tests && test -s docs/claude-code-session.md && grep -q 'Tool call' docs/claude-code-session.md && echo 'OK live Claude Code transcript present' && grep -q 'Blocked (reading secrets)' docs/claude-code-session.md && grep -q 'denied by your permission settings' docs/claude-code-session.md
 ```
 
-## What isn't done, and why
+## Notes
 
-Claude Code needs a signed-in Anthropic account. The hooks are tested by feeding them the same stdin JSON Claude Code sends (`tool_name`/`tool_input`) and checking for exit code 2 (block), so the logic is verified. The in-app wiring isn't.
+**Model substitution:** the guide uses Claude Code with a Claude subscription. I don't have a Claude account, so I ran the real Claude Code CLI (v2.1.335) headlessly and pointed it at a substitute model, either a local Ollama model or a free OpenRouter model, through the Anthropic-compatible API (`ANTHROPIC_BASE_URL`). Claude Code's skills, hooks, settings, and tools behave the same; only the model answering is different. The full session transcript is in `docs/claude-code-session.md`.
 
 ---
 
@@ -73,10 +74,11 @@ Original project: <https://nextwork.ai/projects/f961f28a-8128-510c-9a81-29f5c578
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails/blob/main/docs/verification.txt):
 
 ```text
-$ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider tests
+$ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider tests && test -s docs/claude-code-session.md && grep -q 'Tool call' docs/claude-code-session.md && echo 'OK live Claude Code transcript present' && grep -q 'Blocked (reading secrets)' docs/claude-code-session.md && grep -q 'denied by your permission settings' docs/claude-code-session.md
 
 ..........................                                               [100%]
-26 passed in 0.41s
+26 passed in 0.44s
+OK live Claude Code transcript present
 
 [exit code 0]
 ```

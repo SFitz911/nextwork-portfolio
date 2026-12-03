@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Data & Serverless |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-fetch-data-with-aws-lambda](https://github.com/SFitz911/nextwork-fetch-data-with-aws-lambda) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/465096ce-f136-53fb-8a99-ebab7c406cd9) |
 
@@ -15,7 +15,7 @@
 *Learn how to retrieve DynamoDB table data using AWS Lambda function!*
 
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** 🟡 Partially completed. I wrote the DynamoDB UserData table, the Node.js Lambda, and a least-privilege inline IAM policy (secret mission) as Terraform and applied them to a local AWS mock. The handler's tests pass against the mocked DynamoDB. Not deployed to real AWS.
+**Status:** ✅ Completed. Deployed the RetrieveUserData Lambda (Node.js 20) with a GetItem-only IAM policy and the UserData table on real AWS. `aws lambda invoke` returned the user for userId 1 and null for an unknown user. Everything was torn down, including the CloudWatch log group Lambda creates on its own.
 
 ## Overview
 
@@ -71,9 +71,44 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 (cd lambda && npm install --silent --no-audit --no-fund >/dev/null) && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
 ```
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-fetch-data-with-aws-lambda` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails. (In the transcript, the label "tests pass against the mocked DynamoDB" is just the name of the local test. In this run it pointed at real DynamoDB.)
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-fetch-data-with-aws-lambda/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 3 CHECKS PASSED
+$ ./real-extra.sh
+$ aws lambda invoke --function-name RetrieveUserData --payload '{"userId":"1"}'
+200
+response: {"email":"test@example.com","name":"Test User","userId":"1"}
+$ aws lambda invoke --function-name RetrieveUserData --payload '{"userId":"2"}'
+200
+response: null
+```
+
+### Teardown
+
+Resources were up from 20:08 to 20:11 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 20:09 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-fetch-data-with-aws-lambda
+Destroy complete! Resources: 5 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-fetch-data-with-aws-lambda
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-fetch-data-with-aws-lambda (should be empty)
+=== teardown verified 20:10 CST ===
+$ aws logs delete-log-group --log-group-name /aws/lambda/RetrieveUserData   (auto-created by Lambda on first invoke, not managed by Terraform; deleted 20:11 CST)
+```
+
+### Cost
+
+Estimated cost of the real run: **$0.00 (a handful of Lambda invocations and DynamoDB requests, inside the always-free tiers)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

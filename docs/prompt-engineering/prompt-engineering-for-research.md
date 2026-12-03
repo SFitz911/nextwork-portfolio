@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Prompt Engineering |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-prompt-engineering-for-research](https://github.com/SFitz911/nextwork-prompt-engineering-for-research) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/ab15adf9-b347-5635-9366-981dd567d992) |
 
@@ -15,7 +15,7 @@
 *Master four prompting techniques to supercharge your research workflow.*
 
 **Category:** Learning › Prompt Engineering  
-**Status:** 🟡 Partially completed. All four techniques (role, iterative, chain-of-thought, adversarial) and the secret-mission mega-prompt template ran on a local model against one fictional research question. Outputs are saved.
+**Status:** ✅ Completed. All four techniques (role, iterative multi-turn, chain-of-thought, adversarial review) and the secret-mission mega-prompt template ran against one fictional research question, and the outputs are saved. The model is a local open model instead of Claude.
 
 ## Overview
 
@@ -51,9 +51,9 @@ Role prompting, Iterative prompting, Chain-of-thought, Adversarial prompting, Re
 ## How to run
 
 ```bash
-ollama pull qwen2.5:1.5b
+ollama pull qwen2.5:3b
 pip install ollama
-python run_prompts.py        # writes outputs/*.md
+MODEL=qwen2.5:3b python run_prompts.py        # writes outputs/*.md
 ```
 To use the prompts with ChatGPT/Claude, paste the files from `prompts/` (turns are separated by `---FOLLOWUP---`).
 
@@ -65,9 +65,9 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 rm -rf outputs &&  PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python run_prompts.py && python3 check_outputs.py difference
 ```
 
-## What isn't done, and why
+## Notes
 
-The guide runs these prompts in Claude (a signed-in account). I didn't use an account, so every prompt ran on a small local model (qwen2.5:1.5b via Ollama). The prompts and techniques are the deliverable, and the outputs are real but weaker than a frontier model's.
+**Model substitution:** the guide runs these prompts in Claude. I don't have an account there, so every prompt ran on a local open model (qwen2.5:3b via Ollama). The prompts and techniques are the deliverable and work the same in any chat model; paste the files from `prompts/` into Claude to use them there. A 3B model's answers are weaker than a frontier model's, so judge the outputs as evidence that each technique was run, not as expert content.
 
 ---
 
@@ -85,12 +85,12 @@ wrote outputs/2-iterative-survey.md (3 turn(s))
 wrote outputs/3-chain-of-thought.md (1 turn(s))
 wrote outputs/4-adversarial.md (1 turn(s))
 wrote outputs/5-mega-prompt.md (1 turn(s))
-OK 1-role.md: 575 words
-OK 2-iterative-survey.md: 965 words
-OK 3-chain-of-thought.md: 421 words
-OK 4-adversarial.md: 568 words
-OK 5-mega-prompt.md: 652 words
-OK some output mentions 'difference': 1-role.md
+OK 1-role.md: 597 words
+OK 2-iterative-survey.md: 791 words
+OK 3-chain-of-thought.md: 513 words
+OK 4-adversarial.md: 419 words
+OK 5-mega-prompt.md: 587 words
+OK some output mentions 'difference': 3-chain-of-thought.md
 
 [exit code 0]
 ```

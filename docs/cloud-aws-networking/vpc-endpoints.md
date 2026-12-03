@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Networking |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-vpc-endpoints](https://github.com/SFitz911/nextwork-vpc-endpoints) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/749fab76-0a0b-5822-9b31-c7863050c9bd) |
 
@@ -15,7 +15,7 @@
 *Connect your VPC to other AWS services directly, no internet needed!*
 
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** 🟡 Partially completed. I wrote the S3 gateway VPC endpoint and an endpoint-only bucket policy as Terraform, applied them to a local AWS mock, and verified them. The moto mock doesn't evaluate `aws:sourceVpce` conditions, so the real allow/deny behavior wasn't exercised. Not deployed to real AWS.
+**Status:** ✅ Completed. Real AWS proof of the endpoint-only bucket policy: from the EC2 instance, S3 access through the gateway endpoint was allowed. With the endpoint removed from the route table, the same call got AccessDenied (explicit deny in the bucket policy). Re-attaching the endpoint allowed it again. Everything was torn down afterwards.
 
 ## Overview
 
@@ -71,9 +71,52 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
 ```
 
-## What isn't done, and why
+## Real AWS deployment (2026-12-02)
 
-I built the infrastructure as Terraform and applied it to a local [moto](https://github.com/getmoto/moto) mock of the AWS APIs, with boto3 checks confirming each resource. I didn't create a real AWS account or spend money, so console-only steps and anything that needs real running instances or network traffic (SSH, ping, live traffic) weren't run. To finish on real AWS, run `terraform apply` with your own credentials.
+I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-vpc-endpoints` so I could prove nothing was left behind.
+
+How I ran it: `./real-aws-run.sh` (in this repo) does `terraform init/apply` with my AWS profile, runs `checks.py` against the real account, runs `real-extra.sh` for the live tests, and then always runs `terraform destroy`, even if a step fails. To get onto the instances I used EC2 Instance Connect with a throwaway SSH key that is only valid for 60 seconds. No key pairs were created in AWS and no keys were saved. One safety change from the guide: the deny policy exempts the admin principal that runs Terraform (`aws:PrincipalArn`). Without that, the policy locks out everyone except the root user, including the teardown.
+
+**Evidence** (excerpt; the full, sanitized transcript is in [`docs/aws-real-run.txt`](https://github.com/SFitz911/nextwork-vpc-endpoints/blob/main/docs/aws-real-run.txt), with the account ID redacted):
+
+```text
+$ python3 checks.py   (against the real account)
+ALL 8 CHECKS PASSED
+$ ./real-extra.sh
+--- public route table now has an S3 prefix-list route via the endpoint
+10.0.0.0/16	local
+0.0.0.0/0	igw-08a6db9916c40bb03
+pl-63a5400a	vpce-0bcdb7553610809d5
+--- 1) from the instance, via the endpoint: allowed
+2026-12-03 02:00:49         17 nextwork-file-1.txt
+2026-12-03 02:00:49         17 nextwork-file-2.txt
+--- 2) detach the endpoint from the route table -> S3 traffic leaves via the internet gateway instead
+True
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/NextWorkEC2S3Access/i-03d28bc5ef060f731 is not authorized to perform: s3:ListBucket on resource: "arn:aws:s3:::nextwork-vpc-project-fb906741" with an explicit deny in a resource-based policy
+(AccessDenied expected: the bucket policy denies anything that doesn't arrive via the endpoint)
+--- 3) re-attach the endpoint -> allowed again
+True
+2026-12-03 02:00:49         17 nextwork-file-1.txt
+2026-12-03 02:00:49         17 nextwork-file-2.txt
+```
+
+### Teardown
+
+Resources were up from 20:00 to 20:04 CST on 2026-12-02, then destroyed and verified gone:
+
+```text
+=== TEARDOWN 2026-12-02 20:03 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var ami_id=ami-000d209a4fc9822c4 -var project_tag=nextwork-vpc-endpoints -var ssh_cidr=0.0.0.0/0
+Destroy complete! Resources: 18 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-vpc-endpoints
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-vpc-endpoints (should be empty)
+=== teardown verified 20:04 CST ===
+```
+
+### Cost
+
+Estimated cost of the real run: **about $0.01 (one t2.micro for about 4 minutes; gateway endpoints for S3 are free)**. The account has a $50/month budget with email alerts at $5, $20 and $40, and the whole AWS series is logged in a private spend ledger.
 
 ---
 

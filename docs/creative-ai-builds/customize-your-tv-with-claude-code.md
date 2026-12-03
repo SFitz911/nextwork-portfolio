@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-customize-your-tv-with-claude-code](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/d1f93300-eaec-401a-876c-d627e974a28b) |
 
@@ -15,11 +15,11 @@
 *Use Claude Code to safely replace your Android TV launcher and prove recovery.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs physical hardware; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The supervised cleanup workflow is built and runs end to end against a simulated Android TV: a read-only probe, a dated recovery record, a reviewed approved list disabled in small batches (with a guard that refuses essential packages), a guarded launcher handover, a verified restore, reapply, and an ADB lock-down that's proven by a refused connection. No real TV was touched.
 
 ## Overview
 
-Use Claude Code to safely replace your Android TV launcher and prove recovery. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Customizing a TV over ADB is easy to get wrong and hard to undo. This project is mostly safety rails: look before touching, save a recovery record first, change only an approved list in small batches, prove the restore works, then close the debugging port.
 
 **The guide's goals:**
 
@@ -30,12 +30,13 @@ Use Claude Code to safely replace your Android TV launcher and prove recovery. T
 
 ## Skills & tools
 
-ADB, Android TV, Recovery planning
+Python, ADB / Android, Change management, Reversible operations, Simulation
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `tv.py`: `probe` (read-only model/SDK/firmware/HOME owner), `backup` (dated recovery record), `candidates`, `disable LIST` (batches of 3, refuses protected packages), `launcher` (install, verify, then hand over HOME), `restore RECORD` (verified against the record), `lock` (disables ADB and proves the connection is refused), and `screenshot`.
+- `faketv.py`: a stateful simulated TV that answers the same `adb shell` commands. Real TVs use `--host IP:PORT` through the real `adb` binary.
+- `demo.sh`: the guide's whole flow in order, from probe to before shot, backup, review, guard test, batch disable, launcher, restore, reapply, final shot, and ADB lock.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +48,84 @@ ADB, Android TV, Recovery planning
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+bash demo.sh                                   # simulated TV
+# real TV (after enabling network debugging and pairing with `adb pair`):
+python tv.py --host 192.168.1.50:5555 probe
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/d1f93300-eaec-401a-876c-d627e974a28b>
+```bash
+mkdir -p docs && PYTHON=/workspace/nextwork-portfolio/.venv/bin/python bash demo.sh | tee docs/demo-run.txt && grep -q 'restore verified' docs/demo-run.txt && grep -q 'refused (good)' docs/demo-run.txt
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Prepare Your Mac and Safety Rails
-
-- [ ] Check the Mac toolchain and record every installed version.
-- [ ] Install the required development tools through a supported Homebrew setup.
-- [ ] Prepare CleanYourTV and start Claude Code with Manual permissions.
-- [ ] Press Cmd+Space to open Spotlight.
-- [ ] Type Terminal into the search field.
-- [ ] Press Return to open macOS Terminal.
-- [ ] Check your macOS version by running this command:
-- [ ] Check your existing Claude Code installation by running this command:
-
-### Step 2: Connect and Probe the TV
-
-- [ ] Enable only the debugging route that your TV provides.
-- [ ] Authorize a read-only connection from your Mac.
-- [ ] Probe compatibility and capture the stock Home.
-- [ ] Open Settings on the TV using its physical remote.
-- [ ] Select Device Preferences.
-- [ ] Select About.
-- [ ] Highlight Build.
-- [ ] Press OK seven times.
-
-### Step 3: Back Up and Apply Approved Cleanup
-
-- [ ] Create a dated package-state backup with a recovery plan.
-- [ ] Review every cleanup candidate before adding it to the approved list.
-- [ ] Disable the approved packages in small batches before testing the TV.
-- [ ] Switch back to the Claude Code session from earlier.
-- [ ] Ask Claude to follow the Back up first section of PROMPT.md.
-- [ ] Ask Claude to create a dated recovery folder under backups/<dated-run>/.
-- [ ] Ask Claude to save the full package list in the dated recovery folder.
-- [ ] Ask Claude to save the existing disabled-package list in the dated recovery folder.
-
-### Step 4: Install and Personalize Clean Home
-
-- [ ] Install CleanYourTV 3.3 through the guarded launcher handover.
-- [ ] Apply the built-in minimal theme before arranging your favorite apps.
-- [ ] Verify essential controls before capturing the personalized Home.
-- [ ] Switch back to the Claude Code session from earlier.
-- [ ] Ask Claude to rerun the repository compatibility checks.
-- [ ] Use your recorded TV address in place of <TV-IP> in the command below.
-- [ ] Ask Claude to build and install the launcher by running this command:
-- [ ] The TV_HOST value limits this installation to your recorded TV.
-
-### Step 5: Prove Recovery and Lock ADB
-
-- [ ] Prove that the saved recovery record returns the original launcher and package state.
-- [ ] Reapply the approved cleanup with the personalized minimal Home.
-- [ ] Prove that every recorded network debugging port refuses connections.
-- [ ] Return to the ordinary Terminal window in the existing cleanyourtv directory.
-- [ ] Replace <TV-IP> in the command below with the recorded TV address.
-- [ ] Replace <approved-list> with approved-debloat.txt.
-- [ ] Restore the original package and Home state by running this command:
-- [ ] The TV_HOST value directs the repository workflow to your authorized TV.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+The guide uses the CleanYourTV repository's own scripts (`tools/tv.py`, `disable.sh`, `restore.sh`, `theme.sh`) on a Mac. I rebuilt the same safety sequence as one small Python CLI.
 
 ## What isn't done, and why
 
-It needs physical hardware that isn't attached to my build machine (a headless Linux server). It needs an Android TV reachable over ADB.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+There's no TV. Everything ran against a simulated Android TV, so there are no real screenshots, the remote-control checks (Settings, HDMI input, three favorite apps) weren't done, and the secret mission (timing three remote routes and rearranging tiles with the physical remote) needs the real TV and remote. The guide also uses Claude Code to drive the workflow, and I wrote the CLI myself. To finish, run `tv.py --host` against your own TV, following `demo.sh`'s order.
 
 ---
 
 Original project: <https://nextwork.ai/projects/d1f93300-eaec-401a-876c-d627e974a28b> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code/blob/main/docs/verification.txt):
+
+```text
+$ mkdir -p docs && PYTHON=/workspace/nextwork-portfolio/.venv/bin/python bash demo.sh | tee docs/demo-run.txt && grep -q 'restore verified' docs/demo-run.txt && grep -q 'refused (good)' docs/demo-run.txt
+
+== 1. read-only probe
+model                        Demo Google TV 55 (simulated)
+android                      12
+sdk                          31
+firmware                     STVM.240905.001
+home_owner                   com.google.android.apps.tv.launcherx/.home.HomeActivity
+third_party_home_supported   True
+read-only probe: no package or setting was changed
+== 2. before screenshot
+shots/01-before.png [screenshot: home=com.google.android.apps.tv.launcherx, disabled=0]
+== 3. dated backup
+record: backups/recovery-2026-12-02.json
+== 4. cleanup candidates
+candidate (needs your approval): com.google.android.play.games
+candidate (needs your approval): com.google.android.tvrecommendations
+candidate (needs your approval): com.vendor.adplatform
+candidate (needs your approval): com.vendor.shoppingchannel
+# approved after review (kept play.games):
+com.google.android.tvrecommendations
+com.vendor.adplatform
+com.vendor.shoppingchannel
+== 5. guard: a list with an essential package is refused
+== 6. disable approved packages in batches
+Package com.google.android.tvrecommendations new state: disabled-user
+Package com.vendor.adplatform new state: disabled-user
+Package com.vendor.shoppingchannel new state: disabled-user
+batch 1 done; check Settings, HDMI input and voice on the TV before the next batch
+== 7. guarded launcher handover
+Success
+Success: set home activity
+home_owner                   com.cleanyourtv.launcher/.Home
+== 8. restore from the recovery record
+Package com.google.android.tvrecommendations new state: enabled
+Package com.vendor.adplatform new state: enabled
+Package com.vendor.shoppingchannel new state: enabled
+Success: set home activity
+restore verified: package state and HOME match the recovery record
+shots/02-restored.png [screenshot: home=com.google.android.apps.tv.launcherx, disabled=0]
+== 9. reapply cleanup + launcher
+shots/99-final.png [screenshot: home=com.cleanyourtv.launcher, disabled=3]
+== 10. lock ADB
+network debugging disabled; connection refused as expected
+probe after lock: refused (good)
+refusing: approved list contains protected packages ['com.android.tv.settings']
+
+[exit code 0]
+```
+

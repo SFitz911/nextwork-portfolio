@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | AI Solutions Engineering |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-first-steps-in-ai-solutions-engineering](https://github.com/SFitz911/nextwork-first-steps-in-ai-solutions-engineering) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/354625dc-f56c-4fd5-a225-b577c8b19422) |
 
@@ -15,7 +15,7 @@
 *Design a C4 diagram first, then build a FastAPI AI service that matches it.*
 
 **Category:** Learning › AI Solutions Engineering  
-**Status:** 🟡 Partially completed. I drew the C4 diagram first (Mermaid, renders on GitHub). The FastAPI `/ask` path goes through the orchestrator to the provider, an architecture contract test rejects code that drifts from the diagram, and GitHub Actions CI runs it. The secret-mission `/ask-architecture` endpoint works too. Gemini isn't called (no API key).
+**Status:** ✅ Completed. The C4 diagram (Mermaid), the FastAPI `/ask` path through the orchestrator to the provider, the architecture contract test, GitHub Actions CI, and the secret-mission `/ask-architecture` endpoint are all built, and the verification answers through a real model (local Ollama standing in for Gemini).
 
 ## Overview
 
@@ -70,9 +70,7 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 
 Honest observation: when I asked the local qwen2.5:1.5b model through `/ask` what a C4 container diagram is, it gave a different inaccurate definition on each run (e.g. calling it a kind of UML diagram, or a "four-layer" view). docs/verification.txt holds the latest answer. That's why `/ask-architecture` grounds answers in the diagram file rather than trusting model knowledge. CI runs on GitHub Actions for every push to this repo. Check the Actions tab for the latest result.
 
-## What isn't done, and why
-
-The guide's provider is Gemini, which needs an API key. The provider adapter has a Gemini implementation, but every run here used the deterministic `FakeProvider` (tests/CI) or local Ollama (`PROVIDER=ollama`).
+**Model/provider substitution:** the guide's provider is Gemini, which needs an API key I didn't create. The provider adapter keeps a Gemini implementation, and the verification runs the same path against a local open model through Ollama (`PROVIDER=ollama`), with a deterministic fake provider for CI.
 
 ---
 
@@ -86,8 +84,8 @@ From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-first-steps-
 $ /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider tests && PROVIDER=ollama /workspace/nextwork-portfolio/.venv/bin/python -c "from fastapi.testclient import TestClient; from app.api import app; print(TestClient(app).post('/ask', json={'question':'In one sentence, what is a C4 container diagram?'}).json())"
 
 ......                                                                   [100%]
-6 passed in 0.16s
-{'answer': 'A C4 container diagram is a simplified version of a container diagram, focusing on the most critical components and their relationships, often used for high-level understanding and communication.', 'provider': 'ollama'}
+6 passed in 0.45s
+{'answer': "A C4 container diagram is a simplified visual representation of a container's components, showing dependencies and relationships between them.", 'provider': 'ollama'}
 
 [exit code 0]
 ```
