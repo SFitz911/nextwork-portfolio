@@ -96,12 +96,12 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Getting Started with Gemini | 🟡 Partially completed | [docs](everyday-ai/getting-started-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-gemini) |
 | Build an Event Agent with Gemini | 🟡 Partially completed | [docs](everyday-ai/build-an-event-agent-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-build-an-event-agent-with-gemini) |
 | Study Smarter with Gemini Notebook | 🟡 Partially completed | [docs](everyday-ai/study-smarter-with-gemini-notebook.md) | [repo](https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook) |
-| Build a Smart Google Sheet with Gemini | 📝 Documented only | [docs](everyday-ai/build-a-smart-google-sheet-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-build-a-smart-google-sheet-with-gemini) |
-| Analyze Google Sheets Data with Gemini | 📝 Documented only | [docs](everyday-ai/analyze-google-sheets-data-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-analyze-google-sheets-data-with-gemini) |
+| Build a Smart Google Sheet with Gemini | 🟡 Partially completed | [docs](everyday-ai/build-a-smart-google-sheet-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-build-a-smart-google-sheet-with-gemini) |
+| Analyze Google Sheets Data with Gemini | 🟡 Partially completed | [docs](everyday-ai/analyze-google-sheets-data-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-analyze-google-sheets-data-with-gemini) |
 | Gemini AI Email Assistant | 📝 Documented only | [docs](everyday-ai/gemini-ai-email-assistant.md) | [repo](https://github.com/SFitz911/nextwork-gemini-ai-email-assistant) |
-| Getting Started with Grok | 📝 Documented only | [docs](everyday-ai/getting-started-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-grok) |
-| Build a business idea agent with Grok | 📝 Documented only | [docs](everyday-ai/build-a-business-idea-agent-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-build-a-business-idea-agent-with-grok) |
-| Find Student Discounts with AI | 📝 Documented only | [docs](everyday-ai/find-student-discounts-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-find-student-discounts-with-ai) |
+| Getting Started with Grok | 🟡 Partially completed | [docs](everyday-ai/getting-started-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-grok) |
+| Build a business idea agent with Grok | 🟡 Partially completed | [docs](everyday-ai/build-a-business-idea-agent-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-build-a-business-idea-agent-with-grok) |
+| Find Student Discounts with AI | 🟡 Partially completed | [docs](everyday-ai/find-student-discounts-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-find-student-discounts-with-ai) |
 | Find Internships with AI | 📝 Documented only | [docs](everyday-ai/find-internships-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-find-internships-with-ai) |
 
 ## Content Creation

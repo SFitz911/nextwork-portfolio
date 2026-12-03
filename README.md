@@ -16,8 +16,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 54 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 46 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 31 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| 🟡 Partially completed | 51 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 26 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -141,13 +141,13 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Getting Started with Gemini | 🟡 Partially completed | [nextwork-getting-started-with-gemini](https://github.com/SFitz911/nextwork-getting-started-with-gemini) | [guide](https://nextwork.ai/projects/990c1a74-8678-4a00-98b6-b2f9ca9bb705) | — |
 | Build an Event Agent with Gemini | 🟡 Partially completed | [nextwork-build-an-event-agent-with-gemini](https://github.com/SFitz911/nextwork-build-an-event-agent-with-gemini) | [guide](https://nextwork.ai/projects/5925c1b3-58e5-40fc-9608-c04eeec3ed96) | — |
 | Study Smarter with Gemini Notebook | 🟡 Partially completed | [nextwork-study-smarter-with-gemini-notebook](https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook) | [guide](https://nextwork.ai/projects/818f95fc-2a57-4dc7-be6c-273a211f1a3b) | — |
+| Build a Smart Google Sheet with Gemini | 🟡 Partially completed | [nextwork-build-a-smart-google-sheet-with-gemini](https://github.com/SFitz911/nextwork-build-a-smart-google-sheet-with-gemini) | [guide](https://nextwork.ai/projects/31376ca6-977d-4bd9-8e94-2891ff503777) | — |
+| Analyze Google Sheets Data with Gemini | 🟡 Partially completed | [nextwork-analyze-google-sheets-data-with-gemini](https://github.com/SFitz911/nextwork-analyze-google-sheets-data-with-gemini) | [guide](https://nextwork.ai/projects/e67a6cd1-ed6d-444e-9f72-d6e7a7ca4998) | — |
+| Getting Started with Grok | 🟡 Partially completed | [nextwork-getting-started-with-grok](https://github.com/SFitz911/nextwork-getting-started-with-grok) | [guide](https://nextwork.ai/projects/7e3a5b5e-fdde-4b62-aaf3-432afec37503) | — |
+| Build a business idea agent with Grok | 🟡 Partially completed | [nextwork-build-a-business-idea-agent-with-grok](https://github.com/SFitz911/nextwork-build-a-business-idea-agent-with-grok) | [guide](https://nextwork.ai/projects/471a4e8b-17f3-4917-a64a-731588fd6561) | — |
+| Find Student Discounts with AI | 🟡 Partially completed | [nextwork-find-student-discounts-with-ai](https://github.com/SFitz911/nextwork-find-student-discounts-with-ai) | [guide](https://nextwork.ai/projects/60dea08b-8bdb-4824-8bec-e2f3acc8893e) | — |
 | Automate Your Calendar with AI | 📝 Documented only | [nextwork-automate-your-calendar-with-ai](https://github.com/SFitz911/nextwork-automate-your-calendar-with-ai) | [guide](https://nextwork.ai/projects/6ac4b62d-0558-51eb-a3cc-89522aa5cf45) | — |
-| Build a Smart Google Sheet with Gemini | 📝 Documented only | [nextwork-build-a-smart-google-sheet-with-gemini](https://github.com/SFitz911/nextwork-build-a-smart-google-sheet-with-gemini) | [guide](https://nextwork.ai/projects/31376ca6-977d-4bd9-8e94-2891ff503777) | — |
-| Analyze Google Sheets Data with Gemini | 📝 Documented only | [nextwork-analyze-google-sheets-data-with-gemini](https://github.com/SFitz911/nextwork-analyze-google-sheets-data-with-gemini) | [guide](https://nextwork.ai/projects/e67a6cd1-ed6d-444e-9f72-d6e7a7ca4998) | — |
 | Gemini AI Email Assistant | 📝 Documented only | [nextwork-gemini-ai-email-assistant](https://github.com/SFitz911/nextwork-gemini-ai-email-assistant) | [guide](https://nextwork.ai/projects/51572738-9a67-4c79-83f6-47e3c5ad40cf) | — |
-| Getting Started with Grok | 📝 Documented only | [nextwork-getting-started-with-grok](https://github.com/SFitz911/nextwork-getting-started-with-grok) | [guide](https://nextwork.ai/projects/7e3a5b5e-fdde-4b62-aaf3-432afec37503) | — |
-| Build a business idea agent with Grok | 📝 Documented only | [nextwork-build-a-business-idea-agent-with-grok](https://github.com/SFitz911/nextwork-build-a-business-idea-agent-with-grok) | [guide](https://nextwork.ai/projects/471a4e8b-17f3-4917-a64a-731588fd6561) | — |
-| Find Student Discounts with AI | 📝 Documented only | [nextwork-find-student-discounts-with-ai](https://github.com/SFitz911/nextwork-find-student-discounts-with-ai) | [guide](https://nextwork.ai/projects/60dea08b-8bdb-4824-8bec-e2f3acc8893e) | — |
 | Find Internships with AI | 📝 Documented only | [nextwork-find-internships-with-ai](https://github.com/SFitz911/nextwork-find-internships-with-ai) | [guide](https://nextwork.ai/projects/bf9da588-3a76-4146-95bf-4901d39b0ba6) | — |
 
 <a id="content-creation"></a>
