@@ -16,8 +16,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 54 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 58 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 19 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| 🟡 Partially completed | 63 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 14 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -92,14 +92,14 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Triage Incidents with LangGraph | ✅ Completed | [nextwork-triage-incidents-with-langgraph](https://github.com/SFitz911/nextwork-triage-incidents-with-langgraph) | [guide](https://nextwork.ai/projects/99102f24-d8e5-4201-add1-8b6e97e75030) | — |
 | Build a Resumable LangGraph Workflow | ✅ Completed | [nextwork-build-a-resumable-langgraph-workflow](https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow) | [guide](https://nextwork.ai/projects/f94db9b2-1157-404b-a559-83e8752f2f86) | — |
 | Build a Custom Agent Harness | ✅ Completed | [nextwork-build-a-custom-agent-harness](https://github.com/SFitz911/nextwork-build-a-custom-agent-harness) | [guide](https://nextwork.ai/projects/fbd360ae-3944-42e5-8cc2-2a8a8d6a55b8) | — |
+| Connect the Triage Workflow to Linear | 🟡 Partially completed | [nextwork-connect-the-triage-workflow-to-linear](https://github.com/SFitz911/nextwork-connect-the-triage-workflow-to-linear) | [guide](https://nextwork.ai/projects/65ae18a6-092b-495e-9d52-009c49772c86) | — |
 | Build an AI Triage Control Room | 🟡 Partially completed | [nextwork-build-an-ai-triage-control-room](https://github.com/SFitz911/nextwork-build-an-ai-triage-control-room) | [guide](https://nextwork.ai/projects/f77e3a7a-3b96-4738-904e-a891c945335a) | — |
+| Observe Agent Workflows with Langfuse | 🟡 Partially completed | [nextwork-observe-agent-workflows-with-langfuse](https://github.com/SFitz911/nextwork-observe-agent-workflows-with-langfuse) | [guide](https://nextwork.ai/projects/292ae7a1-55bb-4ab4-911c-ab1f55b31b90) | — |
 | Route AI Requests with LiteLLM | 🟡 Partially completed | [nextwork-route-ai-requests-with-litellm](https://github.com/SFitz911/nextwork-route-ai-requests-with-litellm) | [guide](https://nextwork.ai/projects/cbaf6dfa-47e0-4c46-9e9f-2bd53103eaee) | — |
-| Connect the Triage Workflow to Linear | 📝 Documented only | [nextwork-connect-the-triage-workflow-to-linear](https://github.com/SFitz911/nextwork-connect-the-triage-workflow-to-linear) | [guide](https://nextwork.ai/projects/65ae18a6-092b-495e-9d52-009c49772c86) | — |
+| Run a Stateful Agent on Agent Substrate | 🟡 Partially completed | [nextwork-run-a-stateful-agent-on-agent-substrate](https://github.com/SFitz911/nextwork-run-a-stateful-agent-on-agent-substrate) | [guide](https://nextwork.ai/projects/ac04a70c-17f1-497a-8533-e2875ffd56ab) | — |
+| Build a Jev-Gated Inbox Autopilot | 🟡 Partially completed | [nextwork-build-a-jev-gated-inbox-autopilot](https://github.com/SFitz911/nextwork-build-a-jev-gated-inbox-autopilot) | [guide](https://nextwork.ai/projects/bea79b47-5345-4f7b-982c-f34ab779524b) | — |
 | Deploy Linear Triage to Cloud Run | 📝 Documented only | [nextwork-deploy-linear-triage-to-cloud-run](https://github.com/SFitz911/nextwork-deploy-linear-triage-to-cloud-run) | [guide](https://nextwork.ai/projects/c28b3e09-d609-4648-bd35-e22af1ec2cfc) | — |
-| Observe Agent Workflows with Langfuse | 📝 Documented only | [nextwork-observe-agent-workflows-with-langfuse](https://github.com/SFitz911/nextwork-observe-agent-workflows-with-langfuse) | [guide](https://nextwork.ai/projects/292ae7a1-55bb-4ab4-911c-ab1f55b31b90) | — |
 | Use Linear and GitHub to Ship AI Fixes | 📝 Documented only | [nextwork-use-linear-and-github-to-ship-ai-fixes](https://github.com/SFitz911/nextwork-use-linear-and-github-to-ship-ai-fixes) | [guide](https://nextwork.ai/projects/526c4380-2b6d-4a0e-ae72-0aa18af3388c) | — |
-| Run a Stateful Agent on Agent Substrate | 📝 Documented only | [nextwork-run-a-stateful-agent-on-agent-substrate](https://github.com/SFitz911/nextwork-run-a-stateful-agent-on-agent-substrate) | [guide](https://nextwork.ai/projects/ac04a70c-17f1-497a-8533-e2875ffd56ab) | — |
-| Build a Jev-Gated Inbox Autopilot | 📝 Documented only | [nextwork-build-a-jev-gated-inbox-autopilot](https://github.com/SFitz911/nextwork-build-a-jev-gated-inbox-autopilot) | [guide](https://nextwork.ai/projects/bea79b47-5345-4f7b-982c-f34ab779524b) | — |
 
 <a id="local-llms-ollama"></a>
 ### Local LLMs (Ollama)
@@ -159,10 +159,10 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Automating Brand Marketing with Gemini | 🟡 Partially completed | [nextwork-automating-brand-marketing-with-gemini](https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini) | [guide](https://nextwork.ai/projects/5a9a0586-7a81-4d08-8c26-8be524e58234) | — |
 | Automating AI updates on X with Grok | 🟡 Partially completed | [nextwork-automating-ai-updates-on-x-with-grok](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) | [guide](https://nextwork.ai/projects/680d8933-f227-456c-bfda-f00e17e43eaf) | — |
 | Build an AI Content Agency with Grok Bot | 🟡 Partially completed | [nextwork-build-an-ai-content-agency-with-grok-bot](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) | [guide](https://nextwork.ai/projects/0660a79f-6254-41d5-84d8-5ab4eb9e17d1) | — |
+| Viral Carousels with Claude x Paper | 🟡 Partially completed | [nextwork-viral-carousels-with-claude-x-paper](https://github.com/SFitz911/nextwork-viral-carousels-with-claude-x-paper) | [guide](https://nextwork.ai/projects/49d9138c-228a-4eb4-8e43-952663b7cafd) | — |
 | Video Editing with Claude x Remotion | 🟡 Partially completed | [nextwork-video-editing-with-claude-x-remotion](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion) | [guide](https://nextwork.ai/projects/46c13d3b-662d-4995-982c-845625a17082) | — |
 | Edit Videos with AI | 📝 Documented only | [nextwork-edit-videos-with-ai](https://github.com/SFitz911/nextwork-edit-videos-with-ai) | [guide](https://nextwork.ai/projects/5610da9c-bb29-42b6-a4a4-e30420ec671d) | — |
 | Edit Videos with Claude Code | 📝 Documented only | [nextwork-edit-videos-with-claude-code](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) | [guide](https://nextwork.ai/projects/500af6ec-a904-4057-9002-1b1351d973de) | — |
-| Viral Carousels with Claude x Paper | 📝 Documented only | [nextwork-viral-carousels-with-claude-x-paper](https://github.com/SFitz911/nextwork-viral-carousels-with-claude-x-paper) | [guide](https://nextwork.ai/projects/49d9138c-228a-4eb4-8e43-952663b7cafd) | — |
 
 <a id="design-frontend"></a>
 ### Design & Frontend
