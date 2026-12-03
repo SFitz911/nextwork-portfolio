@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-generate-your-first-anatomy-figure](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/fc800e5d-42ae-42cd-b1c5-0d1d875b6e0d) |
 
@@ -13,55 +13,50 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Generate Your First Anatomy Figure](https://nextwork.ai/projects/fc800e5d-42ae-42cd-b1c5-0d1d875b6e0d) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partial
+**Status:** ✅ Completed
 
 ## Overview
 
-A moving figure can explain a mechanism faster than a paragraph, but only if its motion is true. This build makes a first-draft metronome, then audits it. The draft's straight-line tempo scale is the weak point, so the corrected version drives every number from a pendulum model and lets you take the mechanism apart.
+A figure is only trustworthy if its numbers come from the same model that moves its parts. The first draft computed tempo from a pendulum formula that ignored the escapement, so the review notes called that out; v2 integrates the swing and counts ticks, and a headless browser samples the drawn angle to prove the readout matches. The escapement in v2 is still a governor, not a real mechanism, and the notes say so.
 
 ## Summary
 
-The Anatomy skill was installed with the guide's `npx skills add wheresryan22/anatomy -g -a claude-code` (into an isolated Claude Code config). The real Claude Code CLI lists and launches `anatomy`, and the bundled dial-indicator reference was built and opened in headless Chrome. A local model could not generate the figure: the 7B coder was OOM-killed and the 3B looped into broken CSS. So the build agent wrote the standalone metronome page. In Chrome its pendulum swings at a measured 120 ticks/min, and dragging the weight up slowed both the readout and the measured swing (43 bpm). Review notes name the key simplification, a straight-line tempo scale. Secret mission: v2 computes tempo from a compound-pendulum model (the draft's "120" really swings at about 114) and E opens an exploded view. Partial because Claude Code + Anatomy didn't generate the figure and it isn't drawn with the skill's isometric kit.
+I installed the Anatomy skill with the guide's `npx skills add` command into the project, and real Claude Code used it to build an interactive isometric mechanical metronome: a plinth, a pendulum rod with a sliding weight you drag, and a live tempo readout, as one standalone light-theme HTML page. In headless Chrome the readout and the measured swing agree (119.98 BPM measured against 120.0 shown at the start; 171.4 and 72.7 at two dragged positions). The review notes name the biggest simplification. The secret mission is done: v2 replaces the free-pendulum formula with a simulated rod-and-spring model, and an Explode button (or the E key) pulls the case apart to show the pendulum, the escapement and the spring barrel.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
-Claude Code skills, Interactive SVG, Physics modelling, Browser testing (Playwright), Technical critique
+Claude Code (headless), Anatomy skill, Isometric SVG, Node.js, Headless Chrome (DevTools protocol), Pendulum physics
 
 ## What I built
 
-- `npx skills add wheresryan22/anatomy -g -a claude-code` installed the skill (into `~/.nw-anatomy/cc-home`, an isolated Claude Code config). `docs/skill-check.md`: the real Claude Code CLI's session lists `anatomy` among its skills, and the Skill tool returned "Launching skill: anatomy".
-- Reference figure: `node examples/dial-indicator/build.mjs --light`, opened in headless Chrome with no console errors (`docs/reference-dial-indicator.png`).
-- Generation attempt: the guide's `/anatomy` prompt went to local models (`tools/generate_draft.py`). qwen2.5-coder:7b was OOM-killed on this shared box. qwen2.5:3b produced 2,200 tokens of CSS that loops and never reaches a working page (`docs/local-model-draft-attempt.txt`), so it wasn't used.
-- `metronome.html`, the first draft written by the build agent: a light-theme metronome on a wooden plinth in a card (Fig 1, title, hint, live readout), with a draggable sliding weight, arrow keys, an escape wheel that ticks once per swing, and reduced-motion support. `docs/check-v1.json` (`tools/check_figure.mjs`): no page errors, the pendulum moves, the start readout is 120 bpm and the measured swing is 120 ticks/min. After dragging the weight up 90 px, the readout is 43 bpm and the measured swing is 43 ticks/min (`docs/v1-start.png`, `docs/v1-after-drag.png`).
-- `review-notes.md`: the guide's critique prompt answered by qwen2.5:3b (verbatim in `docs/review-raw-qwen2.5-3b.md`, with its two factual errors called out), then the reviewed critique. The most important assumption is the straight-line tempo-vs-position scale; the notes also cover constant amplitude, a decorative escapement, point masses and small angles, and why motion beats a paragraph.
-- Secret mission, `v2/metronome.html`: `bpmAt(s)` is the compound-pendulum period (50 g bob 4 cm below the pivot, 10 g sliding weight, 12 g/m rod). The scale marks sit at the model's positions, and E eases the case front, pendulum, clockwork and plinth apart and back. `docs/check-v2.json`: 120 bpm at 9.9 cm, measured 120 ticks/min, drag to 47 bpm and measured 47 ticks/min. Exploded = 1.00, then reassembled = 0.00, and the draft's 120 position really runs at 113.9 bpm (`docs/v2-start.png`, `docs/v2-after-drag.png`, `docs/v2-exploded.png`).
+- `figure/v1/metronome.html`: the first draft. `figure/v2/metronome.html`: the corrected figure with the exploded view (open it in Chrome). Both are built by `build.mjs` from the Anatomy kit.
+- `figure/v2/model.mjs`: the rod, weight and spring model; the page integrates it and counts ticks for the readout. `check-model.mjs` checks it in Node.
+- `figure/v2/measure.mjs`: opens the page in headless Chrome, samples the drawn arm angle every frame and compares measured tempo with the readout and the theory; output in `measure-output.json`, screenshots in `docs/`.
+- `review-notes.md`: the most important simplification, why motion teaches more than a paragraph, and the v2 changes.
+- `prompts/`, `docs/session-log.md`, `skills-lock.json`: my three prompts, a readable log of the sessions, and the skill version I used. The skill itself is not copied here; install it with `npx skills add wheresryan22/anatomy -a claude-code`.
 
 ## How to run
 
 ```bash
-npx skills add wheresryan22/anatomy -g -a claude-code
-# open the pages directly in Chrome:  metronome.html  (draft)   v2/metronome.html  (corrected, press E)
-NODE_PATH=<dir with playwright-core> node tools/check_figure.mjs $PWD/metronome.html $PWD/docs/v1 v1
-NODE_PATH=<dir with playwright-core> node tools/check_figure.mjs $PWD/v2/metronome.html $PWD/docs/v2 v2
+xdg-open figure/v2/metronome.html   # drag the weight, press E
+node figure/v2/check-model.mjs
+node figure/v2/measure.mjs        # needs Google Chrome
+# to rebuild: npx skills add wheresryan22/anatomy -a claude-code, then node figure/v2/build.mjs
 ```
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure/blob/main/docs/verification.txt).
 
 ```bash
-python3 -c "import json;a=json.load(open('docs/check-v1.json'));b=json.load(open('docs/check-v2.json'));assert not a['errors'] and not b['errors'] and a['pendulum_moving'] and b['pendulum_moving'];assert a['measured_ticks_per_min_start']==120 and b['measured_ticks_per_min_start']==120;assert a['measured_ticks_per_min_after_drag']<100 and b['measured_ticks_per_min_after_drag']<100;assert b['exploded']>0.99 and b['reassembled']<0.01;assert abs(b['model']['bpm_at_draft_120_position']-120)>3" && grep -q 'most important assumption' review-notes.md && grep -q 'compound pendulum' review-notes.md && grep -q 'Launching skill: anatomy' docs/skill-check.md && grep -q 'function bpmAt' v2/metronome.html && echo ANATOMY OK
+rm -rf /tmp/av && mkdir /tmp/av && cp -r figure /tmp/av/ && (cd /tmp/av && node figure/v2/check-model.mjs >/dev/null && node figure/v2/measure.mjs >/dev/null 2>&1 && python3 -c "import json;b=json.load(open('figure/v2/measure-output.json'));assert not b['errors'];[(lambda w:(abs(w['measuredBpm']-w['theoryBpm'])<0.5 or (_ for _ in ()).throw(AssertionError(k))))(b[k]) for k in ('startWindow','explodedWindow')]") && echo ANATOMY OK
 ```
 
 ## Notes
 
-Anatomy's own build pipeline (isometric kit, audits, line checks) is aimed at a frontier model working for 30–90 minutes. The figure here is a hand-written front elevation in the same card format, not a kit-built isometric drawing.
-
-## What isn't done, and why
-
-Claude Code didn't drive the generation. There's no Claude account, and the box's local models can't run the Anatomy skill: the 7B coder was OOM-killed and the 3B output was broken. So the build agent wrote both metronome pages, and the figure isn't drawn with the skill's isometric kit. The critique's first draft came from a local model and was corrected by the build agent. Chrome checks ran headless on Linux (Playwright), not in Chrome on a Mac.
+The v1 notes were written before its files moved into figure/v1, so a path or two in them is out of date. Claude Code chose a hanging pendulum for v1 and an inverted rod on a spring for v2, as in a wind-up metronome; the v2 amplitude is held by the escapement standing in for a real one. The measurement shows the page agrees with its own model, not with a real metronome.
 
 ---
 
@@ -72,7 +67,7 @@ Original project: <https://nextwork.ai/projects/fc800e5d-42ae-42cd-b1c5-0d1d875b
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure/blob/main/docs/verification.txt):
 
 ```text
-$ python3 -c "import json;a=json.load(open('docs/check-v1.json'));b=json.load(open('docs/check-v2.json'));assert not a['errors'] and not b['errors'] and a['pendulum_moving'] and b['pendulum_moving'];assert a['measured_ticks_per_min_start']==120 and b['measured_ticks_per_min_start']==120;assert a['measured_ticks_per_min_after_drag']<100 and b['measured_ticks_per_min_after_drag']<100;assert b['exploded']>0.99 and b['reassembled']<0.01;assert abs(b['model']['bpm_at_draft_120_position']-120)>3" && grep -q 'most important assumption' review-notes.md && grep -q 'compound pendulum' review-notes.md && grep -q 'Launching skill: anatomy' docs/skill-check.md && grep -q 'function bpmAt' v2/metronome.html && echo ANATOMY OK
+$ rm -rf /tmp/av && mkdir /tmp/av && cp -r figure /tmp/av/ && (cd /tmp/av && node figure/v2/check-model.mjs >/dev/null && node figure/v2/measure.mjs >/dev/null 2>&1 && python3 -c "import json;b=json.load(open('figure/v2/measure-output.json'));assert not b['errors'];[(lambda w:(abs(w['measuredBpm']-w['theoryBpm'])<0.5 or (_ for _ in ()).throw(AssertionError(k))))(b[k]) for k in ('startWindow','explodedWindow')]") && echo ANATOMY OK
 
 ANATOMY OK
 

@@ -112,10 +112,10 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Automating AI updates on X with Grok | 🟡 Partially completed | [docs](content-creation/automating-ai-updates-on-x-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) |
 | Build an AI Content Agency with Grok Bot | 🟡 Partially completed | [docs](content-creation/build-an-ai-content-agency-with-grok-bot.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) |
 | Edit Videos with AI | 📝 Documented only | [docs](content-creation/edit-videos-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-ai) |
-| Edit Videos with Claude Code | 🟡 Partially completed | [docs](content-creation/edit-videos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) |
+| Edit Videos with Claude Code | ✅ Completed | [docs](content-creation/edit-videos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) |
 | Build a Blog Writing Crew with CrewAI | ✅ Completed | [docs](content-creation/build-a-blog-writing-crew-with-crewai.md) | [repo](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai) |
 | Viral Carousels with Claude x Paper | 🟡 Partially completed | [docs](content-creation/viral-carousels-with-claude-x-paper.md) | [repo](https://github.com/SFitz911/nextwork-viral-carousels-with-claude-x-paper) |
-| Video Editing with Claude x Remotion | 🟡 Partially completed | [docs](content-creation/video-editing-with-claude-x-remotion.md) | [repo](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion) |
+| Video Editing with Claude x Remotion | ✅ Completed | [docs](content-creation/video-editing-with-claude-x-remotion.md) | [repo](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion) |
 
 ## Design & Frontend
 
@@ -203,7 +203,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Build an AI Tennis Coach | 🟡 Partially completed | [docs](creative-ai-builds/build-an-ai-tennis-coach.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach) |
 | Create a Cancer Care Family Brief | 🟡 Partially completed | [docs](creative-ai-builds/create-a-cancer-care-family-brief.md) | [repo](https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief) |
 | Customize Your TV with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/customize-your-tv-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code) |
-| Generate Your First Anatomy Figure | 🟡 Partially completed | [docs](creative-ai-builds/generate-your-first-anatomy-figure.md) | [repo](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) |
+| Generate Your First Anatomy Figure | ✅ Completed | [docs](creative-ai-builds/generate-your-first-anatomy-figure.md) | [repo](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) |
 | Build an MHS-Inspired Light Lab | 🟡 Partially completed | [docs](creative-ai-builds/build-an-mhs-inspired-light-lab.md) | [repo](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) |
 | Recover iPhone Photos with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/recover-iphone-photos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code) |
 | Create CNC Cut Files with Claude | 🟡 Partially completed | [docs](creative-ai-builds/create-cnc-cut-files-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude) |

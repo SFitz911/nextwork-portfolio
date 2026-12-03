@@ -15,8 +15,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 
 | Status | Count | Meaning |
 |---|---|---|
-| ✅ Completed | 57 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 71 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| ✅ Completed | 60 | Built and verified end to end with the guide's tools, or the same tools running locally |
+| 🟡 Partially completed | 68 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
 | 📝 Documented only | 3 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
@@ -155,13 +155,13 @@ Machine-readable index: [`catalog.json`](catalog.json)
 
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
+| Edit Videos with Claude Code | ✅ Completed | [nextwork-edit-videos-with-claude-code](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) | [guide](https://nextwork.ai/projects/500af6ec-a904-4057-9002-1b1351d973de) | — |
 | Build a Blog Writing Crew with CrewAI | ✅ Completed | [nextwork-build-a-blog-writing-crew-with-crewai](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai) | [guide](https://nextwork.ai/projects/99b558af-381c-5c9e-afef-a2d5e19992c0) | — |
+| Video Editing with Claude x Remotion | ✅ Completed | [nextwork-video-editing-with-claude-x-remotion](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion) | [guide](https://nextwork.ai/projects/46c13d3b-662d-4995-982c-845625a17082) | — |
 | Automating Brand Marketing with Gemini | 🟡 Partially completed | [nextwork-automating-brand-marketing-with-gemini](https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini) | [guide](https://nextwork.ai/projects/5a9a0586-7a81-4d08-8c26-8be524e58234) | — |
 | Automating AI updates on X with Grok | 🟡 Partially completed | [nextwork-automating-ai-updates-on-x-with-grok](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) | [guide](https://nextwork.ai/projects/680d8933-f227-456c-bfda-f00e17e43eaf) | — |
 | Build an AI Content Agency with Grok Bot | 🟡 Partially completed | [nextwork-build-an-ai-content-agency-with-grok-bot](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) | [guide](https://nextwork.ai/projects/0660a79f-6254-41d5-84d8-5ab4eb9e17d1) | — |
-| Edit Videos with Claude Code | 🟡 Partially completed | [nextwork-edit-videos-with-claude-code](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) | [guide](https://nextwork.ai/projects/500af6ec-a904-4057-9002-1b1351d973de) | — |
 | Viral Carousels with Claude x Paper | 🟡 Partially completed | [nextwork-viral-carousels-with-claude-x-paper](https://github.com/SFitz911/nextwork-viral-carousels-with-claude-x-paper) | [guide](https://nextwork.ai/projects/49d9138c-228a-4eb4-8e43-952663b7cafd) | — |
-| Video Editing with Claude x Remotion | 🟡 Partially completed | [nextwork-video-editing-with-claude-x-remotion](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion) | [guide](https://nextwork.ai/projects/46c13d3b-662d-4995-982c-845625a17082) | — |
 | Edit Videos with AI | 📝 Documented only | [nextwork-edit-videos-with-ai](https://github.com/SFitz911/nextwork-edit-videos-with-ai) | [guide](https://nextwork.ai/projects/5610da9c-bb29-42b6-a4a4-e30420ec671d) | — |
 
 <a id="design-frontend"></a>
@@ -244,6 +244,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Build a Rail-Crossing Safety Sandbox | ✅ Completed | [nextwork-build-a-rail-crossing-safety-sandbox](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox) | [guide](https://nextwork.ai/projects/512ec31c-f113-4a33-ac8b-0fbce928bdae) | — |
 | Build a Vehicle Telemetry Decoder | ✅ Completed | [nextwork-build-a-vehicle-telemetry-decoder](https://github.com/SFitz911/nextwork-build-a-vehicle-telemetry-decoder) | [guide](https://nextwork.ai/projects/17aca6a8-803e-43bb-9e3f-b1ca0b779f29) | — |
 | Build a Claude Code Game Mod | ✅ Completed | [nextwork-build-a-claude-code-game-mod](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod) | [guide](https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe953f) | — |
+| Generate Your First Anatomy Figure | ✅ Completed | [nextwork-generate-your-first-anatomy-figure](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) | [guide](https://nextwork.ai/projects/fc800e5d-42ae-42cd-b1c5-0d1d875b6e0d) | — |
 | Simulate a G-code Bookmark | ✅ Completed | [nextwork-simulate-a-g-code-bookmark](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) | [guide](https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56dc20d) | — |
 | Find a Phone with Claude and Bluetooth | 🟡 Partially completed | [nextwork-find-a-phone-with-claude-and-bluetooth](https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth) | [guide](https://nextwork.ai/projects/ab537dfe-bcde-4c54-8796-b29f0e7ae967) | — |
 | Build a Robot That Feels a Lock | 🟡 Partially completed | [nextwork-build-a-robot-that-feels-a-lock](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock) | [guide](https://nextwork.ai/projects/96d96b53-ced0-4139-a432-a6749da2f716) | — |
@@ -257,7 +258,6 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Build an AI Tennis Coach | 🟡 Partially completed | [nextwork-build-an-ai-tennis-coach](https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach) | [guide](https://nextwork.ai/projects/f822c2ab-b535-4293-9fe7-fa982f46ed4f) | — |
 | Create a Cancer Care Family Brief | 🟡 Partially completed | [nextwork-create-a-cancer-care-family-brief](https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief) | [guide](https://nextwork.ai/projects/a3e806c9-54c6-4e29-9cc2-49f4107b2ae2) | — |
 | Customize Your TV with Claude Code | 🟡 Partially completed | [nextwork-customize-your-tv-with-claude-code](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code) | [guide](https://nextwork.ai/projects/d1f93300-eaec-401a-876c-d627e974a28b) | — |
-| Generate Your First Anatomy Figure | 🟡 Partially completed | [nextwork-generate-your-first-anatomy-figure](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) | [guide](https://nextwork.ai/projects/fc800e5d-42ae-42cd-b1c5-0d1d875b6e0d) | — |
 | Build an MHS-Inspired Light Lab | 🟡 Partially completed | [nextwork-build-an-mhs-inspired-light-lab](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) | [guide](https://nextwork.ai/projects/6d60bf15-437e-43fc-9997-6fe849b082c0) | — |
 | Recover iPhone Photos with Claude Code | 🟡 Partially completed | [nextwork-recover-iphone-photos-with-claude-code](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code) | [guide](https://nextwork.ai/projects/970ea045-830e-4311-8f7b-af23ff830fd9) | — |
 | Create CNC Cut Files with Claude | 🟡 Partially completed | [nextwork-create-cnc-cut-files-with-claude](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude) | [guide](https://nextwork.ai/projects/7e626517-fd2a-4dee-8eeb-e4d4ce40604e) | — |

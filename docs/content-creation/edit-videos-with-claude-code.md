@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Content Creation |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-edit-videos-with-claude-code](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/500af6ec-a904-4057-9002-1b1351d973de) |
 
@@ -13,36 +13,36 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Edit Videos with Claude Code](https://nextwork.ai/projects/500af6ec-a904-4057-9002-1b1351d973de) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Content Creation  
-**Status:** 🟡 Partially completed
+**Status:** ✅ Completed
 
 ## Overview
 
-The boring parts of editing a talking clip (cutting silences, captioning, levelling the audio, making a vertical version) are exactly the parts a script can do the same way every time. I wrote that script and measured the result instead of eyeballing it.
+A style you can measure is a style you can reuse. The profile turns five references into numbers and each number into an editing rule; my taste rules sit on top as a small JSON file the edit script must read, and a comparison report says which rules actually changed the result and which did not (two of five changed nothing visible in this clip, and the report says so).
 
 ## Summary
 
-I built my own scripted video editor in Python on top of ffmpeg. It finds dead air with silencedetect (gaps of 0.8 s or more, so short natural pauses stay), turns the gaps into padded keep-ranges, and cuts and joins those with trim/concat. It writes an SRT caption file timed to the edited timeline, burns in captions through generated ASS files sized to each output, and normalises loudness to -16 LUFS. One pass exports a 16:9 and a 9:16 version, with the vertical one captioned after cropping so no text is cut off. On my 12-second stand-in clip it removed two gaps (2.0 s and 2.5 s), kept the 0.4 s pause, and gave an 8.2 s edit measured at -16.0 LUFS. 3 tests pass. Partial: Claude Code didn't drive the edit, I wrote the script, and the raw clip is a generated test pattern with tone 'speech' instead of real footage, so the captions are my script lines, not transcription.
+Claude Code built the whole edit pipeline and ran it on a real NASA interview clip. It measured a style profile from five reference interviews (pace, pauses, loudness, cut rate, frame rate), edited the raw 150-second clip into a 1080x1920 vertical short with dead air and the interviewer's question removed, word-timed captions and loudness set to the profile's -24.3 LUFS target, then applied a taste rule file of my own judgement and rendered a second version with a measured comparison. The secret mission worked: a GitHub Actions workflow in a private repo rendered the short in the cloud and I downloaded it.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
-Python, ffmpeg, Audio loudness (EBU R128), Subtitles (SRT/ASS), pytest
+Claude Code (headless), ffmpeg/ffprobe, Python, Loudness (EBU R128), Word-timed captions, GitHub Actions
 
 ## What I built
 
-- `make_raw.sh`: makes the 12 s stand-in clip (test pattern plus tone bursts with 2 s, 0.4 s and 2.5 s gaps).
-- `edit.py`: `silences`, `keep_ranges` (padded inverse of the gaps), `captions` (SRT on the edited timeline), `ass` (burn-in subtitles at the real output resolution), `render` (trim/concat, captions, loudnorm, 16:9 and 9:16 outputs) and `loudness` (measured with ebur128).
-- `script.json`: my three caption lines.
-- `docs/`: `edit-16x9.mp4`, `edit-9x16.mp4`, `captions.srt`, `frames.png` (frames from both versions) and `report.json` (gaps, kept ranges, durations, LUFS).
-- `tests/test_edit.py`: gap inversion and padding, caption timing, and the rendered outputs (length, loudness, vertical size).
+- `tools/profile.py`: measures the five reference videos and writes `profile/creator-profile.json` and `profile/PROFILE.md` (what each number means for the edit, and the outliers).
+- `tools/edit.py`: cuts on word boundaries, shortens pauses, burns in captions, crops to vertical and normalises loudness; writes `render.mp4`, `edl.json` and `report.md` per edit. `tools/compare.py` writes `edits/compare.md`.
+- `taste/rules.json`: my five taste rules (open on the answer, a floor on sentence pauses, at most four caption words, a coloured key word, end on a full stop). `edits/meir-short-v1` is the edit before the rules; `edits/meir-short` is after.
+- `.github/workflows/render.yml`, `CLOUD-RENDER.md`, `docs/cloud-render-run.txt` and `edits/meir-short/cloud-render.mp4`: the free cloud render and the file it produced.
+- `raw/`, `refs/`, `words/`, `CREDITS.md`: NASA public-domain footage, its speech-to-text word timings, and the credits. `prompts/` and `docs/session-log.md` hold my prompts and a readable log of each session.
 
 ## How to run
 
 ```bash
-./make_raw.sh raw.mp4
-python edit.py raw.mp4
-python -m pytest -q tests
+python3 tools/profile.py
+python3 tools/edit.py meir-short   # writes edits/meir-short/render.mp4
+# cloud: gh workflow run render && gh run watch && gh run download --name render
 ```
 
 ## Verification
@@ -50,12 +50,12 @@ python -m pytest -q tests
 I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code/blob/main/docs/verification.txt).
 
 ```bash
-sh make_raw.sh raw.mp4 && /workspace/nextwork-portfolio/.venv/bin/python edit.py raw.mp4 > /dev/null && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider tests 2>&1 | tail -1 | grep -q '3 passed' && echo VIDEO OK
+rm -rf /tmp/evv && mkdir /tmp/evv && cp -r raw words taste profile tools /tmp/evv/ && (cd /tmp/evv && python3 tools/edit.py meir-short >/dev/null && ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 edits/meir-short/render.mp4 | tr '\n' ' ' | grep -q '1080,1920' && python3 -c "import subprocess;d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','edits/meir-short/render.mp4'],capture_output=True,text=True).stdout);assert abs(d-34.8)<0.3,d") && echo EDIT OK
 ```
 
-## What isn't done, and why
+## Notes
 
-Claude Code didn't author the edit, and there's no real footage or speech-to-text: the captions come from my own script lines timed to the kept segments. The raw clip is generated.
+Claude Code's first render had captions too fast to read and it fixed that itself. Two of my five taste rules changed nothing visible in this clip because the profile already satisfied them; the report says so. The picture is soft because a 540p source is cropped to vertical and upscaled. The cloud render matches the local one in size, length and loudness but not byte for byte.
 
 ---
 
@@ -66,9 +66,9 @@ Original project: <https://nextwork.ai/projects/500af6ec-a904-4057-9002-1b1351d9
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code/blob/main/docs/verification.txt):
 
 ```text
-$ sh make_raw.sh raw.mp4 && /workspace/nextwork-portfolio/.venv/bin/python edit.py raw.mp4 > /dev/null && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider tests 2>&1 | tail -1 | grep -q '3 passed' && echo VIDEO OK
+$ rm -rf /tmp/evv && mkdir /tmp/evv && cp -r raw words taste profile tools /tmp/evv/ && (cd /tmp/evv && python3 tools/edit.py meir-short >/dev/null && ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 edits/meir-short/render.mp4 | tr '\n' ' ' | grep -q '1080,1920' && python3 -c "import subprocess;d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','edits/meir-short/render.mp4'],capture_output=True,text=True).stdout);assert abs(d-34.8)<0.3,d") && echo EDIT OK
 
-VIDEO OK
+EDIT OK
 
 [exit code 0]
 ```
