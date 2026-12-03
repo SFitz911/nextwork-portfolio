@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-rebuild-a-street-problem-in-3d](https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/4017b92b-66b3-4ab4-86f8-116faad9dc7d) |
 
@@ -15,11 +15,11 @@
 *Turn safe observations into a cautious 3D evidence brief with Claude Code.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; my personal data, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. Every guide goal ran on a synthetic street. Six rendered "photos" of a pothole with a hidden known size (620 × 410 × 55 mm), all taken from the footpath with the 30 cm ruler kept off the carriageway, replaced the iPhone photos. The single-value baseline (420/219/40 mm) was audited into ranges (470–720 / 340–670 / 20–100 mm, confidence Low) by measuring against the ruler with the observer's distance uncertainty. The guide's evidence builder shows the six-photo contact sheet. Its 3D model follows the range midpoints and changes when the depth range changes, and the three 30 km/h visuals drop 22.5/37.5/44 px. The one-page A4 landscape brief links Chicago's official CDOT/311 pothole page (not submitted) and retailer cost sources. Secret mission: a second reference (a 1 m rule) kept the length range, widened the width to 340–1170 mm and left confidence at Low. All final ranges contain the hidden truth; the baseline missed it by 27–47%. Partial because there's no real street, iPhone or Claude Desktop.
 
 ## Overview
 
-Turn safe observations into a cautious 3D evidence brief with Claude Code. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+One precise-looking number from a phone photo usually overstates what the photo shows. This build replaces guesses with ranges whose bounds are tied to specific photos and assumptions, and a confidence rating. A rendered street with a hidden true size makes it possible to check whether the ranges are honest, which a real pothole never allows.
 
 **The guide's goals:**
 
@@ -30,12 +30,16 @@ Turn safe observations into a cautious 3D evidence brief with Claude Code. This 
 
 ## Skills & tools
 
-Claude Code, Three.js, Evidence briefs, Uncertainty ranges
+Three.js, Photogrammetry basics, Uncertainty communication, Playwright, Source verification, Civic reporting
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `tools/scene.html` + `tools/render_photos.mjs`: a Three.js street (road, kerb, footpath, lane line, drain grate) with a pothole of known size and gravel in it. It renders the guide's six views from footpath eye height (`photos/context-front.jpg` … `scale-reference.jpg`) and the secret mission's `scale-reference-2.jpg`. The scene contains no people or number plates.
+- `docs/01-baseline-false-precision.md`: the single-value baseline (420 mm / 219 mm / 40 mm) and why it's false precision.
+- `tools/measure.py` → `docs/02-audited-ranges.md`, `docs/measure-*.json`, `docs/measure-*-overlay.jpg`: it segments the pothole and the reference and measures their pixel extents. The scale accounts for the pothole being farther away than the ruler (line-of-sight, using the observer's rough standing distances) and for the viewing angle across the street. The result is length 470–720, width 340–670 and depth 20–100 mm (a visual bracket, not a measurement), with supporting photos, contradictions, missing scale and confidence Low.
+- `index.html`: the guide's complete evidence builder (Three.js 0.187.0). `tools/run_brief.mjs` → `docs/evidence-brief-run.json`: the six-photo contact sheet, the model status ("595 mm long, 505 mm wide, 60 mm deep", changing to 90 mm deep when the depth range was raised), and the car/bicycle/scooter visuals (0.75/1.25/1.5 factors, measured drops of 22.5/37.5/44 px at the animation midpoint). It also exports `docs/evidence-brief.pdf` (1 A4 landscape page) plus screenshots.
+- `docs/03-sources.md`: the City of Chicago "Pothole in the Street" page on chicago.gov (CDOT via CHI 311, not submitted), car repair at $20–$50 (Meineke), bicycle flat fix at $25 and scooter at $45–$125 (E-Z Rider, Chicago), and injury cost marked "Not quantified from an authoritative local source", all accessed 2026-12-02.
+- Secret mission, `docs/04-secret-mission.md` → `docs/evidence-brief-revised.pdf`: the 1 m rule gives 570–940 / 540–1170 mm, so the length is kept, the width is widened and confidence stays Low. The ground-truth scoring table shows all final ranges contain the truth, while the baseline was 27–47% off.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +51,45 @@ Claude Code, Three.js, Evidence briefs, Uncertainty ranges
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+# photos (needs Chrome + playwright-core):
+node tools/render_photos.mjs; node tools/render_photos.mjs scale-reference-2
+python tools/measure.py scale-reference      # needs numpy, scipy, pillow
+python tools/measure.py scale-reference-2
+node tools/run_brief.mjs docs/brief-values.json evidence-brief
+node tools/run_brief.mjs docs/brief-values-revised.json evidence-brief-revised
+# or just open index.html in a browser and load the six photos
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/4017b92b-66b3-4ab4-86f8-116faad9dc7d>
+```bash
+python3 -c "import json;a=json.load(open('docs/evidence-brief-run.json'));b=json.load(open('docs/evidence-brief-revised-run.json'));assert not a['errors'] and a['photos_in_contact_sheet']==6;assert 'Model uses midpoint' in a['model_status_after'] and a['model_status_after']!=a['model_status_when_depth_raised'];assert [s['drop_px_at_midpoint'] for s in a['scenarios']]==[22.5,37.5,44];assert a['report']['report-length']=='470 to 720 mm' and b['report']['report-width']=='340 to 1170 mm';m=json.load(open('docs/measure-scale-reference.json'));assert m['length_mm'][0]<=620<=m['length_mm'][1] and m['width_mm'][0]<=410<=m['width_mm'][1]" && pdfinfo docs/evidence-brief.pdf | grep -q 'Pages: *1' && pdfinfo docs/evidence-brief-revised.pdf | grep -q 'Pages: *1' && grep -q 'chicago.gov' docs/03-sources.md && echo STREET OK
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Set Up Claude Code and Your Safe Field Kit
-
-- [ ] Install Claude Desktop before opening a local session in Manual permission mode.
-- [ ] Create pothole-evidence-brief with a rotatable Three.js starter.
-- [ ] Prepare the borrowed field kit before transferring a harmless test image through AirDrop.
-- [ ] Visit the official Claude Desktop quickstart in your browser.
-- [ ] Download the macOS installer from the quickstart page.
-- [ ] Run the downloaded installer on your Mac.
-- [ ] Press Cmd+Space to open macOS search.
-- [ ] Type Claude before pressing Enter to launch Claude Desktop.
-
-### Step 2: Capture the Pothole and Expose False Precision
-
-- [ ] Capture six safe views of the street defect from the footpath.
-- [ ] Privacy-review the photographs before transferring them with AirDrop.
-- [ ] Create a single-value baseline from the six photographs in Claude Code.
-- [ ] Position yourself on the footpath where the defect is visible with the surrounding street.
-- [ ] Capture a front contextual view from the footpath.
-- [ ] Capture a rear contextual view from another safe footpath position.
-- [ ] Capture a left-side view from the footpath.
-- [ ] Capture a right-side view from the footpath.
-
-### Step 3: Replace Guesswork with Ranges and a 3D Model
-
-- [ ] Audit each dimension into an evidence-backed range with a confidence label.
-- [ ] Replace the minimal starter with the evidence-builder foundation.
-- [ ] Load the six photographs and verify the midpoint-based 3D depression.
-- [ ] Return to the Code tab chat from the previous step.
-- [ ] Ask Claude to audit the saved baseline estimates against all six attached photographs.
-- [ ] Require a low-to-high range in millimetres for each dimension.
-- [ ] Require Claude to identify the photographs supporting each lower bound.
-- [ ] Require Claude to identify the photographs supporting each upper bound.
-
-### Step 4: Compare Three 30 km/h Vehicle Scenarios
-
-- [ ] Add three separate 30 km/h scenario cards to the evidence builder.
-- [ ] Run the car, bicycle, and scooter visuals.
-- [ ] Keep every consequence description cautious and illustrative.
-- [ ] The CAR card uses data-factor="0.75".
-- [ ] The BICYCLE card uses data-factor="1.25".
-- [ ] The SCOOTER card uses data-factor="1.5".
-- [ ] Switch back to the Claude Code chat in the Code tab from earlier.
-- [ ] Ask Claude to add the three scenario cards from the Complete Code to pothole-evidence-brief/index.html while preserving the existing measurement inputs and model.
-
-### Step 5: Build the Evidence Brief and Find the Reporting Page
-
-- [ ] Verify the responsible road authority and its official pothole-reporting page.
-- [ ] Collect local property-cost context and official national injury-cost context.
-- [ ] Complete the evidence builder and save a one-page landscape PDF.
-- [ ] Return to the Code chat from earlier.
-- [ ] Start a request for the authority responsible for pothole reports in your city and country.
-- [ ] Add the street description your street description.
-- [ ] Add the nearest landmark your nearest landmark.
-- [ ] Ask Claude to identify the responsible road authority.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+Chicago is only an example for the authority lookup: the street is synthetic, so nothing was reported. Because the build agent also built the scene, the observer distance assumptions and the depth bracket were set knowing the true size. The ground-truth scoring is therefore a check of the method's arithmetic, not a blind test.
 
 ## What isn't done, and why
 
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services. It's built around my own photos of a real street problem near me.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+There's no real street defect, iPhone, AirDrop or Claude Desktop. The six photos are renders of a synthetic street, and the guide's Claude Code audit was replaced by a measurement script because the local vision model (qwen2.5vl:3b) was OOM-killed on this shared box. The guide's Step 2 starter page wasn't kept (the foundation and complete code are). PDFs came from headless Chrome rather than the Mac print dialog.
 
 ---
 
 Original project: <https://nextwork.ai/projects/4017b92b-66b3-4ab4-86f8-116faad9dc7d> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d/blob/main/docs/verification.txt):
+
+```text
+$ python3 -c "import json;a=json.load(open('docs/evidence-brief-run.json'));b=json.load(open('docs/evidence-brief-revised-run.json'));assert not a['errors'] and a['photos_in_contact_sheet']==6;assert 'Model uses midpoint' in a['model_status_after'] and a['model_status_after']!=a['model_status_when_depth_raised'];assert [s['drop_px_at_midpoint'] for s in a['scenarios']]==[22.5,37.5,44];assert a['report']['report-length']=='470 to 720 mm' and b['report']['report-width']=='340 to 1170 mm';m=json.load(open('docs/measure-scale-reference.json'));assert m['length_mm'][0]<=620<=m['length_mm'][1] and m['width_mm'][0]<=410<=m['width_mm'][1]" && pdfinfo docs/evidence-brief.pdf | grep -q 'Pages: *1' && pdfinfo docs/evidence-brief-revised.pdf | grep -q 'Pages: *1' && grep -q 'chicago.gov' docs/03-sources.md && echo STREET OK
+
+STREET OK
+
+[exit code 0]
+```
+

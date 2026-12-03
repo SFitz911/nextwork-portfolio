@@ -36,7 +36,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Build an AI Meeting Prep Assistant | 📝 Documented only | [docs](claude-productivity/build-an-ai-meeting-prep-assistant.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-meeting-prep-assistant) |
 | Build a Dashboard with Claude Artifacts | 📝 Documented only | [docs](claude-productivity/build-a-dashboard-with-claude-artifacts.md) | [repo](https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts) |
 | Intro to Linear Agents + Claude | 📝 Documented only | [docs](claude-productivity/intro-to-linear-agents-plus-claude.md) | [repo](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) |
-| Getting Started with Claude AI | 📝 Documented only | [docs](claude-productivity/getting-started-with-claude-ai.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) |
+| Getting Started with Claude AI | 🟡 Partially completed | [docs](claude-productivity/getting-started-with-claude-ai.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) |
 | Tailor Your Resume with Claude Dispatch | 📝 Documented only | [docs](claude-productivity/tailor-your-resume-with-claude-dispatch.md) | [repo](https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch) |
 | Build a Fitness Coach with Claude | 📝 Documented only | [docs](claude-productivity/build-a-fitness-coach-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude) |
 | Build a Calorie Tracker with Claude | 📝 Documented only | [docs](claude-productivity/build-a-calorie-tracker-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude) |
@@ -92,10 +92,10 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Getting Started with ChatGPT | 📝 Documented only | [docs](everyday-ai/getting-started-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-chatgpt) |
 | Automating daily tasks with ChatGPT | 📝 Documented only | [docs](everyday-ai/automating-daily-tasks-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-automating-daily-tasks-with-chatgpt) |
 | Build a job hunt agent with ChatGPT | 📝 Documented only | [docs](everyday-ai/build-a-job-hunt-agent-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-build-a-job-hunt-agent-with-chatgpt) |
-| Personalize Your ChatGPT | 📝 Documented only | [docs](everyday-ai/personalize-your-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-personalize-your-chatgpt) |
+| Personalize Your ChatGPT | 🟡 Partially completed | [docs](everyday-ai/personalize-your-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-personalize-your-chatgpt) |
 | Getting Started with Gemini | 📝 Documented only | [docs](everyday-ai/getting-started-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-gemini) |
 | Build an Event Agent with Gemini | 📝 Documented only | [docs](everyday-ai/build-an-event-agent-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-build-an-event-agent-with-gemini) |
-| Study Smarter with Gemini Notebook | 📝 Documented only | [docs](everyday-ai/study-smarter-with-gemini-notebook.md) | [repo](https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook) |
+| Study Smarter with Gemini Notebook | 🟡 Partially completed | [docs](everyday-ai/study-smarter-with-gemini-notebook.md) | [repo](https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook) |
 | Build a Smart Google Sheet with Gemini | 📝 Documented only | [docs](everyday-ai/build-a-smart-google-sheet-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-build-a-smart-google-sheet-with-gemini) |
 | Analyze Google Sheets Data with Gemini | 📝 Documented only | [docs](everyday-ai/analyze-google-sheets-data-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-analyze-google-sheets-data-with-gemini) |
 | Gemini AI Email Assistant | 📝 Documented only | [docs](everyday-ai/gemini-ai-email-assistant.md) | [repo](https://github.com/SFitz911/nextwork-gemini-ai-email-assistant) |
@@ -199,11 +199,11 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Build a LEGO Robot with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/build-a-lego-robot-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-a-lego-robot-with-claude-code) |
 | Build a Private DICOM Explorer | 🟡 Partially completed | [docs](creative-ai-builds/build-a-private-dicom-explorer.md) | [repo](https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer) |
 | Build a Claude Code Game Mod | ✅ Completed | [docs](creative-ai-builds/build-a-claude-code-game-mod.md) | [repo](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod) |
-| Rebuild a Street Problem in 3D | 📝 Documented only | [docs](creative-ai-builds/rebuild-a-street-problem-in-3d.md) | [repo](https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d) |
+| Rebuild a Street Problem in 3D | 🟡 Partially completed | [docs](creative-ai-builds/rebuild-a-street-problem-in-3d.md) | [repo](https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d) |
 | Build an AI Tennis Coach | 📝 Documented only | [docs](creative-ai-builds/build-an-ai-tennis-coach.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach) |
 | Create a Cancer Care Family Brief | 📝 Documented only | [docs](creative-ai-builds/create-a-cancer-care-family-brief.md) | [repo](https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief) |
 | Customize Your TV with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/customize-your-tv-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code) |
-| Generate Your First Anatomy Figure | 📝 Documented only | [docs](creative-ai-builds/generate-your-first-anatomy-figure.md) | [repo](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) |
+| Generate Your First Anatomy Figure | 🟡 Partially completed | [docs](creative-ai-builds/generate-your-first-anatomy-figure.md) | [repo](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) |
 | Build an MHS-Inspired Light Lab | 🟡 Partially completed | [docs](creative-ai-builds/build-an-mhs-inspired-light-lab.md) | [repo](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) |
 | Recover iPhone Photos with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/recover-iphone-photos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code) |
 | Create CNC Cut Files with Claude | 🟡 Partially completed | [docs](creative-ai-builds/create-cnc-cut-files-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude) |

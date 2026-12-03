@@ -5,8 +5,8 @@
   "counts": {
     "total": 131,
     "completed": 55,
-    "partial": 19,
-    "documented": 57
+    "partial": 24,
+    "documented": 52
   },
   "categories": [
     {
@@ -272,8 +272,8 @@
           "url": "https://nextwork.ai/projects/b5924191-5f90-4064-8f5c-87f3c01b7412",
           "category": "claude-productivity",
           "category_name": "Claude for Work & Life",
-          "status": "documented",
-          "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The guide's three prompts ran in a local chat stand-in. The vague first request produced a generic neighbourly note, which shows the problem the guide wants you to see. The detailed rewrite came back as a two-sentence thank-you for bringing in the mail, and the casual follow-up ended with an offer to return the favour. Secret mission: the chat was renamed \"Neighbor Thank-You Message\" and reopened from disk with all turns saved. Partial because there's no Claude account; the app and model are local stand-ins.",
           "repo": "nextwork-getting-started-with-claude-ai",
           "repo_url": "https://github.com/SFitz911/nextwork-getting-started-with-claude-ai"
         },
@@ -674,8 +674,8 @@
           "url": "https://nextwork.ai/projects/7fbf7294-6243-48f1-af0f-1ecee1172930",
           "category": "everyday-ai",
           "category_name": "Everyday AI (ChatGPT, Gemini, Grok, n8n)",
-          "status": "documented",
-          "status_note": "This project needs a signed-in ChatGPT account; my personal data, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The guide's personalization steps ran in a local chat stand-in. The memory gap was shown first, then custom instructions (a fictional junior cloud engineer who wants bullets and one next step), a saved memory and a chosen style were applied. In a fresh chat the assistant recalled the saved facts and answered a career question in bullets ending with one concrete next step. Partial because there's no ChatGPT account, and the secret mission's portable Personal AI Profile wasn't produced.",
           "repo": "nextwork-personalize-your-chatgpt",
           "repo_url": "https://github.com/SFitz911/nextwork-personalize-your-chatgpt"
         },
@@ -710,8 +710,8 @@
           "url": "https://nextwork.ai/projects/818f95fc-2a57-4dc7-be6c-273a211f1a3b",
           "category": "everyday-ai",
           "category_name": "Everyday AI (ChatGPT, Gemini, Grok, n8n)",
-          "status": "documented",
-          "status_note": "This project needs a Google account with Gemini, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The guide's source-grounded study steps ran in a local chat stand-in over fictional lecture notes: a cited three-paragraph explanation of overfitting, then quiz-mistake revision prompts. Partial because there's no Google account or Gemini Notebook. That means no uploaded lecture recording or slides, no linked citations, no mind map, no quiz score or flashcards UI, no video recap and no notebook sharing.",
           "repo": "nextwork-study-smarter-with-gemini-notebook",
           "repo_url": "https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook"
         },
@@ -1526,8 +1526,8 @@
           "url": "https://nextwork.ai/projects/4017b92b-66b3-4ab4-86f8-116faad9dc7d",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; my personal data, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "Every guide goal ran on a synthetic street. Six rendered \"photos\" of a pothole with a hidden known size (620 × 410 × 55 mm), all taken from the footpath with the 30 cm ruler kept off the carriageway, replaced the iPhone photos. The single-value baseline (420/219/40 mm) was audited into ranges (470–720 / 340–670 / 20–100 mm, confidence Low) by measuring against the ruler with the observer's distance uncertainty. The guide's evidence builder shows the six-photo contact sheet. Its 3D model follows the range midpoints and changes when the depth range changes, and the three 30 km/h visuals drop 22.5/37.5/44 px. The one-page A4 landscape brief links Chicago's official CDOT/311 pothole page (not submitted) and retailer cost sources. Secret mission: a second reference (a 1 m rule) kept the length range, widened the width to 340–1170 mm and left confidence at Low. All final ranges contain the hidden truth; the baseline missed it by 27–47%. Partial because there's no real street, iPhone or Claude Desktop.",
           "repo": "nextwork-rebuild-a-street-problem-in-3d",
           "repo_url": "https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d"
         },
@@ -1574,8 +1574,8 @@
           "url": "https://nextwork.ai/projects/fc800e5d-42ae-42cd-b1c5-0d1d875b6e0d",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs an Anatomy account; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "The Anatomy skill was installed with the guide's `npx skills add wheresryan22/anatomy -g -a claude-code` (into an isolated Claude Code config). The real Claude Code CLI lists and launches `anatomy`, and the bundled dial-indicator reference was built and opened in headless Chrome. A local model could not generate the figure: the 7B coder was OOM-killed and the 3B looped into broken CSS. So the build agent wrote the standalone metronome page. In Chrome its pendulum swings at a measured 120 ticks/min, and dragging the weight up slowed both the readout and the measured swing (43 bpm). Review notes name the key simplification, a straight-line tempo scale. Secret mission: v2 computes tempo from a compound-pendulum model (the draft's \"120\" really swings at about 114) and E opens an exploded view. Partial because Claude Code + Anatomy didn't generate the figure and it isn't drawn with the skill's isometric kit.",
           "repo": "nextwork-generate-your-first-anatomy-figure",
           "repo_url": "https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure"
         },

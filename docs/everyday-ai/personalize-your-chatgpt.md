@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Everyday AI (ChatGPT, Gemini, Grok, n8n) |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-personalize-your-chatgpt](https://github.com/SFitz911/nextwork-personalize-your-chatgpt) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/7fbf7294-6243-48f1-af0f-1ecee1172930) |
 
@@ -15,11 +15,11 @@
 *Configure ChatGPT with custom instructions, memory, and tone.*
 
 **Category:** Learning › Everyday AI (ChatGPT, Gemini, Grok, n8n)  
-**Status:** 📝 Documented only. This project needs a signed-in ChatGPT account; my personal data, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The guide's personalization steps ran in a local chat stand-in. The memory gap was shown first, then custom instructions (a fictional junior cloud engineer who wants bullets and one next step), a saved memory and a chosen style were applied. In a fresh chat the assistant recalled the saved facts and answered a career question in bullets ending with one concrete next step. Partial because there's no ChatGPT account, and the secret mission's portable Personal AI Profile wasn't produced.
 
 ## Overview
 
-Configure ChatGPT with custom instructions, memory, and tone. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Personalization means you stop re-explaining yourself. Custom instructions shape every answer, memory carries facts between chats, and a style setting fixes the tone. The test is a fresh chat that already knows who you are.
 
 **The guide's goals:**
 
@@ -30,12 +30,13 @@ Configure ChatGPT with custom instructions, memory, and tone. This repo document
 
 ## Skills & tools
 
-ChatGPT custom instructions, Memory, Personalization
+Prompt engineering, Iterative prompting, Python, Local LLMs (Ollama)
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `chat.py`: a small local stand-in for the vendor's chat app. It has saved conversations you can rename, list and reopen, custom instructions, a memory file read by every new chat, and artifacts saved as files. It runs on qwen2.5:3b through Ollama. `test_chat.py` covers it offline.
+- `session.json`: the guide's prompts in order (fictional details filled in), run with `python chat.py run session.json`, which writes `docs/transcript.md`.
+- `docs/transcript.md`: settings, the memory gap, instructions and style, then the fresh-chat check where the assistant recalled the saved facts and followed the bullet format.
 
 ## Steps (following the NextWork guide)
 
@@ -46,70 +47,40 @@ ChatGPT custom instructions, Memory, Personalization
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+# needs Ollama with qwen2.5:3b
+python chat.py run session.json      # replays the guide's prompts, writes docs/transcript.md
+python chat.py list | python chat.py show <id>
+python -m pytest -q test_chat.py
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-personalize-your-chatgpt/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-personalize-your-chatgpt/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/7fbf7294-6243-48f1-af0f-1ecee1172930>
-
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
-
-### Step 1: Open Your Personalization Settings
-
-- [ ] Navigate to the Personalization settings.
-- [ ] Save a baseline "before" response from a generic ChatGPT chat.
-- [ ] Open your web browser and go to chatgpt.com .
-- [ ] Sign in to your ChatGPT account if you are not already signed in.
-- [ ] Click your profile icon in the bottom-left corner of the screen.
-- [ ] Select Settings.
-- [ ] In Settings, select Personalization.
-- [ ] Open your web browser and go to chatgpt.com .
-
-### Step 2: Write Your Custom Instructions
-
-- [ ] Ask ChatGPT to interview you about your preferences and working style.
-- [ ] Paste the generated Custom Instructions into your settings.
-- [ ] Open a new chat in ChatGPT.
-- [ ] Paste the following prompt and press Enter:
-- [ ] Answer each question as it comes. There are no wrong answers. Just describe your real situation and preferences.
-- [ ] After you answer all five questions, ChatGPT generates your Custom Instructions ready to paste into your settings.
-- [ ] "I'm moving from teaching into UX design and need help translating my experience into a resume and portfolio."
-- [ ] "I manage a busy household and want help planning my week, organizing recurring tasks, and making better use of my time."
-
-### Step 3: Discover the Memory Gap
-
-- [ ] Turn on Memory and understand the two toggles.
-- [ ] Save a memory and verify ChatGPT recalls it.
-- [ ] Learn how to delete memories and use Temporary Chat.
-- [ ] Click your profile icon, then select Settings.
-- [ ] Select Personalization.
-- [ ] Ensure that Enable memory is toggled ON.
-- [ ] Ensure that Reference record history is toggled ON.
-- [ ] Open a new chat in ChatGPT.
-
-### Step 4: Set Your Communication Style
-
-- [ ] Select a Base style and tone that matches how you like to receive information.
-- [ ] Test your new tone and fine-tune it if needed.
-- [ ] Return to Settings, then select Personalization.
-- [ ] Find Base style and tone and click the dropdown next to it.
-- [ ] Browse the available personality options. You will see Default (clear and neutral) plus several other personalities like Friendly, Efficient, Professional, Candid, and Quirky.
-- [ ] Select the personality that best matches how you like to receive information.
-- [ ] Open a brand new chat in ChatGPT.
-- [ ] Ask a quick question you would normally ask, like this one:
-
-### Step 5: Secret mission
-
-- [ ] Follow this step in the guide.
+```bash
+/workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && true && echo CHAT OK
+```
 
 ## What isn't done, and why
 
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services. Custom instructions and memory are account settings.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+This doesn't use ChatGPT or its account: the app is a local stand-in and the model is qwen2.5:3b, which is much weaker than the vendor's model. Features that only exist in the vendor's product aren't reproduced. ChatGPT's settings screens aren't reproduced, and the secret mission (a portable Personal AI Profile for ChatGPT, Claude and Gemini) wasn't done.
 
 ---
 
 Original project: <https://nextwork.ai/projects/7fbf7294-6243-48f1-af0f-1ecee1172930> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-personalize-your-chatgpt/blob/main/docs/verification.txt):
+
+```text
+$ /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && true && echo CHAT OK
+
+...                                                                      [100%]
+3 passed in 0.11s
+CHAT OK
+
+[exit code 0]
+```
+

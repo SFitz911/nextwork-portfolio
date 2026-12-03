@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Everyday AI (ChatGPT, Gemini, Grok, n8n) |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-study-smarter-with-gemini-notebook](https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/818f95fc-2a57-4dc7-be6c-273a211f1a3b) |
 
@@ -15,11 +15,11 @@
 *Turn a Harvard AI lecture into a recap, quiz and flashcards you'll actually use.*
 
 **Category:** Learning › Everyday AI (ChatGPT, Gemini, Grok, n8n)  
-**Status:** 📝 Documented only. This project needs a Google account with Gemini, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The guide's source-grounded study steps ran in a local chat stand-in over fictional lecture notes: a cited three-paragraph explanation of overfitting, then quiz-mistake revision prompts. Partial because there's no Google account or Gemini Notebook. That means no uploaded lecture recording or slides, no linked citations, no mind map, no quiz score or flashcards UI, no video recap and no notebook sharing.
 
 ## Overview
 
-Turn a Harvard AI lecture into a recap, quiz and flashcards you'll actually use. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Grounding answers in your own lecture sources, and checking every claim against a numbered citation, is what makes AI study help trustworthy. This run pastes fictional lecture notes as numbered sources and holds the model to them.
 
 **The guide's goals:**
 
@@ -34,12 +34,13 @@ Turn a Harvard AI lecture into a recap, quiz and flashcards you'll actually use.
 
 ## Skills & tools
 
-Gemini notebooks, Study techniques, Flashcards
+Prompt engineering, Iterative prompting, Python, Local LLMs (Ollama)
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `chat.py`: a small local stand-in for the vendor's chat app. It has saved conversations you can rename, list and reopen, custom instructions, a memory file read by every new chat, and artifacts saved as files. It runs on qwen2.5:3b through Ollama. `test_chat.py` covers it offline.
+- `session.json`: the guide's prompts in order (fictional details filled in), run with `python chat.py run session.json`, which writes `docs/transcript.md`.
+- `docs/transcript.md`: the numbered fictional sources, a cited explanation of overfitting, and the quiz-mistake revision prompts.
 
 ## Steps (following the NextWork guide)
 
@@ -49,59 +50,40 @@ Gemini notebooks, Study techniques, Flashcards
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+# needs Ollama with qwen2.5:3b
+python chat.py run session.json      # replays the guide's prompts, writes docs/transcript.md
+python chat.py list | python chat.py show <id>
+python -m pytest -q test_chat.py
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/818f95fc-2a57-4dc7-be6c-273a211f1a3b>
-
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
-
-### Step 1: Set Up Your Cited Study Notebook
-
-- [ ] Open Gemini Notebook with your personal Google account.
-- [ ] Create a notebook from one lecture's slides or notes.
-- [ ] Add the lecture recording or a YouTube link when available.
-- [ ] Go to notebook.google.com .
-- [ ] Complete Google's sign-in flow with your personal Google account if prompted.
-- [ ] Confirm that you can see the controls for opening or creating a notebook.
-- [ ] Select Create new notebook on the Gemini Notebook home screen.
-- [ ] Select Upload a source in the new notebook.
-
-### Step 2: Catch an Incomplete Answer with Citations
-
-- [ ] Generate a Mind Map of the lecture.
-- [ ] Ask one focused question about your topic.
-- [ ] Check one citation and save the supported answer.
-- [ ] Open the Studio panel on the right.
-- [ ] Select Mind Map in the Studio panel.
-- [ ] Confirm that all of the sources are attached.
-- [ ] Click Generate now.
-- [ ] Wait for the Mind Map to finish generating in Studio.
-
-### Step 3: Turn Quiz Mistakes into Targeted Revision
-
-- [ ] Complete a quiz about your topic.
-- [ ] Turn each wrong answer into a missed-concepts list.
-- [ ] Create flashcards focused only on those gaps.
-- [ ] Open the Studio panel.
-- [ ] Select Quiz.
-- [ ] Select Standard (Default) under Number of Questions.
-- [ ] Select Medium (Default) under Level of Difficulty.
-- [ ] Select English under Choose language.
-
-### Step 4: Secret mission
-
-- [ ] Follow this step in the guide.
+```bash
+/workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && true && echo CHAT OK
+```
 
 ## What isn't done, and why
 
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services. The notebook feature lives in the Gemini app.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+This doesn't use Gemini Notebook or its account: the app is a local stand-in and the model is qwen2.5:3b, which is much weaker than the vendor's model. Features that only exist in the vendor's product aren't reproduced. Gemini Notebook's source upload, mind map, quiz, flashcards, video overview and sharing aren't available locally, and the CS50 lecture was replaced by short fictional notes.
 
 ---
 
 Original project: <https://nextwork.ai/projects/818f95fc-2a57-4dc7-be6c-273a211f1a3b> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook/blob/main/docs/verification.txt):
+
+```text
+$ /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && true && echo CHAT OK
+
+...                                                                      [100%]
+3 passed in 0.01s
+CHAT OK
+
+[exit code 0]
+```
+

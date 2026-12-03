@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Claude for Work & Life |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-getting-started-with-claude-ai](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/b5924191-5f90-4064-8f5c-87f3c01b7412) |
 
@@ -15,11 +15,11 @@
 *Create a Claude Free account and refine a thank-you message in your first chat.*
 
 **Category:** Learning › Claude for Work & Life  
-**Status:** 📝 Documented only. This project needs a signed-in Claude.ai / Claude Desktop account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The guide's three prompts ran in a local chat stand-in. The vague first request produced a generic neighbourly note, which shows the problem the guide wants you to see. The detailed rewrite came back as a two-sentence thank-you for bringing in the mail, and the casual follow-up ended with an offer to return the favour. Secret mission: the chat was renamed "Neighbor Thank-You Message" and reopened from disk with all turns saved. Partial because there's no Claude account; the app and model are local stand-ins.
 
 ## Overview
 
-Create a Claude Free account and refine a thank-you message in your first chat. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+A vague prompt leaves the important details to the model. Adding the purpose, length and tone turns a generic note into one you'd actually send. This run shows both the vague and the specific versions, then saves, renames and reopens the conversation like a chat history would.
 
 **The guide's goals:**
 
@@ -33,12 +33,14 @@ Create a Claude Free account and refine a thank-you message in your first chat. 
 
 ## Skills & tools
 
-Claude, Prompting
+Prompt engineering, Iterative prompting, Python, Local LLMs (Ollama)
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `chat.py`: a small local stand-in for the vendor's chat app. It has saved conversations you can rename, list and reopen, custom instructions, a memory file read by every new chat, and artifacts saved as files. It runs on qwen2.5:3b through Ollama. `test_chat.py` covers it offline.
+- `session.json`: the guide's prompts in order (fictional details filled in), run with `python chat.py run session.json`, which writes `docs/transcript.md`.
+- `docs/transcript.md`: the vague request, the two-sentence rewrite and the casual version with an offer to return the favour, then the rename to "Neighbor Thank-You Message" and the reopened chat.
+- `docs/transcript-run1-ignored-instruction.md`: the first run on the same model, where it ignored the two-sentence instruction and wrote a long catch-up note instead. It was rerun with the same prompts and both runs are kept.
 
 ## Steps (following the NextWork guide)
 
@@ -48,59 +50,40 @@ Claude, Prompting
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+# needs Ollama with qwen2.5:3b
+python chat.py run session.json      # replays the guide's prompts, writes docs/transcript.md
+python chat.py list | python chat.py show <id>
+python -m pytest -q test_chat.py
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/b5924191-5f90-4064-8f5c-87f3c01b7412>
-
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
-
-### Step 1: Set Up Your Claude Account
-
-- [ ] Request a Claude sign-in link using your email address.
-- [ ] Verify the email sign-in from your inbox.
-- [ ] Choose the Free plan before completing Claude's basic profile setup.
-- [ ] Open Google Chrome: press Cmd+Space (macOS) or the Windows key (Windows), type Google Chrome, and press Enter. On Linux, open it from your application menu.
-- [ ] Enter https://claude.ai in the address bar.
-- [ ] Enter your chosen email address in the email address field.
-- [ ] Click Continue with email.
-- [ ] Check your inbox's spam folder for the Claude sign-in email.
-
-### Step 2: Send a First Vague Request
-
-- [ ] Send a simple neighbor-message prompt.
-- [ ] Wait for Claude's first response.
-- [ ] Identify the choices Claude made without your direction.
-- [ ] Type this request into the prompt field:
-- [ ] Click Send message beside the prompt field. The button appears once you've typed a request.
-- [ ] Wait for Claude's response to finish appearing.
-- [ ] Check that the full prompt appears in the conversation.
-- [ ] Click Send message again if the request remains in the prompt field.
-
-### Step 3: Improve the Message with Clear Details
-
-- [ ] Rewrite the request with a purpose, tone, and length.
-- [ ] Polish the draft with one follow-up prompt.
-- [ ] Read the final message aloud to check it.
-- [ ] Click inside the prompt field at the bottom of the open conversation.
-- [ ] Type this request into the prompt field:
-- [ ] Click Send message.
-- [ ] Compare your submitted text with the improved prompt above.
-- [ ] Check that your submitted prompt includes warm.
-
-### Step 4: Secret mission
-
-- [ ] Follow this step in the guide.
+```bash
+/workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && grep -q 'Neighbor Thank-You Message' docs/transcript.md && echo CHAT OK
+```
 
 ## What isn't done, and why
 
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services. The project is mainly about creating a Claude Free account.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+This doesn't use Claude.ai or its account: the app is a local stand-in and the model is qwen2.5:3b, which is much weaker than the vendor's model. Features that only exist in the vendor's product aren't reproduced. There's no account sign-up, Chrome sign-in or phone verification, and the casual follow-up came out three sentences long.
 
 ---
 
 Original project: <https://nextwork.ai/projects/b5924191-5f90-4064-8f5c-87f3c01b7412> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai/blob/main/docs/verification.txt):
+
+```text
+$ /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && grep -q 'Neighbor Thank-You Message' docs/transcript.md && echo CHAT OK
+
+...                                                                      [100%]
+3 passed in 0.02s
+CHAT OK
+
+[exit code 0]
+```
+
