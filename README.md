@@ -16,8 +16,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 54 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 51 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 26 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| 🟡 Partially completed | 54 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 23 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -75,12 +75,12 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Build a Workspace Agent with Claude | 🟡 Partially completed | [nextwork-build-a-workspace-agent-with-claude](https://github.com/SFitz911/nextwork-build-a-workspace-agent-with-claude) | [guide](https://nextwork.ai/projects/a4408ba1-a181-4936-ab81-c217cc0b5f73) | — |
 | Automate Your Email Briefing with Claude | 🟡 Partially completed | [nextwork-automate-your-email-briefing-with-claude](https://github.com/SFitz911/nextwork-automate-your-email-briefing-with-claude) | [guide](https://nextwork.ai/projects/b0cc03cc-5e71-5597-b2cf-ca5be03f5b30) | — |
 | Build an AI Meeting Prep Assistant | 🟡 Partially completed | [nextwork-build-an-ai-meeting-prep-assistant](https://github.com/SFitz911/nextwork-build-an-ai-meeting-prep-assistant) | [guide](https://nextwork.ai/projects/76922e35-99e4-5774-9af9-f4fb886888a5) | — |
+| Build a Dashboard with Claude Artifacts | 🟡 Partially completed | [nextwork-build-a-dashboard-with-claude-artifacts](https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts) | [guide](https://nextwork.ai/projects/881a1a03-2930-5b13-b381-0a030dd6e48e) | — |
 | Intro to Linear Agents + Claude | 🟡 Partially completed | [nextwork-intro-to-linear-agents-plus-claude](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) | [guide](https://nextwork.ai/projects/a75b2459-1194-4fa5-9145-0cd7b7846f47) | — |
 | Getting Started with Claude AI | 🟡 Partially completed | [nextwork-getting-started-with-claude-ai](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) | [guide](https://nextwork.ai/projects/b5924191-5f90-4064-8f5c-87f3c01b7412) | — |
 | Tailor Your Resume with Claude Dispatch | 🟡 Partially completed | [nextwork-tailor-your-resume-with-claude-dispatch](https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch) | [guide](https://nextwork.ai/projects/2c615e46-1f09-5ad9-8b62-0765be0a0db6) | — |
 | Build a Fitness Coach with Claude | 🟡 Partially completed | [nextwork-build-a-fitness-coach-with-claude](https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude) | [guide](https://nextwork.ai/projects/caca1bc1-1f0e-5c1e-b565-4016a028d8ce) | — |
 | Build a Calorie Tracker with Claude | 🟡 Partially completed | [nextwork-build-a-calorie-tracker-with-claude](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude) | [guide](https://nextwork.ai/projects/7438986a-0e1b-572c-9a0c-abaa710e5102) | — |
-| Build a Dashboard with Claude Artifacts | 📝 Documented only | [nextwork-build-a-dashboard-with-claude-artifacts](https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts) | [guide](https://nextwork.ai/projects/881a1a03-2930-5b13-b381-0a030dd6e48e) | — |
 
 <a id="ai-solutions-engineering"></a>
 ### AI Solutions Engineering
@@ -146,9 +146,9 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Getting Started with Grok | 🟡 Partially completed | [nextwork-getting-started-with-grok](https://github.com/SFitz911/nextwork-getting-started-with-grok) | [guide](https://nextwork.ai/projects/7e3a5b5e-fdde-4b62-aaf3-432afec37503) | — |
 | Build a business idea agent with Grok | 🟡 Partially completed | [nextwork-build-a-business-idea-agent-with-grok](https://github.com/SFitz911/nextwork-build-a-business-idea-agent-with-grok) | [guide](https://nextwork.ai/projects/471a4e8b-17f3-4917-a64a-731588fd6561) | — |
 | Find Student Discounts with AI | 🟡 Partially completed | [nextwork-find-student-discounts-with-ai](https://github.com/SFitz911/nextwork-find-student-discounts-with-ai) | [guide](https://nextwork.ai/projects/60dea08b-8bdb-4824-8bec-e2f3acc8893e) | — |
+| Find Internships with AI | 🟡 Partially completed | [nextwork-find-internships-with-ai](https://github.com/SFitz911/nextwork-find-internships-with-ai) | [guide](https://nextwork.ai/projects/bf9da588-3a76-4146-95bf-4901d39b0ba6) | — |
 | Automate Your Calendar with AI | 📝 Documented only | [nextwork-automate-your-calendar-with-ai](https://github.com/SFitz911/nextwork-automate-your-calendar-with-ai) | [guide](https://nextwork.ai/projects/6ac4b62d-0558-51eb-a3cc-89522aa5cf45) | — |
 | Gemini AI Email Assistant | 📝 Documented only | [nextwork-gemini-ai-email-assistant](https://github.com/SFitz911/nextwork-gemini-ai-email-assistant) | [guide](https://nextwork.ai/projects/51572738-9a67-4c79-83f6-47e3c5ad40cf) | — |
-| Find Internships with AI | 📝 Documented only | [nextwork-find-internships-with-ai](https://github.com/SFitz911/nextwork-find-internships-with-ai) | [guide](https://nextwork.ai/projects/bf9da588-3a76-4146-95bf-4901d39b0ba6) | — |
 
 <a id="content-creation"></a>
 ### Content Creation
@@ -263,9 +263,9 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Simulate a G-code Bookmark | 🟡 Partially completed | [nextwork-simulate-a-g-code-bookmark](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) | [guide](https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56dc20d) | — |
 | Explore an Allergy Antibody in 3D | 🟡 Partially completed | [nextwork-explore-an-allergy-antibody-in-3d](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d) | [guide](https://nextwork.ai/projects/aaaf288e-f500-4e59-91d8-23d711e3cc2c) | — |
 | Build a Private Home Assistant Brain | 🟡 Partially completed | [nextwork-build-a-private-home-assistant-brain](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) | [guide](https://nextwork.ai/projects/dea8cc08-8c80-440b-a343-8891b215ec77) | — |
+| Build a Rocket Money Clone (broke) | 🟡 Partially completed | [nextwork-build-a-rocket-money-clone-broke](https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke) | [guide](https://nextwork.ai/projects/774de76c-34c1-49fe-a8e4-951b4dd6ee62) | — |
 | Build a Mac Toolkit with Vorssaint | 📝 Documented only | [nextwork-build-a-mac-toolkit-with-vorssaint](https://github.com/SFitz911/nextwork-build-a-mac-toolkit-with-vorssaint) | [guide](https://nextwork.ai/projects/6a8c2f60-2158-4837-8714-3baff66bb3bc) | — |
 | Play Music on Alexa with Claude Code | 📝 Documented only | [nextwork-play-music-on-alexa-with-claude-code](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) | [guide](https://nextwork.ai/projects/a97c5e17-9ddd-4877-9010-d3139742389a) | — |
-| Build a Rocket Money Clone (broke) | 📝 Documented only | [nextwork-build-a-rocket-money-clone-broke](https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke) | [guide](https://nextwork.ai/projects/774de76c-34c1-49fe-a8e4-951b4dd6ee62) | — |
 
 ## How this was built
 

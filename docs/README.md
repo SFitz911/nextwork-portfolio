@@ -34,7 +34,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Build a Workspace Agent with Claude | 🟡 Partially completed | [docs](claude-productivity/build-a-workspace-agent-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-workspace-agent-with-claude) |
 | Automate Your Email Briefing with Claude | 🟡 Partially completed | [docs](claude-productivity/automate-your-email-briefing-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-email-briefing-with-claude) |
 | Build an AI Meeting Prep Assistant | 🟡 Partially completed | [docs](claude-productivity/build-an-ai-meeting-prep-assistant.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-meeting-prep-assistant) |
-| Build a Dashboard with Claude Artifacts | 📝 Documented only | [docs](claude-productivity/build-a-dashboard-with-claude-artifacts.md) | [repo](https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts) |
+| Build a Dashboard with Claude Artifacts | 🟡 Partially completed | [docs](claude-productivity/build-a-dashboard-with-claude-artifacts.md) | [repo](https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts) |
 | Intro to Linear Agents + Claude | 🟡 Partially completed | [docs](claude-productivity/intro-to-linear-agents-plus-claude.md) | [repo](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) |
 | Getting Started with Claude AI | 🟡 Partially completed | [docs](claude-productivity/getting-started-with-claude-ai.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) |
 | Tailor Your Resume with Claude Dispatch | 🟡 Partially completed | [docs](claude-productivity/tailor-your-resume-with-claude-dispatch.md) | [repo](https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch) |
@@ -102,7 +102,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Getting Started with Grok | 🟡 Partially completed | [docs](everyday-ai/getting-started-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-grok) |
 | Build a business idea agent with Grok | 🟡 Partially completed | [docs](everyday-ai/build-a-business-idea-agent-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-build-a-business-idea-agent-with-grok) |
 | Find Student Discounts with AI | 🟡 Partially completed | [docs](everyday-ai/find-student-discounts-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-find-student-discounts-with-ai) |
-| Find Internships with AI | 📝 Documented only | [docs](everyday-ai/find-internships-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-find-internships-with-ai) |
+| Find Internships with AI | 🟡 Partially completed | [docs](everyday-ai/find-internships-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-find-internships-with-ai) |
 
 ## Content Creation
 
@@ -211,4 +211,4 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Explore an Allergy Antibody in 3D | 🟡 Partially completed | [docs](creative-ai-builds/explore-an-allergy-antibody-in-3d.md) | [repo](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d) |
 | Play Music on Alexa with Claude Code | 📝 Documented only | [docs](creative-ai-builds/play-music-on-alexa-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) |
 | Build a Private Home Assistant Brain | 🟡 Partially completed | [docs](creative-ai-builds/build-a-private-home-assistant-brain.md) | [repo](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) |
-| Build a Rocket Money Clone (broke) | 📝 Documented only | [docs](creative-ai-builds/build-a-rocket-money-clone-broke.md) | [repo](https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke) |
+| Build a Rocket Money Clone (broke) | 🟡 Partially completed | [docs](creative-ai-builds/build-a-rocket-money-clone-broke.md) | [repo](https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke) |

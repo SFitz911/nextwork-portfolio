@@ -5,8 +5,8 @@
   "counts": {
     "total": 131,
     "completed": 54,
-    "partial": 51,
-    "documented": 26
+    "partial": 54,
+    "documented": 23
   },
   "categories": [
     {
@@ -265,8 +265,8 @@
           "url": "https://nextwork.ai/projects/881a1a03-2930-5b13-b381-0a030dd6e48e",
           "category": "claude-productivity",
           "category_name": "Claude for Work & Life",
-          "status": "documented",
-          "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "Asked a local chat stand-in (with a bigger reply budget for whole pages) for a tiny HTML page, then a one-change edit, then a self-contained sales dashboard from three months of made-up bakery sales, then a store filter and a light/dark switch. Every page was opened in headless Chrome (docs/artifact-check.txt, docs/renders/). The first two pages were right. The dashboard showed the table but put total revenue at $10,095 (correct: $23,765) and named Elm the best store (Harbor is, $12,005 to $11,760). It drew no bars because of a script error, and the filter step added no drop-down or button. Partial: no Claude.ai, no React/Recharts, no share link.",
           "repo": "nextwork-build-a-dashboard-with-claude-artifacts",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts",
           "proof_url": null,
@@ -854,8 +854,8 @@
           "url": "https://nextwork.ai/projects/bf9da588-3a76-4146-95bf-4901d39b0ba6",
           "category": "everyday-ai",
           "category_name": "Everyday AI (ChatGPT, Gemini, Grok, n8n)",
-          "status": "documented",
-          "status_note": "This project needs a signed-in ChatGPT account; my personal data, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "Gave a local chat stand-in a career brief for a made-up student (paid data or IT internships, remote or near Columbus, no sales), ran it over five made-up postings, put the fits into a tracker table, asked for a reusable morning prompt and drafted a recruiter message. Partial: no ChatGPT Plus, live search, schedule or Google Sheet. The model picked the right two postings but put the remote one in Columbus, and the draft claims a statistics background the brief doesn't mention.",
           "repo": "nextwork-find-internships-with-ai",
           "repo_url": "https://github.com/SFitz911/nextwork-find-internships-with-ai",
           "proof_url": null,
@@ -1799,8 +1799,8 @@
           "url": "https://nextwork.ai/projects/774de76c-34c1-49fe-a8e4-951b4dd6ee62",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs an OpenRouter API key; my personal data, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "I built my own local money dashboard (pocketbook) instead of the guide's app and hosted database. It's Flask plus SQLite on 127.0.0.1 with a start/stop/status script. It imports a made-up 91-row bank CSV through a column mapping, keeps identical same-day purchases, ignores a re-import, excludes the rent copy exported by the second account, nets a refund against its category, and flags categories over their monthly budget. The AI check-in sends only an aggregate monthly summary to a local model (qwen2.5:3b on Ollama), and the page shows exactly what was sent. Partial: this is a substitute app, not the guide's; the model is local instead of OpenRouter; and the Plaid sandbox secret mission wasn't done.",
           "repo": "nextwork-build-a-rocket-money-clone-broke",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke",
           "proof_url": null,
