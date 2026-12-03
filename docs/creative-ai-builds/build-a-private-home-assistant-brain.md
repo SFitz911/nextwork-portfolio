@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-build-a-private-home-assistant-brain](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/dea8cc08-8c80-440b-a343-8891b215ec77) |
 
@@ -15,11 +15,11 @@
 *Run a local Home Assistant voice pipeline and prepare an Echo Dot safety brief.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs physical hardware; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The local smart-home brain runs: Home Assistant (container) plus the Speech-to-Phrase and Piper Wyoming services in Docker. Onboarding is done with a local owner account. A Workshop Light Toggle helper is exposed to Assist and shown on the dashboard, and typed Assist "turn on Workshop Light" switched it on. The missing-engine check is recorded: no STT, and only a cloud TTS. The Private Echo pipeline (HA conversation + Speech-to-Phrase + Piper) turned the light off in a Debug text run, and also from real streamed audio. Secret mission: "make the workshop private" toggles the light and replies "Workshop mode changed". A safety brief for the D9N29T conversion was written from the canonical device page. It's partial because there's no Home Assistant OS VM or app store, no Echo hardware, and Claude Chat is replaced by a local model.
 
 ## Overview
 
-Run a local Home Assistant voice pipeline and prepare an Echo Dot safety brief. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Voice assistants usually send every request to the cloud. This build keeps the whole loop at home: Home Assistant interprets the command, Speech-to-Phrase turns speech into text, and Piper speaks the reply. Nothing leaves the machine. A written safety brief decides where an old Echo Dot conversion must stop before any hardware is touched.
 
 **The guide's goals:**
 
@@ -30,12 +30,16 @@ Run a local Home Assistant voice pipeline and prepare an Echo Dot safety brief. 
 
 ## Skills & tools
 
-Home Assistant, Local voice pipeline, Privacy
+Home Assistant, Assist / voice pipelines, Wyoming protocol, Docker, Home automation, Hardware safety
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `up.sh` / `down.sh`: Home Assistant Container + `rhasspy/wyoming-speech-to-phrase` + `rhasspy/wyoming-piper` on a private Docker network. They stand in for the guide's HAOS 18.4 VirtualBox VM and its two apps. All state, including the owner password and token, stays in `~/.nw-ha`, outside the repo.
+- `tools/setup.py` → `docs/01-device-and-missing-engines.json`: the same APIs the UI calls handle onboarding, create the Toggle helper and Assist exposure, add the dashboard cards, and run typed Assist (off → on, "Turned on the switch"). It also records the voice engines before the fix: STT none, TTS only Google Translate (cloud).
+- `tools/voice.py` → `docs/02-private-echo-pipeline.json`: adds both Wyoming services and creates **Private Echo** (conversation.home_assistant, stt.speech_to_phrase, tts.piper en_US-lessac-medium). The Debug text run of "turn off Workshop Light" gets "Turned off the switch", the state goes off, and the reply audio is saved (`docs/private-echo-reply.mp3`). Spoken run: Piper's audio of the command, streamed into STT, was heard as "turn off Workshop Light" and acted on (`docs/voice-pipeline-notes.md`).
+- `tools/secret_mission.py` → `docs/03-secret-mission.json`: a "Private Workshop Command" automation with a conversation trigger. Typing "make the workshop private" twice flipped off→on→off, and both replies were "Workshop mode changed".
+- `tools/screenshot.mjs` → `docs/dashboard-workshop-light.png`: logs in through the normal HA login page and captures the dashboard with Workshop Light.
+- Safety brief: `docs/source-excerpts.md` (the canonical D9N29T page's Requirements + USB access, verbatim), `docs/claude-chat-draft.md` (a local model given the guide's exact prompt), and `docs/echo-conversion-safety-brief.md` (the corrected brief: D9N29T, Fire OS 6574.1, Linux-PC host with direct USB, so neither Mac qualifies as-is; read-only vs write actions; 7 stop points). No command was run on any device.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +51,40 @@ Home Assistant, Local voice pipeline, Privacy
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+./up.sh                                   # HA + Speech-to-Phrase + Piper (state in ~/.nw-ha)
+python3 tools/setup.py                     # onboarding, Workshop Light, typed Assist
+./up.sh                                   # again, so Speech-to-Phrase starts with the HA token
+python3 tools/voice.py                     # Wyoming + Private Echo, text and spoken runs
+python3 tools/secret_mission.py
+./down.sh            # or ./down.sh --purge to delete everything
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/dea8cc08-8c80-440b-a343-8891b215ec77>
-
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
-
-### Step 1: Launch Home Assistant OS
-
-- [ ] Identify your Mac architecture.
-- [ ] Install the matching VirtualBox package.
-- [ ] Launch the matching Home Assistant OS virtual machine.
-- [ ] Click the Apple menu in the top-left corner of your screen.
-- [ ] Select About This Mac.
-- [ ] Identify whether the Mac summary shows an Intel processor or Apple silicon.
-- [ ] Record your Mac architecture here: Intel or Apple silicon.
-- [ ] Open the official VirtualBox downloads page .
-
-### Step 2: Create Your First Controllable Device
-
-- [ ] Complete Home Assistant onboarding with a local owner account.
-- [ ] Create an Assist-exposed Toggle helper named Workshop Light.
-- [ ] Turn on Workshop Light through typed Assist.
-- [ ] Return to the browser tab showing http://homeassistant.local/.
-- [ ] Leave the tab open if you still see Preparing Home Assistant.
-- [ ] Select Create my smart home when the welcome screen loads.
-- [ ] Enter your name in the local owner account form.
-- [ ] Choose a username for your local owner account.
-
-### Step 3: Identify the Missing Voice Engines
-
-- [ ] Review the three stages available in a new voice assistant.
-- [ ] Check whether the audio stages have local providers.
-- [ ] Record what the current setup can process.
-- [ ] The Conversation agent interprets text. It chooses the home-control action.
-- [ ] The Speech-to-text stage turns incoming audio into text for the conversation agent.
-- [ ] The Text-to-speech stage turns the response into audio for a speaker.
-- [ ] Select Settings in the Home Assistant sidebar.
-- [ ] Select Voice assistants to view the current assistant configuration.
-
-### Step 4: Build the Local Assist Pipeline
-
-- [ ] Run Speech-to-Phrase and Piper as Home Assistant OS apps.
-- [ ] Add both local voice services through Wyoming.
-- [ ] Build a Private Echo pipeline that turns off Workshop Light in Debug.
-- [ ] Switch back to the Home Assistant dashboard from earlier.
-- [ ] Select Settings in the left sidebar.
-- [ ] Select Apps.
-- [ ] Select Install app.
-- [ ] Select Speech-to-Phrase from the app catalog.
-
-### Step 5: Create the Echo Safety Brief
-
-- [ ] Ask Claude Chat to explain the canonical source under strict read-only limits.
-- [ ] Correct the draft against the canonical device page.
-- [ ] Record safe follow-on paths for Intel Macs and Apple silicon Macs.
-- [ ] Run no rooting command during this project.
-- [ ] Make no hardware change to the Echo.
-- [ ] Open the canonical D9N29T device page in your Mac browser.
-- [ ] Locate the Requirements heading on the device page.
-- [ ] Select only the text under the Requirements heading.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+```bash
+python3 -m py_compile tools/ha.py tools/setup.py tools/voice.py tools/secret_mission.py tools/safety_brief.py && bash -n up.sh && bash -n down.sh && python3 -c "import json;v=json.load(open('docs/02-private-echo-pipeline.json'));assert v['spoken_run']['heard'].lower()=='turn off workshop light' and v['debug_text_run']['state_after']=='off';s=json.load(open('docs/03-secret-mission.json'));assert all(x['assist_reply']=='Workshop mode changed' and x['state_before']!=x['state_after'] for x in s);d=json.load(open('docs/01-device-and-missing-engines.json'));assert d['typed_assist']['state_after']=='on' and d['voice_engines_before']['stt_providers']==[]" && grep -q 'Fire OS 6574.1' docs/echo-conversion-safety-brief.md && echo HA OK
+```
 
 ## What isn't done, and why
 
-It needs physical hardware that isn't attached to my build machine (a headless Linux server). It needs a Home Assistant host with a microphone and an Echo Dot.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+The guide runs Home Assistant OS 18.4 in a bridged VirtualBox VM on a Mac and installs Speech-to-Phrase and Piper from the HAOS app store. HA Container has no app store, so the same services run as separate Wyoming containers. The UI steps (onboarding, helper, exposure, dashboard, Voice assistants, Debug) were done through the APIs the UI uses, and the dashboard was screenshotted. Claude Chat, which drafts the safety brief, is replaced by a local model, and the final brief is corrected against the source. There's no physical Echo Dot (D9N29T); it was never touched, and that's the guide's own stopping point too. The spoken test used Piper's synthetic voice, not a microphone.
 
 ---
 
 Original project: <https://nextwork.ai/projects/dea8cc08-8c80-440b-a343-8891b215ec77> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain/blob/main/docs/verification.txt):
+
+```text
+$ python3 -m py_compile tools/ha.py tools/setup.py tools/voice.py tools/secret_mission.py tools/safety_brief.py && bash -n up.sh && bash -n down.sh && python3 -c "import json;v=json.load(open('docs/02-private-echo-pipeline.json'));assert v['spoken_run']['heard'].lower()=='turn off workshop light' and v['debug_text_run']['state_after']=='off';s=json.load(open('docs/03-secret-mission.json'));assert all(x['assist_reply']=='Workshop mode changed' and x['state_before']!=x['state_after'] for x in s);d=json.load(open('docs/01-device-and-missing-engines.json'));assert d['typed_assist']['state_after']=='on' and d['voice_engines_before']['stt_providers']==[]" && grep -q 'Fire OS 6574.1' docs/echo-conversion-safety-brief.md && echo HA OK
+
+HA OK
+
+[exit code 0]
+```
+

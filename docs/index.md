@@ -4,13 +4,17 @@ These are **NextWork learning projects**: practice builds that follow the guides
 
 **131 projects** in **16 skill areas**, each with its own public repo (`nextwork-<slug>`). Use the sidebar to browse by category, or the search box (top right) to find a project, tool, or skill.
 
+## About Sean
+
+I'm [Sean Fitzgerald](https://github.com/SFitz911), an entrepreneur and builder in Huffman, Texas. This site is the documentation hub for my NextWork learning projects — hands-on proof of learning, kept separate from production work. See [my GitHub profile](https://github.com/SFitz911) for the rest of my work, including Redfish Radar and FitzWave Media.
+
 ## Status legend
 
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 55 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 16 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API) or skipped; each project says exactly what |
-| 📝 Documented only | 60 | Needs an account sign-up, specific hardware, or personal data, so it holds a study plan and notes rather than a build |
+| 🟡 Partially completed | 19 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API) or skipped; each project says exactly what |
+| 📝 Documented only | 57 | Needs an account sign-up, specific hardware, or personal data, so it holds a study plan and notes rather than a build |
 
 ## Categories
 
@@ -33,4 +37,4 @@ These are **NextWork learning projects**: practice builds that follow the guides
 | [AWS Chatbots (Amazon Lex)](aws-lex-chatbots/index.md) | 6 |
 | [Creative & Real-World AI Builds](creative-ai-builds/index.md) | 25 |
 
-Source: [SFitz911/nextwork-portfolio](https://github.com/SFitz911/nextwork-portfolio) · Profile: [SFitz911](https://github.com/SFitz911)
+Source: [SFitz911/nextwork-portfolio](https://github.com/SFitz911/nextwork-portfolio) · About Sean: [github.com/SFitz911](https://github.com/SFitz911)

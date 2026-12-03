@@ -7,13 +7,17 @@ Every project's documentation in one searchable, categorized site: https://sfitz
 > **These are NextWork learning projects:** practice builds that follow the guides at [nextwork.ai](https://nextwork.ai/).
 > They are completely separate from my real projects. None of them forks, imports, or depends on any other repo of mine.
 
+## About Sean
+
+I'm [Sean Fitzgerald](https://github.com/SFitz911), an entrepreneur and builder in Huffman, Texas. This hub documents my NextWork learning projects — hands-on proof of learning, kept separate from my production work. My [GitHub profile](https://github.com/SFitz911) has the rest of the picture, including Redfish Radar and FitzWave Media.
+
 All **131** projects from the NextWork homepage learning lists, grouped under **Learning** into 16 skill areas. Each project has its own repo (`nextwork-<slug>`), and each repo README covers the overview, the skills, what I built, the steps, how to run it, and an honest status.
 
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 55 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 16 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 60 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| 🟡 Partially completed | 19 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 57 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -242,25 +246,25 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Build a Claude Code Game Mod | ✅ Completed | [nextwork-build-a-claude-code-game-mod](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod) | [guide](https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe953f) |
 | Find a Phone with Claude and Bluetooth | 🟡 Partially completed | [nextwork-find-a-phone-with-claude-and-bluetooth](https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth) | [guide](https://nextwork.ai/projects/ab537dfe-bcde-4c54-8796-b29f0e7ae967) |
 | Build a Robot That Feels a Lock | 🟡 Partially completed | [nextwork-build-a-robot-that-feels-a-lock](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock) | [guide](https://nextwork.ai/projects/96d96b53-ced0-4139-a432-a6749da2f716) |
+| Design a 3D-Printable Bridge with AI | 🟡 Partially completed | [nextwork-design-a-3d-printable-bridge-with-ai](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai) | [guide](https://nextwork.ai/projects/8d7f8497-594a-41ac-bcdc-56433c04d7e5) |
 | Audit Family Photo Privacy | 🟡 Partially completed | [nextwork-audit-family-photo-privacy](https://github.com/SFitz911/nextwork-audit-family-photo-privacy) | [guide](https://nextwork.ai/projects/0eec1df4-8bb6-4290-ae5b-5cef32155781) |
 | Build a LEGO Robot with Claude Code | 🟡 Partially completed | [nextwork-build-a-lego-robot-with-claude-code](https://github.com/SFitz911/nextwork-build-a-lego-robot-with-claude-code) | [guide](https://nextwork.ai/projects/bb801541-7d0b-43ea-97c2-5783ec6f04d0) |
 | Build a Private DICOM Explorer | 🟡 Partially completed | [nextwork-build-a-private-dicom-explorer](https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer) | [guide](https://nextwork.ai/projects/4b262351-63f1-453e-afbf-985f9ba383b2) |
 | Customize Your TV with Claude Code | 🟡 Partially completed | [nextwork-customize-your-tv-with-claude-code](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code) | [guide](https://nextwork.ai/projects/d1f93300-eaec-401a-876c-d627e974a28b) |
+| Build an MHS-Inspired Light Lab | 🟡 Partially completed | [nextwork-build-an-mhs-inspired-light-lab](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) | [guide](https://nextwork.ai/projects/6d60bf15-437e-43fc-9997-6fe849b082c0) |
 | Recover iPhone Photos with Claude Code | 🟡 Partially completed | [nextwork-recover-iphone-photos-with-claude-code](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code) | [guide](https://nextwork.ai/projects/970ea045-830e-4311-8f7b-af23ff830fd9) |
 | Create CNC Cut Files with Claude | 🟡 Partially completed | [nextwork-create-cnc-cut-files-with-claude](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude) | [guide](https://nextwork.ai/projects/7e626517-fd2a-4dee-8eeb-e4d4ce40604e) |
 | Simulate a G-code Bookmark | 🟡 Partially completed | [nextwork-simulate-a-g-code-bookmark](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) | [guide](https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56dc20d) |
 | Explore an Allergy Antibody in 3D | 🟡 Partially completed | [nextwork-explore-an-allergy-antibody-in-3d](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d) | [guide](https://nextwork.ai/projects/aaaf288e-f500-4e59-91d8-23d711e3cc2c) |
+| Build a Private Home Assistant Brain | 🟡 Partially completed | [nextwork-build-a-private-home-assistant-brain](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) | [guide](https://nextwork.ai/projects/dea8cc08-8c80-440b-a343-8891b215ec77) |
 | Build a Mac Toolkit with Vorssaint | 📝 Documented only | [nextwork-build-a-mac-toolkit-with-vorssaint](https://github.com/SFitz911/nextwork-build-a-mac-toolkit-with-vorssaint) | [guide](https://nextwork.ai/projects/6a8c2f60-2158-4837-8714-3baff66bb3bc) |
-| Design a 3D-Printable Bridge with AI | 📝 Documented only | [nextwork-design-a-3d-printable-bridge-with-ai](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai) | [guide](https://nextwork.ai/projects/8d7f8497-594a-41ac-bcdc-56433c04d7e5) |
 | Fix Slow Wi-Fi with Claude Code | 📝 Documented only | [nextwork-fix-slow-wi-fi-with-claude-code](https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code) | [guide](https://nextwork.ai/projects/991c3210-71aa-4e2e-a745-ea9081d0533a) |
 | Audit Your Home Network with Claude Code | 📝 Documented only | [nextwork-audit-your-home-network-with-claude-code](https://github.com/SFitz911/nextwork-audit-your-home-network-with-claude-code) | [guide](https://nextwork.ai/projects/a5e026da-ccaa-4458-b593-21e99b5e61d9) |
 | Rebuild a Street Problem in 3D | 📝 Documented only | [nextwork-rebuild-a-street-problem-in-3d](https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d) | [guide](https://nextwork.ai/projects/4017b92b-66b3-4ab4-86f8-116faad9dc7d) |
 | Build an AI Tennis Coach | 📝 Documented only | [nextwork-build-an-ai-tennis-coach](https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach) | [guide](https://nextwork.ai/projects/f822c2ab-b535-4293-9fe7-fa982f46ed4f) |
 | Create a Cancer Care Family Brief | 📝 Documented only | [nextwork-create-a-cancer-care-family-brief](https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief) | [guide](https://nextwork.ai/projects/a3e806c9-54c6-4e29-9cc2-49f4107b2ae2) |
 | Generate Your First Anatomy Figure | 📝 Documented only | [nextwork-generate-your-first-anatomy-figure](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) | [guide](https://nextwork.ai/projects/fc800e5d-42ae-42cd-b1c5-0d1d875b6e0d) |
-| Build an MHS-Inspired Light Lab | 📝 Documented only | [nextwork-build-an-mhs-inspired-light-lab](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) | [guide](https://nextwork.ai/projects/6d60bf15-437e-43fc-9997-6fe849b082c0) |
 | Play Music on Alexa with Claude Code | 📝 Documented only | [nextwork-play-music-on-alexa-with-claude-code](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) | [guide](https://nextwork.ai/projects/a97c5e17-9ddd-4877-9010-d3139742389a) |
-| Build a Private Home Assistant Brain | 📝 Documented only | [nextwork-build-a-private-home-assistant-brain](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) | [guide](https://nextwork.ai/projects/dea8cc08-8c80-440b-a343-8891b215ec77) |
 | Build a Rocket Money Clone (broke) | 📝 Documented only | [nextwork-build-a-rocket-money-clone-broke](https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke) | [guide](https://nextwork.ai/projects/774de76c-34c1-49fe-a8e4-951b4dd6ee62) |
 
 ## How this was built

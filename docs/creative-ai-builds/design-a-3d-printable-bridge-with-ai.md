@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-design-a-3d-printable-bridge-with-ai](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/8d7f8497-594a-41ac-bcdc-56433c04d7e5) |
 
@@ -15,11 +15,11 @@
 *Use Claude and CAD tools to design and slice a modular truss bridge.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs a signed-in Claude.ai / Claude Desktop account; CAD and slicer desktop apps, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The full constraint loop ran with real CAD and slicing tools on Linux, using the guide's brief, `concept.scad` and five-bay `bridge.scad`. OpenSCAD 2021.01 exports every part. The 609.6 mm one-piece concept fails the 180 mm build volume: the slicer reports all objects outside the print volume and produces no G-code. The 10 panels, 10 crossbeams and the fit coupon fit on six plates. I sliced them with PrusaSlicer 2.9 under an A1-mini-like PLA 0.20 mm profile: 257.8 g, 6.68 h, so build volume, mass and time all PASS, and the 100 lb load stays explicitly unverified. Secret mission: the 0.28 mm preset saves 10.6% time with all limits still passing. Bambu Studio and Claude Code aren't available here, so their roles are substituted.
 
 ## Overview
 
-Use Claude and CAD tools to design and slice a modular truss bridge. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+A bridge can look sturdy on screen and still be impossible to print. This project starts from a written brief (609.6 mm span, 180³ mm build volume, <500 g PLA, <18 h), shows the one-piece concept failing the plate, splits it into five flat-printing truss bays, and lets slicer evidence decide. The 100-pound load is labelled as an untested target throughout.
 
 **The guide's goals:**
 
@@ -30,12 +30,17 @@ Use Claude and CAD tools to design and slice a modular truss bridge. This repo d
 
 ## Skills & tools
 
-CAD, 3D printing, Slicing, Constraint checking
+OpenSCAD, Parametric CAD, 3D printing / slicing, PrusaSlicer CLI, Engineering constraints, Python
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `bridge-brief.md`, `concept.scad`, `bridge.scad`: the guide's brief and reference CAD (part selectors `preview`, `start_panel`, `middle_panel`, `end_panel`, `crossbeam`, `coupon`; 0.3 mm fit clearance; panels exported flat).
+- `tools/export_all.sh` → `stl/`: OpenSCAD 2021.01 CLI exports. `tools/fit_check.py` → `docs/fit-check.txt`: the concept is 609.6 × 80 × 65 mm (FAIL). Every printable part fits (largest is the start panel at 129.9 × 65 × 8 mm).
+- Build-volume failure: `docs/build-volume-failure.png` (the concept against the 180 mm cube) and `docs/build-volume-failure.txt` (slicer: "All objects are outside of the print volume", no G-code).
+- `plates.scad` + `tools/slice_plates.sh`: six plates (start, 3× middle, end panel pairs; 10 crossbeams + coupon) laid out on the 180 × 180 mm bed and sliced with PrusaSlicer 2.9.2's CLI using `slicer/a1mini-pla-0.20.ini`, an approximation of Bambu's A1 mini 0.4 / PLA Basic / 0.20 mm Standard profile. `tools/report.py` also checks every extrusion move stays inside the bed.
+- `docs/constraint-report-0.20.md`: per-plate grams and times, totals of 257.75 g and 6h 41m, build volume PASS, < 500 g PASS, < 18 h PASS, and 100 lb UNVERIFIED. Every limit passed, so the guide's optional parameter revision (member_width / chord_width / truss_height / panel_count) wasn't needed.
+- Secret mission (`tools/compare_presets.py` → `docs/secret-mission-coarser-preset.md`): the same six plate STLs at 0.28 mm take 5.98 h vs 6.68 h, a **10.6% saving (target ≥ 10%) → PASS**. Mass rose 7.2% to 276.3 g, still under 500 g.
+- `docs/form-reasoning.md`: the brief's truss-vs-arch reasoning and failure locations (written by the build agent; a local 3B model's attempt looped and misstated the brief, so I didn't use it). `docs/assembly-preview.png` and `docs/plate1-panels.png` are OpenSCAD renders.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +52,52 @@ CAD, 3D printing, Slicing, Constraint checking
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+bash tools/export_all.sh                                   # OpenSCAD → stl/
+python3 tools/fit_check.py stl/*.stl
+bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini slices/baseline-0.20
+bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini slices/coarse-0.28 --layer-height 0.28
+python3 tools/compare_presets.py slices/baseline-0.20 slices/coarse-0.28
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/8d7f8497-594a-41ac-bcdc-56433c04d7e5>
-
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
-
-### Step 1: Set Up Your Mac Design Lab
-
-- [ ] Verify the system requirements for your Mac.
-- [ ] Authenticate Claude Code 2.1.318 in Terminal.
-- [ ] Prove OpenSCAD 2021.01 can preview a 20 mm cube.
-- [ ] Click the Apple menu in the upper-left corner of your screen.
-- [ ] Choose About This Mac.
-- [ ] Confirm the displayed macOS version is 13.0 or later.
-- [ ] Confirm your account provides Claude Pro, Max, Ultra, Team, Enterprise, Console, or supported-provider access.
-- [ ] Press Cmd+Space to open Spotlight.
-
-### Step 2: Create the One-Piece Bridge Concept
-
-- [ ] Create a home-folder workspace containing the exact design brief.
-- [ ] Have Claude justify a structural form before drawing it.
-- [ ] Export the completed one-piece model as an STL file.
-- [ ] Switch to Finder from the Dock.
-- [ ] Select the home folder named with your macOS username in Finder's sidebar.
-- [ ] Use Finder's folder creation control to create a new folder.
-- [ ] Name the folder claude-bridge.
-- [ ] Use Finder's contextual action for claude-bridge to open a Terminal window at that folder.
-
-### Step 3: Expose the Build-Volume Failure
-
-- [ ] Prepare Bambu Studio 2.9.1 with the Bambu Lab A1 mini profile.
-- [ ] Test concept.stl on the virtual printer plate.
-- [ ] Record the plate result in a screenshot plus the design brief.
-- [ ] Choose the tab that matches the Bambu Studio installation on your Mac.
-- [ ] Keep your installed copy if its version is 2.9.1.
-- [ ] Press Cmd+Space to open Spotlight.
-- [ ] Type Bambu Studio into Spotlight.
-- [ ] Press Enter to open Bambu Studio.
-
-### Step 4: Create Printable Bridge Parts
-
-- [ ] Create the segmented bridge.scad revision.
-- [ ] Preview the complete five-bay bridge assembly.
-- [ ] Export five printable STL part types.
-- [ ] Switch back to the signed-in Claude Code session in Terminal.
-- [ ] Ask Claude to reread bridge-brief.md.
-- [ ] Ask Claude to create bridge.scad as a five-panel modular revision.
-- [ ] Require each panel to measure 121.92 mm along the span.
-- [ ] Require the variables part, span, panel_count, panel_length, truss_height, truss_thickness, chord_width, member_width, bridge_width, crossbeam_size, tongue_depth, tongue_height, fit_clearance, plus $fn.
-
-### Step 5: Audit the Manufacturing Constraints
-
-- [ ] Assemble the complete bridge candidate across multiple plates.
-- [ ] Slice every plate with the baseline manufacturing setup.
-- [ ] Produce an evidence-based constraint report.
-- [ ] Switch back to Bambu Studio from earlier.
-- [ ] Click New Project.
-- [ ] Import start_panel.stl twice with Add in the top toolbar.
-- [ ] Import middle_panel.stl six times with Add in the top toolbar.
-- [ ] Import end_panel.stl twice with Add in the top toolbar.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+```bash
+rm -rf plates && bash tools/export_all.sh >/dev/null && python3 tools/fit_check.py stl/start_panel.stl stl/middle_panel.stl stl/end_panel.stl stl/crossbeam.stl stl/fit_coupon.stl && bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini /tmp/bridge-verify-020 | tail -5 && bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini /tmp/bridge-verify-028 --layer-height 0.28 >/dev/null && python3 tools/compare_presets.py /tmp/bridge-verify-020 /tmp/bridge-verify-028 | tail -2 && rm -rf plates stl/preview.stl /tmp/bridge-verify-0*
+```
 
 ## What isn't done, and why
 
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services. The CAD and slicing tools are desktop GUI apps.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+The guide runs on a Mac: Claude Code writes the reasoning and CAD, Bambu Studio 2.9.1 slices for the Bambu Lab A1 mini, and its plate screenshot is the evidence. Here the CAD is the guide's reference code and the build agent wrote the reasoning, because local models can't drive Claude Code through the build. Slicing uses PrusaSlicer 2.9.2's CLI with a hand-built A1-mini-like profile (180³ mm bed, 0.4 mm nozzle, PLA, 0.20 mm, Bambu-like speeds and accelerations). Absolute grams and hours will differ from Bambu Studio's estimates, though the margins (258 g vs 500 g, 6.7 h vs 18 h) are wide. Nothing was printed or load-tested.
 
 ---
 
 Original project: <https://nextwork.ai/projects/8d7f8497-594a-41ac-bcdc-56433c04d7e5> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai/blob/main/docs/verification.txt):
+
+```text
+$ rm -rf plates && bash tools/export_all.sh >/dev/null && python3 tools/fit_check.py stl/start_panel.stl stl/middle_panel.stl stl/end_panel.stl stl/crossbeam.stl stl/fit_coupon.stl && bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini /tmp/bridge-verify-020 | tail -5 && bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini /tmp/bridge-verify-028 --layer-height 0.28 >/dev/null && python3 tools/compare_presets.py /tmp/bridge-verify-020 /tmp/bridge-verify-028 | tail -2 && rm -rf plates stl/preview.stl /tmp/bridge-verify-0*
+
+part                 X mm     Y mm     Z mm  volume cm3  fits 180^3 as exported
+start_panel         129.9     65.0      8.0       35.44  PASS
+middle_panel        129.4     65.0      8.0       34.89  PASS
+end_panel           121.4     65.0      8.0       34.37  PASS
+crossbeam            10.0     80.0     10.0        7.18  PASS
+fit_coupon           60.0     20.0      6.0        4.78  PASS
+printable parts all fit: PASS
+
+- build volume: **PASS**
+- mass < 500 g: **PASS**
+- time < 18 h: **PASS**
+- 100-pound centered load: **UNVERIFIED target** (slicing proves manufacturability only; physical, supervised load testing is required before any capacity claim).
+Time saving: 10.6% (target >= 10%). Mass change: +7.2%.
+Secret mission verdict: **PASS**. Geometry unchanged: the same six plate STLs were sliced; only layer height changed.
+
+[exit code 0]
+```
+

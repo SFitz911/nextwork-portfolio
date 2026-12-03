@@ -192,7 +192,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Build a Vehicle Telemetry Decoder | ✅ Completed | [docs](creative-ai-builds/build-a-vehicle-telemetry-decoder.md) | [repo](https://github.com/SFitz911/nextwork-build-a-vehicle-telemetry-decoder) |
 | Find a Phone with Claude and Bluetooth | 🟡 Partially completed | [docs](creative-ai-builds/find-a-phone-with-claude-and-bluetooth.md) | [repo](https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth) |
 | Build a Robot That Feels a Lock | 🟡 Partially completed | [docs](creative-ai-builds/build-a-robot-that-feels-a-lock.md) | [repo](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock) |
-| Design a 3D-Printable Bridge with AI | 📝 Documented only | [docs](creative-ai-builds/design-a-3d-printable-bridge-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai) |
+| Design a 3D-Printable Bridge with AI | 🟡 Partially completed | [docs](creative-ai-builds/design-a-3d-printable-bridge-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai) |
 | Audit Family Photo Privacy | 🟡 Partially completed | [docs](creative-ai-builds/audit-family-photo-privacy.md) | [repo](https://github.com/SFitz911/nextwork-audit-family-photo-privacy) |
 | Fix Slow Wi-Fi with Claude Code | 📝 Documented only | [docs](creative-ai-builds/fix-slow-wi-fi-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code) |
 | Audit Your Home Network with Claude Code | 📝 Documented only | [docs](creative-ai-builds/audit-your-home-network-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-audit-your-home-network-with-claude-code) |
@@ -204,11 +204,11 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Create a Cancer Care Family Brief | 📝 Documented only | [docs](creative-ai-builds/create-a-cancer-care-family-brief.md) | [repo](https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief) |
 | Customize Your TV with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/customize-your-tv-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code) |
 | Generate Your First Anatomy Figure | 📝 Documented only | [docs](creative-ai-builds/generate-your-first-anatomy-figure.md) | [repo](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) |
-| Build an MHS-Inspired Light Lab | 📝 Documented only | [docs](creative-ai-builds/build-an-mhs-inspired-light-lab.md) | [repo](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) |
+| Build an MHS-Inspired Light Lab | 🟡 Partially completed | [docs](creative-ai-builds/build-an-mhs-inspired-light-lab.md) | [repo](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) |
 | Recover iPhone Photos with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/recover-iphone-photos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code) |
 | Create CNC Cut Files with Claude | 🟡 Partially completed | [docs](creative-ai-builds/create-cnc-cut-files-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude) |
 | Simulate a G-code Bookmark | 🟡 Partially completed | [docs](creative-ai-builds/simulate-a-g-code-bookmark.md) | [repo](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) |
 | Explore an Allergy Antibody in 3D | 🟡 Partially completed | [docs](creative-ai-builds/explore-an-allergy-antibody-in-3d.md) | [repo](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d) |
 | Play Music on Alexa with Claude Code | 📝 Documented only | [docs](creative-ai-builds/play-music-on-alexa-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) |
-| Build a Private Home Assistant Brain | 📝 Documented only | [docs](creative-ai-builds/build-a-private-home-assistant-brain.md) | [repo](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) |
+| Build a Private Home Assistant Brain | 🟡 Partially completed | [docs](creative-ai-builds/build-a-private-home-assistant-brain.md) | [repo](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) |
 | Build a Rocket Money Clone (broke) | 📝 Documented only | [docs](creative-ai-builds/build-a-rocket-money-clone-broke.md) | [repo](https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke) |
