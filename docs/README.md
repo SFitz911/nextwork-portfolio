@@ -17,7 +17,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 |---|---|---|---|
 | Build a Claude Video Research Agent | 📝 Documented only | [docs](claude-code/build-a-claude-video-research-agent.md) | [repo](https://github.com/SFitz911/nextwork-build-a-claude-video-research-agent) |
 | Get Started with Claude Code | 📝 Documented only | [docs](claude-code/get-started-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-get-started-with-claude-code) |
-| Explore Claude.ai, Code, and Cowork | 📝 Documented only | [docs](claude-code/explore-claude-ai-code-and-cowork.md) | [repo](https://github.com/SFitz911/nextwork-explore-claude-ai-code-and-cowork) |
+| Explore Claude.ai, Code, and Cowork | 🟡 Partially completed | [docs](claude-code/explore-claude-ai-code-and-cowork.md) | [repo](https://github.com/SFitz911/nextwork-explore-claude-ai-code-and-cowork) |
 | Claude Code Skills Basics | ✅ Completed | [docs](claude-code/claude-code-skills-basics.md) | [repo](https://github.com/SFitz911/nextwork-claude-code-skills-basics) |
 | Set Up Claude Code's Status Line | ✅ Completed | [docs](claude-code/set-up-claude-codes-status-line.md) | [repo](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line) |
 | Claude Code with Git Worktrees | 🟡 Partially completed | [docs](claude-code/claude-code-with-git-worktrees.md) | [repo](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) |
@@ -37,7 +37,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Build a Dashboard with Claude Artifacts | 📝 Documented only | [docs](claude-productivity/build-a-dashboard-with-claude-artifacts.md) | [repo](https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts) |
 | Intro to Linear Agents + Claude | 🟡 Partially completed | [docs](claude-productivity/intro-to-linear-agents-plus-claude.md) | [repo](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) |
 | Getting Started with Claude AI | 🟡 Partially completed | [docs](claude-productivity/getting-started-with-claude-ai.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) |
-| Tailor Your Resume with Claude Dispatch | 📝 Documented only | [docs](claude-productivity/tailor-your-resume-with-claude-dispatch.md) | [repo](https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch) |
+| Tailor Your Resume with Claude Dispatch | 🟡 Partially completed | [docs](claude-productivity/tailor-your-resume-with-claude-dispatch.md) | [repo](https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch) |
 | Build a Fitness Coach with Claude | 🟡 Partially completed | [docs](claude-productivity/build-a-fitness-coach-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude) |
 | Build a Calorie Tracker with Claude | 🟡 Partially completed | [docs](claude-productivity/build-a-calorie-tracker-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude) |
 
@@ -89,12 +89,12 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Project | Status | Docs | Repo |
 |---|---|---|---|
 | Automate Your Calendar with AI | 📝 Documented only | [docs](everyday-ai/automate-your-calendar-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-calendar-with-ai) |
-| Getting Started with ChatGPT | 📝 Documented only | [docs](everyday-ai/getting-started-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-chatgpt) |
-| Automating daily tasks with ChatGPT | 📝 Documented only | [docs](everyday-ai/automating-daily-tasks-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-automating-daily-tasks-with-chatgpt) |
-| Build a job hunt agent with ChatGPT | 📝 Documented only | [docs](everyday-ai/build-a-job-hunt-agent-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-build-a-job-hunt-agent-with-chatgpt) |
+| Getting Started with ChatGPT | 🟡 Partially completed | [docs](everyday-ai/getting-started-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-chatgpt) |
+| Automating daily tasks with ChatGPT | 🟡 Partially completed | [docs](everyday-ai/automating-daily-tasks-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-automating-daily-tasks-with-chatgpt) |
+| Build a job hunt agent with ChatGPT | 🟡 Partially completed | [docs](everyday-ai/build-a-job-hunt-agent-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-build-a-job-hunt-agent-with-chatgpt) |
 | Personalize Your ChatGPT | 🟡 Partially completed | [docs](everyday-ai/personalize-your-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-personalize-your-chatgpt) |
-| Getting Started with Gemini | 📝 Documented only | [docs](everyday-ai/getting-started-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-gemini) |
-| Build an Event Agent with Gemini | 📝 Documented only | [docs](everyday-ai/build-an-event-agent-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-build-an-event-agent-with-gemini) |
+| Getting Started with Gemini | 🟡 Partially completed | [docs](everyday-ai/getting-started-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-gemini) |
+| Build an Event Agent with Gemini | 🟡 Partially completed | [docs](everyday-ai/build-an-event-agent-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-build-an-event-agent-with-gemini) |
 | Study Smarter with Gemini Notebook | 🟡 Partially completed | [docs](everyday-ai/study-smarter-with-gemini-notebook.md) | [repo](https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook) |
 | Build a Smart Google Sheet with Gemini | 📝 Documented only | [docs](everyday-ai/build-a-smart-google-sheet-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-build-a-smart-google-sheet-with-gemini) |
 | Analyze Google Sheets Data with Gemini | 📝 Documented only | [docs](everyday-ai/analyze-google-sheets-data-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-analyze-google-sheets-data-with-gemini) |
@@ -110,7 +110,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 |---|---|---|---|
 | Automating Brand Marketing with Gemini | 🟡 Partially completed | [docs](content-creation/automating-brand-marketing-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini) |
 | Automating AI updates on X with Grok | 🟡 Partially completed | [docs](content-creation/automating-ai-updates-on-x-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) |
-| Build an AI Content Agency with Grok Bot | 📝 Documented only | [docs](content-creation/build-an-ai-content-agency-with-grok-bot.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) |
+| Build an AI Content Agency with Grok Bot | 🟡 Partially completed | [docs](content-creation/build-an-ai-content-agency-with-grok-bot.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) |
 | Edit Videos with AI | 📝 Documented only | [docs](content-creation/edit-videos-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-ai) |
 | Edit Videos with Claude Code | 📝 Documented only | [docs](content-creation/edit-videos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) |
 | Build a Blog Writing Crew with CrewAI | ✅ Completed | [docs](content-creation/build-a-blog-writing-crew-with-crewai.md) | [repo](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai) |
