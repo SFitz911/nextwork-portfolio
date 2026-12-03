@@ -16,8 +16,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 60 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 68 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 3 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| 🟡 Partially completed | 69 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 2 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -161,8 +161,8 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Automating Brand Marketing with Gemini | 🟡 Partially completed | [nextwork-automating-brand-marketing-with-gemini](https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini) | [guide](https://nextwork.ai/projects/5a9a0586-7a81-4d08-8c26-8be524e58234) | — |
 | Automating AI updates on X with Grok | 🟡 Partially completed | [nextwork-automating-ai-updates-on-x-with-grok](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) | [guide](https://nextwork.ai/projects/680d8933-f227-456c-bfda-f00e17e43eaf) | — |
 | Build an AI Content Agency with Grok Bot | 🟡 Partially completed | [nextwork-build-an-ai-content-agency-with-grok-bot](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) | [guide](https://nextwork.ai/projects/0660a79f-6254-41d5-84d8-5ab4eb9e17d1) | — |
+| Edit Videos with AI | 🟡 Partially completed | [nextwork-edit-videos-with-ai](https://github.com/SFitz911/nextwork-edit-videos-with-ai) | [guide](https://nextwork.ai/projects/5610da9c-bb29-42b6-a4a4-e30420ec671d) | — |
 | Viral Carousels with Claude x Paper | 🟡 Partially completed | [nextwork-viral-carousels-with-claude-x-paper](https://github.com/SFitz911/nextwork-viral-carousels-with-claude-x-paper) | [guide](https://nextwork.ai/projects/49d9138c-228a-4eb4-8e43-952663b7cafd) | — |
-| Edit Videos with AI | 📝 Documented only | [nextwork-edit-videos-with-ai](https://github.com/SFitz911/nextwork-edit-videos-with-ai) | [guide](https://nextwork.ai/projects/5610da9c-bb29-42b6-a4a4-e30420ec671d) | — |
 
 <a id="design-frontend"></a>
 ### Design & Frontend

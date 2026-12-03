@@ -111,7 +111,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Automating Brand Marketing with Gemini | 🟡 Partially completed | [docs](content-creation/automating-brand-marketing-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini) |
 | Automating AI updates on X with Grok | 🟡 Partially completed | [docs](content-creation/automating-ai-updates-on-x-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) |
 | Build an AI Content Agency with Grok Bot | 🟡 Partially completed | [docs](content-creation/build-an-ai-content-agency-with-grok-bot.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) |
-| Edit Videos with AI | 📝 Documented only | [docs](content-creation/edit-videos-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-ai) |
+| Edit Videos with AI | 🟡 Partially completed | [docs](content-creation/edit-videos-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-ai) |
 | Edit Videos with Claude Code | ✅ Completed | [docs](content-creation/edit-videos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) |
 | Build a Blog Writing Crew with CrewAI | ✅ Completed | [docs](content-creation/build-a-blog-writing-crew-with-crewai.md) | [repo](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai) |
 | Viral Carousels with Claude x Paper | 🟡 Partially completed | [docs](content-creation/viral-carousels-with-claude-x-paper.md) | [repo](https://github.com/SFitz911/nextwork-viral-carousels-with-claude-x-paper) |

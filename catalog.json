@@ -5,8 +5,8 @@
   "counts": {
     "total": 131,
     "completed": 60,
-    "partial": 68,
-    "documented": 3
+    "partial": 69,
+    "documented": 2
   },
   "categories": [
     {
@@ -912,8 +912,8 @@
           "url": "https://nextwork.ai/projects/5610da9c-bb29-42b6-a4a4-e30420ec671d",
           "category": "content-creation",
           "category_name": "Content Creation",
-          "status": "documented",
-          "status_note": "This project needs source video footage and AI video-editing tools, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "I did the whole workflow on real, credited NASA interview footage with Claude Code and my own local tools, not a hosted AI video editor. Claude Code measured a named style, \"Live Shot Plain\", from six reference interviews (pace, pauses, loudness, cut rate, shot size) and marked every parameter as measured or chosen; built a transcript-controlled cut where wrapping words in [[brackets]] cuts them and removing the brackets restores them (cut, cut more, restore, and the durations prove it); applied the style (card, captions, slow punch-ins, loudness); rendered v1; and then applied my timestamped feedback to get v2 with side-by-side proof of each fix. The secret mission is done: my notes became seven reusable style rules, and the same tools rendered a second interview with no clip-specific edits. It is partial because the guide's hosted AI editor and my own talking-head footage are replaced by local scripts and NASA public-domain video.",
           "repo": "nextwork-edit-videos-with-ai",
           "repo_url": "https://github.com/SFitz911/nextwork-edit-videos-with-ai",
           "proof_url": null,
