@@ -5,8 +5,8 @@
   "counts": {
     "total": 131,
     "completed": 54,
-    "partial": 54,
-    "documented": 23
+    "partial": 55,
+    "documented": 22
   },
   "categories": [
     {
@@ -1773,8 +1773,8 @@
           "url": "https://nextwork.ai/projects/a97c5e17-9ddd-4877-9010-d3139742389a",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs physical hardware; Amazon developer, AWS and Cloudflare R2 accounts; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "I built the whole flow locally with my own code and mock requests, instead of an Echo, the Alexa developer console, R2 and Claude Code. There are three tracks I generated myself, with a searchable catalog. A private library server refuses unsigned, tampered or expired links (403) and streams a fresh HMAC-signed link (200). A voice-model file covers play-by-title, play-by-artist and shuffle. A skill handler takes real Alexa request JSON and answers with AudioPlayer.Play directives carrying short-lived signed URLs. For the secret mission, PlaybackNearlyFinished queues a different random track (ENQUEUE with expectedPreviousToken), still through signed links. All 12 checks pass. Partial: no Echo, Alexa account, R2 bucket or Claude Code session. The requests are mock JSON, the signing is my own HMAC scheme rather than R2 presigning, and Claude Code didn't write this code.",
           "repo": "nextwork-play-music-on-alexa-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code",
           "proof_url": null,

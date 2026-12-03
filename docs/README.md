@@ -209,6 +209,6 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Create CNC Cut Files with Claude | 🟡 Partially completed | [docs](creative-ai-builds/create-cnc-cut-files-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude) |
 | Simulate a G-code Bookmark | 🟡 Partially completed | [docs](creative-ai-builds/simulate-a-g-code-bookmark.md) | [repo](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) |
 | Explore an Allergy Antibody in 3D | 🟡 Partially completed | [docs](creative-ai-builds/explore-an-allergy-antibody-in-3d.md) | [repo](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d) |
-| Play Music on Alexa with Claude Code | 📝 Documented only | [docs](creative-ai-builds/play-music-on-alexa-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) |
+| Play Music on Alexa with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/play-music-on-alexa-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) |
 | Build a Private Home Assistant Brain | 🟡 Partially completed | [docs](creative-ai-builds/build-a-private-home-assistant-brain.md) | [repo](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) |
 | Build a Rocket Money Clone (broke) | 🟡 Partially completed | [docs](creative-ai-builds/build-a-rocket-money-clone-broke.md) | [repo](https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke) |

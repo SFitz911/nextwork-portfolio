@@ -16,8 +16,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 54 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 54 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 23 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| 🟡 Partially completed | 55 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 22 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -262,10 +262,10 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Create CNC Cut Files with Claude | 🟡 Partially completed | [nextwork-create-cnc-cut-files-with-claude](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude) | [guide](https://nextwork.ai/projects/7e626517-fd2a-4dee-8eeb-e4d4ce40604e) | — |
 | Simulate a G-code Bookmark | 🟡 Partially completed | [nextwork-simulate-a-g-code-bookmark](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) | [guide](https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56dc20d) | — |
 | Explore an Allergy Antibody in 3D | 🟡 Partially completed | [nextwork-explore-an-allergy-antibody-in-3d](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d) | [guide](https://nextwork.ai/projects/aaaf288e-f500-4e59-91d8-23d711e3cc2c) | — |
+| Play Music on Alexa with Claude Code | 🟡 Partially completed | [nextwork-play-music-on-alexa-with-claude-code](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) | [guide](https://nextwork.ai/projects/a97c5e17-9ddd-4877-9010-d3139742389a) | — |
 | Build a Private Home Assistant Brain | 🟡 Partially completed | [nextwork-build-a-private-home-assistant-brain](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) | [guide](https://nextwork.ai/projects/dea8cc08-8c80-440b-a343-8891b215ec77) | — |
 | Build a Rocket Money Clone (broke) | 🟡 Partially completed | [nextwork-build-a-rocket-money-clone-broke](https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke) | [guide](https://nextwork.ai/projects/774de76c-34c1-49fe-a8e4-951b4dd6ee62) | — |
 | Build a Mac Toolkit with Vorssaint | 📝 Documented only | [nextwork-build-a-mac-toolkit-with-vorssaint](https://github.com/SFitz911/nextwork-build-a-mac-toolkit-with-vorssaint) | [guide](https://nextwork.ai/projects/6a8c2f60-2158-4837-8714-3baff66bb3bc) | — |
-| Play Music on Alexa with Claude Code | 📝 Documented only | [nextwork-play-music-on-alexa-with-claude-code](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) | [guide](https://nextwork.ai/projects/a97c5e17-9ddd-4877-9010-d3139742389a) | — |
 
 ## How this was built
 
