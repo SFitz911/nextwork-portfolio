@@ -2,14 +2,14 @@
 
 ## 👉 [**Browse the full documentation site**](https://sfitz911.github.io/nextwork-portfolio/)
 
-Every project's documentation in one searchable, categorized site: https://sfitz911.github.io/nextwork-portfolio/ (markdown copies live in [`docs/`](docs/README.md)).
+Every project's documentation in one searchable, categorized site: https://sfitz911.github.io/nextwork-portfolio/ (markdown copies live in [`docs/`](docs/README.md)). [NextWork profile](https://nextwork.ai/portfolio/build_a_rag_api_with_fastapi_sfitz9111).
 
 > **These are NextWork learning projects:** practice builds that follow the guides at [nextwork.ai](https://nextwork.ai/).
 > They are completely separate from my real projects. None of them forks, imports, or depends on any other repo of mine.
 
 ## About Sean
 
-I'm [Sean Fitzgerald](https://github.com/SFitz911), an entrepreneur and builder in Huffman, Texas. This hub documents my NextWork learning projects — hands-on proof of learning, kept separate from my production work. My [GitHub profile](https://github.com/SFitz911) has the rest of the picture, including Redfish Radar and FitzWave Media.
+I'm [Sean Fitzgerald](https://github.com/SFitz911), an entrepreneur and builder in Huffman, Texas. This hub documents my NextWork learning projects — hands-on proof of learning, kept separate from my production work. My [GitHub profile](https://github.com/SFitz911) has the rest of the picture, including Redfish Radar and FitzWave Media. Also see my [NextWork profile](https://nextwork.ai/portfolio/build_a_rag_api_with_fastapi_sfitz9111).
 
 All **131** projects from the NextWork homepage learning lists, grouped under **Learning** into 16 skill areas. Each project has its own repo (`nextwork-<slug>`), and each repo README covers the overview, the skills, what I built, the steps, how to run it, and an honest status.
 

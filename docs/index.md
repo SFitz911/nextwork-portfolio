@@ -6,7 +6,7 @@ These are **NextWork learning projects**: practice builds that follow the guides
 
 ## About Sean
 
-I'm [Sean Fitzgerald](https://github.com/SFitz911), an entrepreneur and builder in Huffman, Texas. This site is the documentation hub for my NextWork learning projects — hands-on proof of learning, kept separate from production work. See [my GitHub profile](https://github.com/SFitz911) for the rest of my work, including Redfish Radar and FitzWave Media.
+I'm [Sean Fitzgerald](https://github.com/SFitz911), an entrepreneur and builder in Huffman, Texas. This site is the documentation hub for my NextWork learning projects — hands-on proof of learning, kept separate from production work. See [my GitHub profile](https://github.com/SFitz911) for the rest of my work, including Redfish Radar and FitzWave Media. Also see my [NextWork profile](https://nextwork.ai/portfolio/build_a_rag_api_with_fastapi_sfitz9111).
 
 ## Status legend
 
@@ -37,4 +37,4 @@ I'm [Sean Fitzgerald](https://github.com/SFitz911), an entrepreneur and builder 
 | [AWS Chatbots (Amazon Lex)](aws-lex-chatbots/index.md) | 6 |
 | [Creative & Real-World AI Builds](creative-ai-builds/index.md) | 25 |
 
-Source: [SFitz911/nextwork-portfolio](https://github.com/SFitz911/nextwork-portfolio) · About Sean: [github.com/SFitz911](https://github.com/SFitz911)
+Source: [SFitz911/nextwork-portfolio](https://github.com/SFitz911/nextwork-portfolio) · About Sean: [github.com/SFitz911](https://github.com/SFitz911) · [NextWork profile](https://nextwork.ai/portfolio/build_a_rag_api_with_fastapi_sfitz9111)
