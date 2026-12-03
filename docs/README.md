@@ -30,12 +30,12 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 
 | Project | Status | Docs | Repo |
 |---|---|---|---|
-| Automating Google Workspace with Claude | 📝 Documented only | [docs](claude-productivity/automating-google-workspace-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-automating-google-workspace-with-claude) |
-| Build a Workspace Agent with Claude | 📝 Documented only | [docs](claude-productivity/build-a-workspace-agent-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-workspace-agent-with-claude) |
-| Automate Your Email Briefing with Claude | 📝 Documented only | [docs](claude-productivity/automate-your-email-briefing-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-email-briefing-with-claude) |
-| Build an AI Meeting Prep Assistant | 📝 Documented only | [docs](claude-productivity/build-an-ai-meeting-prep-assistant.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-meeting-prep-assistant) |
+| Automating Google Workspace with Claude | 🟡 Partially completed | [docs](claude-productivity/automating-google-workspace-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-automating-google-workspace-with-claude) |
+| Build a Workspace Agent with Claude | 🟡 Partially completed | [docs](claude-productivity/build-a-workspace-agent-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-workspace-agent-with-claude) |
+| Automate Your Email Briefing with Claude | 🟡 Partially completed | [docs](claude-productivity/automate-your-email-briefing-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-email-briefing-with-claude) |
+| Build an AI Meeting Prep Assistant | 🟡 Partially completed | [docs](claude-productivity/build-an-ai-meeting-prep-assistant.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-meeting-prep-assistant) |
 | Build a Dashboard with Claude Artifacts | 📝 Documented only | [docs](claude-productivity/build-a-dashboard-with-claude-artifacts.md) | [repo](https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts) |
-| Intro to Linear Agents + Claude | 📝 Documented only | [docs](claude-productivity/intro-to-linear-agents-plus-claude.md) | [repo](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) |
+| Intro to Linear Agents + Claude | 🟡 Partially completed | [docs](claude-productivity/intro-to-linear-agents-plus-claude.md) | [repo](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) |
 | Getting Started with Claude AI | 🟡 Partially completed | [docs](claude-productivity/getting-started-with-claude-ai.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) |
 | Tailor Your Resume with Claude Dispatch | 📝 Documented only | [docs](claude-productivity/tailor-your-resume-with-claude-dispatch.md) | [repo](https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch) |
 | Build a Fitness Coach with Claude | 🟡 Partially completed | [docs](claude-productivity/build-a-fitness-coach-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude) |
@@ -108,8 +108,8 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 
 | Project | Status | Docs | Repo |
 |---|---|---|---|
-| Automating Brand Marketing with Gemini | 📝 Documented only | [docs](content-creation/automating-brand-marketing-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini) |
-| Automating AI updates on X with Grok | 📝 Documented only | [docs](content-creation/automating-ai-updates-on-x-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) |
+| Automating Brand Marketing with Gemini | 🟡 Partially completed | [docs](content-creation/automating-brand-marketing-with-gemini.md) | [repo](https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini) |
+| Automating AI updates on X with Grok | 🟡 Partially completed | [docs](content-creation/automating-ai-updates-on-x-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) |
 | Build an AI Content Agency with Grok Bot | 📝 Documented only | [docs](content-creation/build-an-ai-content-agency-with-grok-bot.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) |
 | Edit Videos with AI | 📝 Documented only | [docs](content-creation/edit-videos-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-ai) |
 | Edit Videos with Claude Code | 📝 Documented only | [docs](content-creation/edit-videos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) |

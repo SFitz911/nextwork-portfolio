@@ -16,8 +16,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 54 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 31 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 46 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| 🟡 Partially completed | 38 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 39 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -71,15 +71,15 @@ Machine-readable index: [`catalog.json`](catalog.json)
 
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
+| Automating Google Workspace with Claude | 🟡 Partially completed | [nextwork-automating-google-workspace-with-claude](https://github.com/SFitz911/nextwork-automating-google-workspace-with-claude) | [guide](https://nextwork.ai/projects/f8df67b2-1bf2-4c8b-80cf-1e87420f44ce) | — |
+| Build a Workspace Agent with Claude | 🟡 Partially completed | [nextwork-build-a-workspace-agent-with-claude](https://github.com/SFitz911/nextwork-build-a-workspace-agent-with-claude) | [guide](https://nextwork.ai/projects/a4408ba1-a181-4936-ab81-c217cc0b5f73) | — |
+| Automate Your Email Briefing with Claude | 🟡 Partially completed | [nextwork-automate-your-email-briefing-with-claude](https://github.com/SFitz911/nextwork-automate-your-email-briefing-with-claude) | [guide](https://nextwork.ai/projects/b0cc03cc-5e71-5597-b2cf-ca5be03f5b30) | — |
+| Build an AI Meeting Prep Assistant | 🟡 Partially completed | [nextwork-build-an-ai-meeting-prep-assistant](https://github.com/SFitz911/nextwork-build-an-ai-meeting-prep-assistant) | [guide](https://nextwork.ai/projects/76922e35-99e4-5774-9af9-f4fb886888a5) | — |
+| Intro to Linear Agents + Claude | 🟡 Partially completed | [nextwork-intro-to-linear-agents-plus-claude](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) | [guide](https://nextwork.ai/projects/a75b2459-1194-4fa5-9145-0cd7b7846f47) | — |
 | Getting Started with Claude AI | 🟡 Partially completed | [nextwork-getting-started-with-claude-ai](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) | [guide](https://nextwork.ai/projects/b5924191-5f90-4064-8f5c-87f3c01b7412) | — |
 | Build a Fitness Coach with Claude | 🟡 Partially completed | [nextwork-build-a-fitness-coach-with-claude](https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude) | [guide](https://nextwork.ai/projects/caca1bc1-1f0e-5c1e-b565-4016a028d8ce) | — |
 | Build a Calorie Tracker with Claude | 🟡 Partially completed | [nextwork-build-a-calorie-tracker-with-claude](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude) | [guide](https://nextwork.ai/projects/7438986a-0e1b-572c-9a0c-abaa710e5102) | — |
-| Automating Google Workspace with Claude | 📝 Documented only | [nextwork-automating-google-workspace-with-claude](https://github.com/SFitz911/nextwork-automating-google-workspace-with-claude) | [guide](https://nextwork.ai/projects/f8df67b2-1bf2-4c8b-80cf-1e87420f44ce) | — |
-| Build a Workspace Agent with Claude | 📝 Documented only | [nextwork-build-a-workspace-agent-with-claude](https://github.com/SFitz911/nextwork-build-a-workspace-agent-with-claude) | [guide](https://nextwork.ai/projects/a4408ba1-a181-4936-ab81-c217cc0b5f73) | — |
-| Automate Your Email Briefing with Claude | 📝 Documented only | [nextwork-automate-your-email-briefing-with-claude](https://github.com/SFitz911/nextwork-automate-your-email-briefing-with-claude) | [guide](https://nextwork.ai/projects/b0cc03cc-5e71-5597-b2cf-ca5be03f5b30) | — |
-| Build an AI Meeting Prep Assistant | 📝 Documented only | [nextwork-build-an-ai-meeting-prep-assistant](https://github.com/SFitz911/nextwork-build-an-ai-meeting-prep-assistant) | [guide](https://nextwork.ai/projects/76922e35-99e4-5774-9af9-f4fb886888a5) | — |
 | Build a Dashboard with Claude Artifacts | 📝 Documented only | [nextwork-build-a-dashboard-with-claude-artifacts](https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts) | [guide](https://nextwork.ai/projects/881a1a03-2930-5b13-b381-0a030dd6e48e) | — |
-| Intro to Linear Agents + Claude | 📝 Documented only | [nextwork-intro-to-linear-agents-plus-claude](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) | [guide](https://nextwork.ai/projects/a75b2459-1194-4fa5-9145-0cd7b7846f47) | — |
 | Tailor Your Resume with Claude Dispatch | 📝 Documented only | [nextwork-tailor-your-resume-with-claude-dispatch](https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch) | [guide](https://nextwork.ai/projects/2c615e46-1f09-5ad9-8b62-0765be0a0db6) | — |
 
 <a id="ai-solutions-engineering"></a>
@@ -156,8 +156,8 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
 | Build a Blog Writing Crew with CrewAI | ✅ Completed | [nextwork-build-a-blog-writing-crew-with-crewai](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai) | [guide](https://nextwork.ai/projects/99b558af-381c-5c9e-afef-a2d5e19992c0) | — |
-| Automating Brand Marketing with Gemini | 📝 Documented only | [nextwork-automating-brand-marketing-with-gemini](https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini) | [guide](https://nextwork.ai/projects/5a9a0586-7a81-4d08-8c26-8be524e58234) | — |
-| Automating AI updates on X with Grok | 📝 Documented only | [nextwork-automating-ai-updates-on-x-with-grok](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) | [guide](https://nextwork.ai/projects/680d8933-f227-456c-bfda-f00e17e43eaf) | — |
+| Automating Brand Marketing with Gemini | 🟡 Partially completed | [nextwork-automating-brand-marketing-with-gemini](https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini) | [guide](https://nextwork.ai/projects/5a9a0586-7a81-4d08-8c26-8be524e58234) | — |
+| Automating AI updates on X with Grok | 🟡 Partially completed | [nextwork-automating-ai-updates-on-x-with-grok](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) | [guide](https://nextwork.ai/projects/680d8933-f227-456c-bfda-f00e17e43eaf) | — |
 | Build an AI Content Agency with Grok Bot | 📝 Documented only | [nextwork-build-an-ai-content-agency-with-grok-bot](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) | [guide](https://nextwork.ai/projects/0660a79f-6254-41d5-84d8-5ab4eb9e17d1) | — |
 | Edit Videos with AI | 📝 Documented only | [nextwork-edit-videos-with-ai](https://github.com/SFitz911/nextwork-edit-videos-with-ai) | [guide](https://nextwork.ai/projects/5610da9c-bb29-42b6-a4a4-e30420ec671d) | — |
 | Edit Videos with Claude Code | 📝 Documented only | [nextwork-edit-videos-with-claude-code](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) | [guide](https://nextwork.ai/projects/500af6ec-a904-4057-9002-1b1351d973de) | — |
