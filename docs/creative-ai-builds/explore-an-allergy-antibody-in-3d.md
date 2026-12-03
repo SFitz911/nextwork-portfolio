@@ -13,15 +13,15 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Explore an Allergy Antibody in 3D](https://nextwork.ai/projects/aaaf288e-f500-4e59-91d8-23d711e3cc2c) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partial
+**Status:** 🟡 Partially completed
 
 ## Overview
 
-Allergy explainers often blur what is measured and what is hoped for. This page pairs a simple four-stage animation with two deposited RCSB PDB structures you can rotate, and labels the designed-antibody stage as conceptual.
+Allergy explainers often blur what has been measured with what is only hoped for. This page keeps them apart: a simple four-step drawing of the reaction, two experimental protein structures you can rotate, and the designed-antibody idea clearly marked as unproven.
 
 ## Summary
 
-The explainer is built and browser-tested. A four-stage sequence plays (receptor, IgE sensitization, allergen cross-linking and mediator release, then a clearly labelled conceptual intervention). Two rotatable 3Dmol.js viewers load the real deposited structures 2Y7Q (red FcεRIα, blue IgE-Fc) and 5G64 (blue IgE-Fc, green omalizumab-derived Fab). The secret mission's two-structure evidence audit, with captures, is written. The code follows the guide's full-code reference instead of being written live by Claude Code, and the Claude Code audit pass wasn't run.
+My explainer is built and browser-tested. A four-step SVG story (receptors, IgE priming, allergen cross-linking with histamine release, then a step-four idea labelled as not proof) plays and can be stepped with Back and Next. Two 3Dmol.js viewers, built through the 3Dmol API, load the real PDB structures 2Y7Q (red FcεRIα, blue IgE-Fc) and 5G64 (blue IgE-Fc, green omalizumab-derived Fab). The secret mission's two-structure evidence audit is written. Partial because Claude Code didn't write it and the Claude Code audit pass wasn't run.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d/blob/main/docs/verification.txt).
 
@@ -31,9 +31,9 @@ The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz
 
 ## What I built
 
-- `index.html`, `styles.css`, `script.js`: the explainer. I added one fix: with the 3Dmol UI build the embedded `data-selectN`/`data-styleN` chain colors weren't applied (every chain rendered grey), so `script.js` re-applies the same attributes through the 3Dmol API once each structure loads.
-- `check.mjs` + `serve_and_check.sh`: Playwright confirms the sequence passes through all four stages and ends on the "not proof" caption, both structures load with their chains (2Y7Q: A–D, 5G64: A–D, H, I, L, M) and colors, and the page throws no errors.
-- `EVIDENCE-AUDIT.md` + `docs/structure-1.png`, `docs/structure-2.png` (secret mission): both binding complexes captured, plus three bullets separating direct structural evidence from the conceptual treatment.
+- `index.html`, `styles.css`, `script.js` (my own code and wording): an inline SVG whose parts appear per stage via CSS, captions in my words, Play/Back/Next, and a reduced-motion fallback. The viewers are created with `$3Dmol.createViewer` + `$3Dmol.download('pdb:…')` and coloured by chain in code, so there are no embedded data-attribute viewers.
+- `check.mjs` + `serve_and_check.sh`: Playwright confirms all four stages, the not-proof ending, the Back button, both structures loaded with their chains (2Y7Q: A–D, 5G64: A–D, H, I, L, M), and no page errors.
+- `EVIDENCE-AUDIT.md` + `docs/structure-1.png`, `docs/structure-2.png` (secret mission): both complexes captured, with bullets separating measured structure from the conceptual step four. `docs/page.png` is the full page.
 
 ## How to run
 
@@ -44,15 +44,19 @@ bash serve_and_check.sh       # browser check + screenshots (needs internet for 
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d/blob/main/docs/verification.txt).
 
 ```bash
 bash serve_and_check.sh | grep -q 'EXPLAINER OK' && test -s docs/structure-1.png && test -s docs/structure-2.png
 ```
 
+## Notes
+
+Rewritten 3 Dec 2026: the earlier page followed the guide's reference code. The page, styles, script and tests are now my own.
+
 ## What isn't done, and why
 
-The guide has Claude Code write the three files step by step and run a final audit of the code and claims. I used the guide's full-code reference and checked it with a browser test instead, because the local model can't drive a multi-step Claude Code build. That will be worth redoing when a capable model is available. I didn't test in Safari (Linux box), only Chrome.
+The intended workflow has Claude Code write the page step by step and then audit the code and claims. I wrote it myself and checked it with a browser test, because the local model can't drive a multi-step Claude Code build. Not tested in Safari (Linux box), only Chrome.
 
 ---
 
