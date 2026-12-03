@@ -21,7 +21,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Claude Code Skills Basics | ✅ Completed | [docs](claude-code/claude-code-skills-basics.md) | [repo](https://github.com/SFitz911/nextwork-claude-code-skills-basics) |
 | Set Up Claude Code's Status Line | ✅ Completed | [docs](claude-code/set-up-claude-codes-status-line.md) | [repo](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line) |
 | Claude Code with Git Worktrees | 🟡 Partially completed | [docs](claude-code/claude-code-with-git-worktrees.md) | [repo](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) |
-| Build a Jev Model Router for Claude Code | 📝 Documented only | [docs](claude-code/build-a-jev-model-router-for-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-a-jev-model-router-for-claude-code) |
+| Build a Jev Model Router for Claude Code | 🟡 Partially completed | [docs](claude-code/build-a-jev-model-router-for-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-a-jev-model-router-for-claude-code) |
 | Improve AI Answers with /grill-me | ✅ Completed | [docs](claude-code/improve-ai-answers-with-grill-me.md) | [repo](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me) |
 | Build an AI Second Brain with Claude Code | 📝 Documented only | [docs](claude-code/build-an-ai-second-brain-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code) |
 | Automate Your AI Second Brain | 📝 Documented only | [docs](claude-code/automate-your-ai-second-brain.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-ai-second-brain) |
@@ -50,7 +50,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Triage Incidents with LangGraph | ✅ Completed | [docs](ai-solutions-engineering/triage-incidents-with-langgraph.md) | [repo](https://github.com/SFitz911/nextwork-triage-incidents-with-langgraph) |
 | Build a Resumable LangGraph Workflow | ✅ Completed | [docs](ai-solutions-engineering/build-a-resumable-langgraph-workflow.md) | [repo](https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow) |
 | Connect the Triage Workflow to Linear | 📝 Documented only | [docs](ai-solutions-engineering/connect-the-triage-workflow-to-linear.md) | [repo](https://github.com/SFitz911/nextwork-connect-the-triage-workflow-to-linear) |
-| Build an AI Triage Control Room | 📝 Documented only | [docs](ai-solutions-engineering/build-an-ai-triage-control-room.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-triage-control-room) |
+| Build an AI Triage Control Room | 🟡 Partially completed | [docs](ai-solutions-engineering/build-an-ai-triage-control-room.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-triage-control-room) |
 | Deploy Linear Triage to Cloud Run | 📝 Documented only | [docs](ai-solutions-engineering/deploy-linear-triage-to-cloud-run.md) | [repo](https://github.com/SFitz911/nextwork-deploy-linear-triage-to-cloud-run) |
 | Observe Agent Workflows with Langfuse | 📝 Documented only | [docs](ai-solutions-engineering/observe-agent-workflows-with-langfuse.md) | [repo](https://github.com/SFitz911/nextwork-observe-agent-workflows-with-langfuse) |
 | Use Linear and GitHub to Ship AI Fixes | 📝 Documented only | [docs](ai-solutions-engineering/use-linear-and-github-to-ship-ai-fixes.md) | [repo](https://github.com/SFitz911/nextwork-use-linear-and-github-to-ship-ai-fixes) |
@@ -115,7 +115,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Edit Videos with Claude Code | 📝 Documented only | [docs](content-creation/edit-videos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) |
 | Build a Blog Writing Crew with CrewAI | ✅ Completed | [docs](content-creation/build-a-blog-writing-crew-with-crewai.md) | [repo](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai) |
 | Viral Carousels with Claude x Paper | 📝 Documented only | [docs](content-creation/viral-carousels-with-claude-x-paper.md) | [repo](https://github.com/SFitz911/nextwork-viral-carousels-with-claude-x-paper) |
-| Video Editing with Claude x Remotion | 📝 Documented only | [docs](content-creation/video-editing-with-claude-x-remotion.md) | [repo](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion) |
+| Video Editing with Claude x Remotion | 🟡 Partially completed | [docs](content-creation/video-editing-with-claude-x-remotion.md) | [repo](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion) |
 
 ## Design & Frontend
 

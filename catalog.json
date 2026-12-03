@@ -5,8 +5,8 @@
   "counts": {
     "total": 131,
     "completed": 54,
-    "partial": 55,
-    "documented": 22
+    "partial": 58,
+    "documented": 19
   },
   "categories": [
     {
@@ -155,8 +155,8 @@
           "url": "https://nextwork.ai/projects/e315e12d-76d8-4a62-b4a7-19bdcf42878c",
           "category": "claude-code",
           "category_name": "Claude Code",
-          "status": "documented",
-          "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; a Jev account and API key, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "I built my own task router in Python. Each request is classed as routine or reasoning, with a confidence score and risk tags. Vague requests and consequential ones (delete, migrate, production, payments) are blocked before any model runs. Routine work goes to a small local model (qwen2.5:0.5b) and reasoning work to a larger one (qwen2.5:3b). A separate read-only review worker checks a file and proves by SHA-256 hash that it didn't change it. In my run of six tasks, two went routine, two went reasoning, 'fix it' was blocked as too vague and a production delete was blocked as consequential. The reviewer found the negative-total bug in my sample cart and left the file unchanged. Partial: this isn't Jev, local Ollama models stand in for Haiku and Sonnet, and Claude Code isn't the worker.",
           "repo": "nextwork-build-a-jev-model-router-for-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-jev-model-router-for-claude-code",
           "proof_url": null,
@@ -414,8 +414,8 @@
           "url": "https://nextwork.ai/projects/f77e3a7a-3b96-4738-904e-a891c945335a",
           "category": "ai-solutions-engineering",
           "category_name": "AI Solutions Engineering",
-          "status": "documented",
-          "status_note": "This project needs a Slack workspace and app; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "I built my own triage control room (Harbor Desk) as a local Flask app with a browser front end. Each issue gets a decision card with its priority, team, review status, risk tags and the exact signals that drove each choice. Risky or P1 issues are held for approval. An override is refused without a written reason and is recorded with one. The evaluation view runs 16 cases I labelled myself, with a progress bar, safety metrics, case-level results and a rollout recommendation. Bonus: three preset issues, branding and a four-step guided demo. The browser check passes 7 of 7. On my cases priority was 88% right and team 94%, with zero unsafe auto-routes, so the recommendation is a one-team pilot. Partial: the triage is rule-based (keyword signals), not the guide's AI model and stack, and nothing is connected to a real tracker.",
           "repo": "nextwork-build-an-ai-triage-control-room",
           "repo_url": "https://github.com/SFitz911/nextwork-build-an-ai-triage-control-room",
           "proof_url": null,
@@ -964,8 +964,8 @@
           "url": "https://nextwork.ai/projects/46c13d3b-662d-4995-982c-845625a17082",
           "category": "content-creation",
           "category_name": "Content Creation",
-          "status": "documented",
-          "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; source video footage and AI video-editing tools, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "I built frame-based motion graphics with my own Python, using PIL for the drawing and ffmpeg for decoding and encoding, instead of Remotion. A title card scales and fades. A lower third slides in with an ease-out, holds and fades. At the 5-second mark the footage slides down to reveal a second panel (the secret mission). Colours, font, text and every timing come from one theme.json. The 8-second 1280x720 render has 240 frames, checked with ffprobe, and 5 tests cover timing, positions, clamping and theme-driven colour. Partial: Remotion and React weren't used, Claude Code didn't write the code, and the footage is generated (ffmpeg's life pattern), not real video.",
           "repo": "nextwork-video-editing-with-claude-x-remotion",
           "repo_url": "https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion",
           "proof_url": null,
