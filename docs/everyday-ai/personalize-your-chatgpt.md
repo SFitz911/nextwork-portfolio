@@ -13,15 +13,15 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Personalize Your ChatGPT](https://nextwork.ai/projects/7fbf7294-6243-48f1-af0f-1ecee1172930) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Everyday AI (ChatGPT, Gemini, Grok, n8n)  
-**Status:** 🟡 Partial
+**Status:** 🟡 Partially completed
 
 ## Overview
 
-Personalization means you stop re-explaining yourself. Custom instructions shape every answer, memory carries facts between chats, and a style setting fixes the tone. The test is a fresh chat that already knows who you are.
+Personalisation means you stop re-explaining yourself. The test is a fresh chat that already knows who you are and how you want answers.
 
 ## Summary
 
-The guide's personalization steps ran in a local chat stand-in. The memory gap was shown first, then custom instructions (a fictional junior cloud engineer who wants bullets and one next step), a saved memory and a chosen style were applied. In a fresh chat the assistant recalled the saved facts and answered a career question in bullets ending with one concrete next step. Partial because there's no ChatGPT account, and the secret mission's portable Personal AI Profile wasn't produced.
+Rerun with my own prompts for a made-up user (Dana, IT lead at a dental group), in a local chat stand-in on qwen2.5:3b. Before any settings, the assistant had to ask for context. An interview produced a short about-me note, which was saved as standing instructions plus one memory. In a fresh chat it recalled role, use and format, answered in bullets and ended with one next step. My review is in docs/review.md. Partial because there's no ChatGPT account (no real settings screens or memory feature), and the secret mission's portable profile wasn't produced.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-personalize-your-chatgpt/blob/main/docs/verification.txt).
 
@@ -32,29 +32,30 @@ Prompt engineering, Iterative prompting, Python, Local LLMs (Ollama)
 ## What I built
 
 - `chat.py`: a small local stand-in for the vendor's chat app. It has saved conversations you can rename, list and reopen, custom instructions, a memory file read by every new chat, and artifacts saved as files. It runs on qwen2.5:3b through Ollama. `test_chat.py` covers it offline.
-- `session.json`: the guide's prompts in order (fictional details filled in), run with `python chat.py run session.json`, which writes `docs/transcript.md`.
-- `docs/transcript.md`: settings, the memory gap, instructions and style, then the fresh-chat check where the assistant recalled the saved facts and followed the bullet format.
+- `session.json`: my own prompts for a made-up person (none copied from the guide), run with `python chat.py run session.json`, which writes `docs/transcript.md`.
+- `docs/transcript.md`: before settings, the interview, the saved instructions and memory, then the fresh-chat check.
+- `docs/review.md`: what worked and the filler it added.
 
 ## How to run
 
 ```bash
 # needs Ollama with qwen2.5:3b
-python chat.py run session.json      # replays the guide's prompts, writes docs/transcript.md
+python chat.py run session.json      # replays my prompts, writes docs/transcript.md
 python chat.py list | python chat.py show <id>
 python -m pytest -q test_chat.py
 ```
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-personalize-your-chatgpt/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-personalize-your-chatgpt/blob/main/docs/verification.txt).
 
 ```bash
-/workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && true && echo CHAT OK
+/workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && test -s docs/review.md && grep -q 'Dana' docs/transcript.md && echo CHAT OK
 ```
 
 ## What isn't done, and why
 
-This doesn't use ChatGPT or its account: the app is a local stand-in and the model is qwen2.5:3b, which is much weaker than the vendor's model. Features that only exist in the vendor's product aren't reproduced. ChatGPT's settings screens aren't reproduced, and the secret mission (a portable Personal AI Profile for ChatGPT, Claude and Gemini) wasn't done.
+This doesn't use ChatGPT or its account: the app is a local stand-in and the model is qwen2.5:3b, which is much weaker than the vendor's model. Features that only exist in the vendor's product aren't reproduced. ChatGPT's settings screens aren't reproduced, and the secret mission (a portable profile for several assistants) wasn't done.
 
 ---
 
@@ -65,10 +66,10 @@ Original project: <https://nextwork.ai/projects/7fbf7294-6243-48f1-af0f-1ecee117
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-personalize-your-chatgpt/blob/main/docs/verification.txt):
 
 ```text
-$ /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && true && echo CHAT OK
+$ /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && test -s docs/review.md && grep -q 'Dana' docs/transcript.md && echo CHAT OK
 
 ...                                                                      [100%]
-3 passed in 0.11s
+3 passed in 0.02s
 CHAT OK
 
 [exit code 0]

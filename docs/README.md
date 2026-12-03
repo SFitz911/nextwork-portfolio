@@ -38,7 +38,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Intro to Linear Agents + Claude | 📝 Documented only | [docs](claude-productivity/intro-to-linear-agents-plus-claude.md) | [repo](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) |
 | Getting Started with Claude AI | 🟡 Partially completed | [docs](claude-productivity/getting-started-with-claude-ai.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) |
 | Tailor Your Resume with Claude Dispatch | 📝 Documented only | [docs](claude-productivity/tailor-your-resume-with-claude-dispatch.md) | [repo](https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch) |
-| Build a Fitness Coach with Claude | 📝 Documented only | [docs](claude-productivity/build-a-fitness-coach-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude) |
+| Build a Fitness Coach with Claude | 🟡 Partially completed | [docs](claude-productivity/build-a-fitness-coach-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude) |
 | Build a Calorie Tracker with Claude | 🟡 Partially completed | [docs](claude-productivity/build-a-calorie-tracker-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude) |
 
 ## AI Solutions Engineering

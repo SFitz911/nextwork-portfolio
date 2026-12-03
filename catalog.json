@@ -5,8 +5,8 @@
   "counts": {
     "total": 131,
     "completed": 55,
-    "partial": 29,
-    "documented": 47
+    "partial": 30,
+    "documented": 46
   },
   "categories": [
     {
@@ -295,8 +295,8 @@
           "url": "https://nextwork.ai/projects/caca1bc1-1f0e-5c1e-b565-4016a028d8ce",
           "category": "claude-productivity",
           "category_name": "Claude for Work & Life",
-          "status": "documented",
-          "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account; my personal data, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "A made-up client (Sam) ran through intake, standing instructions, a four-day training week, a tracker page, a week of food and a shopping list, all prompts in my own words, in a local chat stand-in on qwen2.5:3b. Intake and the training week are usable, including the 30-minute Wednesday. The tracker HTML was cut off at the reply length limit, so no page was saved. The eating plan includes tuna despite 'no fish' and costs about double the $70 budget, and the shopping list never came. My review is in docs/review.md. Partial because there's no Claude account or artifacts, and the model failed the page and the food constraints.",
           "repo": "nextwork-build-a-fitness-coach-with-claude",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude",
           "proof_url": null
@@ -674,7 +674,7 @@
           "category": "everyday-ai",
           "category_name": "Everyday AI (ChatGPT, Gemini, Grok, n8n)",
           "status": "partial",
-          "status_note": "The guide's personalization steps ran in a local chat stand-in. The memory gap was shown first, then custom instructions (a fictional junior cloud engineer who wants bullets and one next step), a saved memory and a chosen style were applied. In a fresh chat the assistant recalled the saved facts and answered a career question in bullets ending with one concrete next step. Partial because there's no ChatGPT account, and the secret mission's portable Personal AI Profile wasn't produced.",
+          "status_note": "Rerun with my own prompts for a made-up user (Dana, IT lead at a dental group), in a local chat stand-in on qwen2.5:3b. Before any settings, the assistant had to ask for context. An interview produced a short about-me note, which was saved as standing instructions plus one memory. In a fresh chat it recalled role, use and format, answered in bullets and ended with one next step. My review is in docs/review.md. Partial because there's no ChatGPT account (no real settings screens or memory feature), and the secret mission's portable profile wasn't produced.",
           "repo": "nextwork-personalize-your-chatgpt",
           "repo_url": "https://github.com/SFitz911/nextwork-personalize-your-chatgpt",
           "proof_url": null
@@ -710,7 +710,7 @@
           "category": "everyday-ai",
           "category_name": "Everyday AI (ChatGPT, Gemini, Grok, n8n)",
           "status": "partial",
-          "status_note": "The guide's source-grounded study steps ran in a local chat stand-in over fictional lecture notes: a cited three-paragraph explanation of overfitting, then quiz-mistake revision prompts. Partial because there's no Google account or Gemini Notebook. That means no uploaded lecture recording or slides, no linked citations, no mind map, no quiz score or flashcards UI, no video recap and no notebook sharing.",
+          "status_note": "Rerun with my own notes (a made-up 'models that generalise' lecture, five numbered notes) and my own prompts, in a local chat stand-in on qwen2.5:3b. Steps: ground the answers in the notes, explain overfitting with per-sentence note tags, check which claims aren't supported, then scenarios and flashcards built from my quiz mistakes. My review (docs/review.md) found the model's tags were sentence counters, not note numbers. Its self-check missed an unsupported claim, two scenarios were duplicates with wrong answers, and no flashcards were written. Partial because there's no Google account or notebook, so there are no linked citations, uploads, mind map, quiz or flashcards UI, and the model failed the grounding test.",
           "repo": "nextwork-study-smarter-with-gemini-notebook",
           "repo_url": "https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook",
           "proof_url": null
