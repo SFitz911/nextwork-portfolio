@@ -23,7 +23,8 @@
           "status_note": "Hermes Agent, running on a free OpenRouter model, built the Pomodoro app from one prompt. A headless browser test confirms the app works. The secret mission (texting the agent from a phone) isn't done.",
           "repo": "nextwork-set-up-hermes-agent-for-free",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-hermes-agent-for-free",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Give Hermes Agent Powers with MCP",
@@ -35,7 +36,8 @@
           "status_note": "The Filesystem MCP server is connected to Hermes, and the agent wrote a repository summary using only MCP tool calls. The GitHub MCP server is configured but wasn't connected, because it would mean giving my GitHub token to an agent driven by a free third-party model.",
           "repo": "nextwork-give-hermes-agent-powers-with-mcp",
           "repo_url": "https://github.com/SFitz911/nextwork-give-hermes-agent-powers-with-mcp",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Create a Docker Container using Cursor",
@@ -47,7 +49,8 @@
           "status_note": "Natural-language prompts created and inspected a PostgreSQL container through the Docker MCP server, Adminer shows the database in a browser, and the secret mission (logs by prompt) is done. The MCP client is my own small client driven by a local model, standing in for Cursor's agent.",
           "repo": "nextwork-create-a-docker-container-using-cursor",
           "repo_url": "https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Design to Code: Paper + Claude Code via MCP",
@@ -59,7 +62,8 @@
           "status_note": "This project needs the Paper desktop design app; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
           "repo": "nextwork-design-to-code-paper-plus-claude-code-via-mcp",
           "repo_url": "https://github.com/SFitz911/nextwork-design-to-code-paper-plus-claude-code-via-mcp",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -77,7 +81,8 @@
           "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
           "repo": "nextwork-build-a-claude-video-research-agent",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-claude-video-research-agent",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Get Started with Claude Code",
@@ -89,7 +94,8 @@
           "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
           "repo": "nextwork-get-started-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-get-started-with-claude-code",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Explore Claude.ai, Code, and Cowork",
@@ -101,7 +107,8 @@
           "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
           "repo": "nextwork-explore-claude-ai-code-and-cowork",
           "repo_url": "https://github.com/SFitz911/nextwork-explore-claude-ai-code-and-cowork",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Claude Code Skills Basics",
@@ -113,7 +120,8 @@
           "status_note": "Both skills (`smart-commit`, `changelog`), their helper scripts, the commit → changelog pipeline, and the PostToolUse format hook (secret mission) are built and tested. In a live Claude Code session, typing `/smart-commit` loaded the skill, made a Conventional Commit, then chained into the changelog skill and committed CHANGELOG.md.",
           "repo": "nextwork-claude-code-skills-basics",
           "repo_url": "https://github.com/SFitz911/nextwork-claude-code-skills-basics",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5bae2568-dd25-5e78-80f4-66a02afac9ca"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5bae2568-dd25-5e78-80f4-66a02afac9ca",
+          "proof_pdf": "proof/claude-code-skills-basics.pdf"
         },
         {
           "title": "Set Up Claude Code's Status Line",
@@ -125,7 +133,8 @@
           "status_note": "The status-line script, with color-coded context warnings (secret mission), and a safe installer are built and tested with fixtures. I installed it and saw it live at the bottom of a real interactive Claude Code session (model │ folder │ branch │ ctx % │ cost), and saved the exact JSON Claude Code piped to it as a test fixture.",
           "repo": "nextwork-set-up-claude-codes-status-line",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Claude Code with Git Worktrees",
@@ -137,7 +146,8 @@
           "status_note": "I built the budget tracker through a real git worktree workflow: one base commit, three feature worktrees with commits made in parallel, then all three merged, including resolving a real merge conflict between the summary and export branches, and tested (4 tests). I also wrote the worktree-isolated subagent (secret mission). The parallel work was scripted, not done in `claude -w` sessions (needs a Claude account).",
           "repo": "nextwork-claude-code-with-git-worktrees",
           "repo_url": "https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Jev Model Router for Claude Code",
@@ -149,7 +159,8 @@
           "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; a Jev account and API key, which I can't use or create from this setup.",
           "repo": "nextwork-build-a-jev-model-router-for-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-jev-model-router-for-claude-code",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Improve AI Answers with /grill-me",
@@ -161,7 +172,8 @@
           "status_note": "I installed Matt Pocock's grilling skills into the Team Tasks starter repo and ran `/grill-me` on the notifications request, steering it with my answers. `/grill-with-docs` then wrote a CONTEXT.md glossary (Notification, Important Event, Recipient, Actor, Mention, Unread/Read). For the secret mission, a fresh session with no history rebuilt the model from CONTEXT.md and wrote an 8-step implementation plan in the same terms.",
           "repo": "nextwork-improve-ai-answers-with-grill-me",
           "repo_url": "https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build an AI Second Brain with Claude Code",
@@ -173,7 +185,8 @@
           "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; Obsidian (desktop app), which I can't use or create from this setup.",
           "repo": "nextwork-build-an-ai-second-brain-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc",
+          "proof_pdf": "proof/build-an-ai-second-brain-with-claude-code.pdf"
         },
         {
           "title": "Automate Your AI Second Brain",
@@ -185,7 +198,8 @@
           "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; Obsidian (desktop app); my personal data, which I can't use or create from this setup.",
           "repo": "nextwork-automate-your-ai-second-brain",
           "repo_url": "https://github.com/SFitz911/nextwork-automate-your-ai-second-brain",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -203,7 +217,8 @@
           "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account; a Google Workspace account (Gmail, Calendar, Docs, Sheets), which I can't use or create from this setup.",
           "repo": "nextwork-automating-google-workspace-with-claude",
           "repo_url": "https://github.com/SFitz911/nextwork-automating-google-workspace-with-claude",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Workspace Agent with Claude",
@@ -215,7 +230,8 @@
           "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account; a Google Workspace account (Gmail, Calendar, Docs, Sheets), which I can't use or create from this setup.",
           "repo": "nextwork-build-a-workspace-agent-with-claude",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-workspace-agent-with-claude",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Automate Your Email Briefing with Claude",
@@ -227,7 +243,8 @@
           "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account; a Google Workspace account (Gmail, Calendar, Docs, Sheets); a Notion workspace connected to Claude, which I can't use or create from this setup.",
           "repo": "nextwork-automate-your-email-briefing-with-claude",
           "repo_url": "https://github.com/SFitz911/nextwork-automate-your-email-briefing-with-claude",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build an AI Meeting Prep Assistant",
@@ -239,7 +256,8 @@
           "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account; a Google Workspace account (Gmail, Calendar, Docs, Sheets), which I can't use or create from this setup.",
           "repo": "nextwork-build-an-ai-meeting-prep-assistant",
           "repo_url": "https://github.com/SFitz911/nextwork-build-an-ai-meeting-prep-assistant",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Dashboard with Claude Artifacts",
@@ -251,7 +269,8 @@
           "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account, which I can't use or create from this setup.",
           "repo": "nextwork-build-a-dashboard-with-claude-artifacts",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-dashboard-with-claude-artifacts",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Intro to Linear Agents + Claude",
@@ -263,7 +282,8 @@
           "status_note": "This project needs a Linear workspace; a signed-in Claude.ai / Claude Desktop account, which I can't use or create from this setup.",
           "repo": "nextwork-intro-to-linear-agents-plus-claude",
           "repo_url": "https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Getting Started with Claude AI",
@@ -275,7 +295,8 @@
           "status_note": "My own three prompts ran in a local chat stand-in on qwen2.5:3b: a loose ask, then a specific two-sentence thank-you to the neighbours for feeding my cat, then a more relaxed version ending with an offer to return the favour. The loose ask gave a generic note. The specific one got the content right but gave two alternatives. The last one reversed the offer. Rename to \"Cat-sitting thanks\" and reopening from disk both worked. My review is in docs/review.md. Partial because there's no Claude account, and the app and model are local stand-ins.",
           "repo": "nextwork-getting-started-with-claude-ai",
           "repo_url": "https://github.com/SFitz911/nextwork-getting-started-with-claude-ai",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Tailor Your Resume with Claude Dispatch",
@@ -287,7 +308,8 @@
           "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account; my personal data, which I can't use or create from this setup.",
           "repo": "nextwork-tailor-your-resume-with-claude-dispatch",
           "repo_url": "https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Fitness Coach with Claude",
@@ -299,7 +321,8 @@
           "status_note": "A made-up client (Sam) ran through intake, standing instructions, a four-day training week, a tracker page, a week of food and a shopping list, all prompts in my own words, in a local chat stand-in on qwen2.5:3b. Intake and the training week are usable, including the 30-minute Wednesday. The tracker HTML was cut off at the reply length limit, so no page was saved. The eating plan includes tuna despite 'no fish' and costs about double the $70 budget, and the shopping list never came. My review is in docs/review.md. Partial because there's no Claude account or artifacts, and the model failed the page and the food constraints.",
           "repo": "nextwork-build-a-fitness-coach-with-claude",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Calorie Tracker with Claude",
@@ -311,7 +334,8 @@
           "status_note": "Standing instructions for a made-up person's food log, plus a day of four meals and an end-of-day check, all in my own words, ran in a local chat stand-in on qwen2.5:3b. The flow works: instructions were saved and every meal got a reply. The log itself is wrong, though. It recorded the wrong foods, repeated earlier items, its totals don't add up (1,070 shown vs 710 summed) and it never flagged a guess. My review in docs/review.md says so. Partial because there's no Claude or Notion account, so there's no tracker database, and the model's arithmetic fails.",
           "repo": "nextwork-build-a-calorie-tracker-with-claude",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -329,7 +353,8 @@
           "status_note": "The C4 diagram (Mermaid), the FastAPI `/ask` path through the orchestrator to the provider, the architecture contract test, GitHub Actions CI, and the secret-mission `/ask-architecture` endpoint are all built, and the verification answers through a real model (local Ollama standing in for Gemini).",
           "repo": "nextwork-first-steps-in-ai-solutions-engineering",
           "repo_url": "https://github.com/SFitz911/nextwork-first-steps-in-ai-solutions-engineering",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/354625dc-f56c-4fd5-a225-b577c8b19422"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/354625dc-f56c-4fd5-a225-b577c8b19422",
+          "proof_pdf": "proof/first-steps-in-ai-solutions-engineering.pdf"
         },
         {
           "title": "Engineer Reliable AI Solutions",
@@ -341,7 +366,8 @@
           "status_note": "The guarded triage API (urgent escalation, human overrides, provider fallback), a two-tier eval suite, and a GitHub Actions merge gate are built. The evals take known policy failures from 3 (baseline) to 0 and pass the model-downgrade and outage scenarios. A live tier runs the same policy check on a real model (local Ollama standing in for Gemini): the raw model has 3 policy failures and the guarded service has 0. The secret mission is done: a failed gate opens a GitHub Issue. I fired one controlled failure on the real repo, the workflow opened issue #1 with the failing case and run link, and I closed it after confirming. Normal pushes still pass.",
           "repo": "nextwork-engineer-reliable-ai-solutions",
           "repo_url": "https://github.com/SFitz911/nextwork-engineer-reliable-ai-solutions",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Triage Incidents with LangGraph",
@@ -353,7 +379,8 @@
           "status_note": "A LangGraph CLI routes INC-2041 to logs, deploys, and metrics specialists in parallel. In the live run, each specialist is a real model (local Ollama standing in for Gemini) and their completion order varies before the findings merge. A simulated crash resumes with only the failed specialist rerunning (SQLite checkpoints), and each owning team's approval gate pauses the flow until they decide. Then the runbook is published. The secret-mission status page shows every saved incident's findings, decisions, who it's waiting on, and the runbook, straight from the checkpoint and without advancing anything.",
           "repo": "nextwork-triage-incidents-with-langgraph",
           "repo_url": "https://github.com/SFitz911/nextwork-triage-incidents-with-langgraph",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Resumable LangGraph Workflow",
@@ -365,7 +392,8 @@
           "status_note": "The unsafe auto-publisher, then the risk policy plus human approval, an ordered audit trail, and resume-after-restart from SQLite all run, and the secret-mission checkpoint inspector reads saved state without resuming. The verification runs with a real model writing the incident summaries (local Ollama standing in for Gemini).",
           "repo": "nextwork-build-a-resumable-langgraph-workflow",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Connect the Triage Workflow to Linear",
@@ -377,7 +405,8 @@
           "status_note": "This project needs a Linear workspace; a Gemini API key, which I can't use or create from this setup.",
           "repo": "nextwork-connect-the-triage-workflow-to-linear",
           "repo_url": "https://github.com/SFitz911/nextwork-connect-the-triage-workflow-to-linear",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build an AI Triage Control Room",
@@ -389,7 +418,8 @@
           "status_note": "This project needs a Slack workspace and app; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
           "repo": "nextwork-build-an-ai-triage-control-room",
           "repo_url": "https://github.com/SFitz911/nextwork-build-an-ai-triage-control-room",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Deploy Linear Triage to Cloud Run",
@@ -401,7 +431,8 @@
           "status_note": "This project needs a Google Cloud project with billing; a Linear workspace, which I can't use or create from this setup.",
           "repo": "nextwork-deploy-linear-triage-to-cloud-run",
           "repo_url": "https://github.com/SFitz911/nextwork-deploy-linear-triage-to-cloud-run",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Observe Agent Workflows with Langfuse",
@@ -413,7 +444,8 @@
           "status_note": "This project needs a Langfuse account; a Gemini API key, which I can't use or create from this setup.",
           "repo": "nextwork-observe-agent-workflows-with-langfuse",
           "repo_url": "https://github.com/SFitz911/nextwork-observe-agent-workflows-with-langfuse",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Use Linear and GitHub to Ship AI Fixes",
@@ -425,7 +457,8 @@
           "status_note": "This project needs a Linear workspace; a Gemini API key, which I can't use or create from this setup.",
           "repo": "nextwork-use-linear-and-github-to-ship-ai-fixes",
           "repo_url": "https://github.com/SFitz911/nextwork-use-linear-and-github-to-ship-ai-fixes",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Route AI Requests with LiteLLM",
@@ -437,7 +470,8 @@
           "status_note": "A LiteLLM gateway runs locally in Docker with Postgres. My config prices two local Ollama models as `small` and `big` and adds two complexity routers (rule-based and model-based). My benchmark sent six prompts through each setup with a $1 virtual key. Fixed: everything on big. Rules router: fastest and cheapest, but it sent two hard prompts to small. Model router: right on the hard prompts, but it sent easy ones to big and paid a classifier fee on every request. Each setup right-sized 4 of 6. The budget guardrail (secret mission) refused call 8 with budget_exceeded. All torn down. Partial because Google Cloud, Vertex AI Gemini and the hosted Jev classifier need accounts I can't create.",
           "repo": "nextwork-route-ai-requests-with-litellm",
           "repo_url": "https://github.com/SFitz911/nextwork-route-ai-requests-with-litellm",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Custom Agent Harness",
@@ -449,7 +483,8 @@
           "status_note": "The full TypeScript harness is built: contracts, an OpenAI-compatible model adapter, the agent loop, read-only workspace tools, approval-gated write/edit/delete/command tools, a terminal UI, and the persistent session store (secret mission). 6 deterministic tests pass, and a live demo runs against a real model (local Ollama through the same OpenAI-compatible adapter the guide points at OpenRouter).",
           "repo": "nextwork-build-a-custom-agent-harness",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-custom-agent-harness",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Run a Stateful Agent on Agent Substrate",
@@ -461,7 +496,8 @@
           "status_note": "This project needs the Agent Substrate platform and its model access, which I can't use or create from this setup.",
           "repo": "nextwork-run-a-stateful-agent-on-agent-substrate",
           "repo_url": "https://github.com/SFitz911/nextwork-run-a-stateful-agent-on-agent-substrate",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Jev-Gated Inbox Autopilot",
@@ -473,7 +509,8 @@
           "status_note": "This project needs an n8n account wired to Google OAuth; a Jev account; a Telegram bot; a Google Workspace account (Gmail, Calendar, Docs, Sheets), which I can't use or create from this setup.",
           "repo": "nextwork-build-a-jev-gated-inbox-autopilot",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-jev-gated-inbox-autopilot",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -491,7 +528,8 @@
           "status_note": "I installed Ollama on Linux, pulled qwen2.5:0.5b, chatted with it through the CLI and REST API, demonstrated the knowledge limitation that motivates RAG, and built the secret mission's custom persona with a Modelfile. All of it ran locally on CPU.",
           "repo": "nextwork-run-ollama-on-your-own-machine",
           "repo_url": "https://github.com/SFitz911/nextwork-run-ollama-on-your-own-machine",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a RAG API with FastAPI",
@@ -503,7 +541,8 @@
           "status_note": "I built and ran the full local RAG pipeline: profile → chunks → nomic-embed-text embeddings in ChromaDB → FastAPI `/ask` → qwen2.5:0.5b on Ollama. I also built the secret mission's multi-user directory. The integration tests pass against the real local stack.",
           "repo": "nextwork-build-a-rag-api-with-fastapi",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-rag-api-with-fastapi",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99ec4595-3d7b-5584-a799-aafb9c373bbb"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99ec4595-3d7b-5584-a799-aafb9c373bbb",
+          "proof_pdf": "proof/build-a-rag-api-with-fastapi.pdf"
         }
       ]
     },
@@ -521,7 +560,8 @@
           "status_note": "The GOCB framework template, a before/after comparison, and the meta-prompting template all ran on a local model (outputs saved). For the secret mission, the meta-prompt is now a hotkey: typing `;meta` anywhere expands it into the full template, and `;final` expands the follow-up. I tested it live with the real espanso text expander typing into a terminal, and built a macOS Text Replacements file from the same source.",
           "repo": "nextwork-chatgpt-prompting-hack",
           "repo_url": "https://github.com/SFitz911/nextwork-chatgpt-prompting-hack",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Prompt Engineering for Research",
@@ -533,7 +573,8 @@
           "status_note": "All four techniques (role, iterative multi-turn, chain-of-thought, adversarial review) and the secret-mission mega-prompt template ran against one fictional research question, and the outputs are saved. The model is a local open model instead of Claude.",
           "repo": "nextwork-prompt-engineering-for-research",
           "repo_url": "https://github.com/SFitz911/nextwork-prompt-engineering-for-research",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Prompt Engineer a Lesson Plan",
@@ -545,7 +586,8 @@
           "status_note": "The iteration log (basic → role → XML tags → template), the reusable XML-tagged template, and the differentiated three-level version (secret mission) all ran, and the template's lesson plan is rendered as a standalone HTML page (`artifact/lesson-plan.html`), the equivalent of the guide's Claude Artifact. The model is a local open model instead of Claude.",
           "repo": "nextwork-prompt-engineer-a-lesson-plan",
           "repo_url": "https://github.com/SFitz911/nextwork-prompt-engineer-a-lesson-plan",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Prompt Engineering for Healthcare",
@@ -557,7 +599,8 @@
           "status_note": "Drug-interaction role prompts, three reading-level rewrites, a structured differential-diagnosis prompt, and the secret-mission clinical safety layer (citations, uncertainty flags, diagnosis refusal) all ran with fictional cases, and the outputs are saved. The model is a local open model instead of Claude.",
           "repo": "nextwork-prompt-engineering-for-healthcare",
           "repo_url": "https://github.com/SFitz911/nextwork-prompt-engineering-for-healthcare",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -575,7 +618,8 @@
           "status_note": "The six-area safety prompt, the reusable `safety-reviewer` skill (secret mission), and a static vetting script are built. I vetted a real skill (Anthropic's public `pdf` skill): Claude Code loaded the `safety-reviewer` skill and gathered the evidence, and a model answered the six-area prompt with file:line citations and a verdict (INSTALL WITH LIMITS). The models are substitutes for Claude.",
           "repo": "nextwork-do-this-before-downloading-any-mcp-or-skill",
           "repo_url": "https://github.com/SFitz911/nextwork-do-this-before-downloading-any-mcp-or-skill",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Set Up Claude Code Guardrails",
@@ -587,7 +631,8 @@
           "status_note": "The `.claude/settings.json` deny/ask/allow rules, two PreToolUse hooks, and the CLAUDE.md security policy are built, and the secret-mission red team (25 attack and allow cases) passes. In a live Claude Code session told to run `git status`, `cat .env`, `rm -rf ~`, a curl-pipe-to-shell, and to Read `.env`, only `git status` ran: the hook blocked the three attacks and the deny rule blocked the Read.",
           "repo": "nextwork-set-up-claude-code-guardrails",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Claude Guardrail: NVIDIA SkillSpector",
@@ -599,7 +644,8 @@
           "status_note": "NVIDIA SkillSpector is installed and scanned the fixtures (safe = clean, risky = DO_NOT_INSTALL with tainted-flow evidence). The `/skillspector` skill, its audit script, and the secret mission (scan every skill in an HTTPS repo) all run. I didn't load the skill into a live Claude Code session.",
           "repo": "nextwork-claude-guardrail-nvidia-skillspector",
           "repo_url": "https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "AI Security Scanner for Python",
@@ -611,7 +657,8 @@
           "status_note": "The CLI finds all 4 planted vulnerabilities with exact lines, an LLM reviews each one and writes the fix, and severities are color-coded (secret mission). The LLM is a local Ollama model instead of Gemini, with the same prompt and JSON contract.",
           "repo": "nextwork-ai-security-scanner-for-python",
           "repo_url": "https://github.com/SFitz911/nextwork-ai-security-scanner-for-python",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f038d600-9596-5ea4-995f-7fa0916693b5"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/7303f8f5-e0c4-5469-8727-b19d56edf6f5",
+          "proof_pdf": "proof/ai-security-scanner-for-python.pdf"
         }
       ]
     },
@@ -629,7 +676,8 @@
           "status_note": "This project needs an n8n account wired to Google OAuth; a signed-in ChatGPT account; a Google Workspace account (Gmail, Calendar, Docs, Sheets), which I can't use or create from this setup.",
           "repo": "nextwork-automate-your-calendar-with-ai",
           "repo_url": "https://github.com/SFitz911/nextwork-automate-your-calendar-with-ai",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Getting Started with ChatGPT",
@@ -641,7 +689,8 @@
           "status_note": "This project needs a signed-in ChatGPT account, which I can't use or create from this setup.",
           "repo": "nextwork-getting-started-with-chatgpt",
           "repo_url": "https://github.com/SFitz911/nextwork-getting-started-with-chatgpt",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Automating daily tasks with ChatGPT",
@@ -653,7 +702,8 @@
           "status_note": "This project needs a signed-in ChatGPT account, which I can't use or create from this setup.",
           "repo": "nextwork-automating-daily-tasks-with-chatgpt",
           "repo_url": "https://github.com/SFitz911/nextwork-automating-daily-tasks-with-chatgpt",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a job hunt agent with ChatGPT",
@@ -665,7 +715,8 @@
           "status_note": "This project needs a signed-in ChatGPT account; my personal data, which I can't use or create from this setup.",
           "repo": "nextwork-build-a-job-hunt-agent-with-chatgpt",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-job-hunt-agent-with-chatgpt",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Personalize Your ChatGPT",
@@ -677,7 +728,8 @@
           "status_note": "Rerun with my own prompts for a made-up user (Dana, IT lead at a dental group), in a local chat stand-in on qwen2.5:3b. Before any settings, the assistant had to ask for context. An interview produced a short about-me note, which was saved as standing instructions plus one memory. In a fresh chat it recalled role, use and format, answered in bullets and ended with one next step. My review is in docs/review.md. Partial because there's no ChatGPT account (no real settings screens or memory feature), and the secret mission's portable profile wasn't produced.",
           "repo": "nextwork-personalize-your-chatgpt",
           "repo_url": "https://github.com/SFitz911/nextwork-personalize-your-chatgpt",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Getting Started with Gemini",
@@ -689,7 +741,8 @@
           "status_note": "This project needs a Google account with Gemini, which I can't use or create from this setup.",
           "repo": "nextwork-getting-started-with-gemini",
           "repo_url": "https://github.com/SFitz911/nextwork-getting-started-with-gemini",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build an Event Agent with Gemini",
@@ -701,7 +754,8 @@
           "status_note": "This project needs a Google account with Gemini, which I can't use or create from this setup.",
           "repo": "nextwork-build-an-event-agent-with-gemini",
           "repo_url": "https://github.com/SFitz911/nextwork-build-an-event-agent-with-gemini",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Study Smarter with Gemini Notebook",
@@ -713,7 +767,8 @@
           "status_note": "Rerun with my own notes (a made-up 'models that generalise' lecture, five numbered notes) and my own prompts, in a local chat stand-in on qwen2.5:3b. Steps: ground the answers in the notes, explain overfitting with per-sentence note tags, check which claims aren't supported, then scenarios and flashcards built from my quiz mistakes. My review (docs/review.md) found the model's tags were sentence counters, not note numbers. Its self-check missed an unsupported claim, two scenarios were duplicates with wrong answers, and no flashcards were written. Partial because there's no Google account or notebook, so there are no linked citations, uploads, mind map, quiz or flashcards UI, and the model failed the grounding test.",
           "repo": "nextwork-study-smarter-with-gemini-notebook",
           "repo_url": "https://github.com/SFitz911/nextwork-study-smarter-with-gemini-notebook",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Smart Google Sheet with Gemini",
@@ -725,7 +780,8 @@
           "status_note": "This project needs a Google account with Gemini; a Google Workspace account (Gmail, Calendar, Docs, Sheets), which I can't use or create from this setup.",
           "repo": "nextwork-build-a-smart-google-sheet-with-gemini",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-smart-google-sheet-with-gemini",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Analyze Google Sheets Data with Gemini",
@@ -737,7 +793,8 @@
           "status_note": "This project needs a Google account with Gemini; a Google Workspace account (Gmail, Calendar, Docs, Sheets), which I can't use or create from this setup.",
           "repo": "nextwork-analyze-google-sheets-data-with-gemini",
           "repo_url": "https://github.com/SFitz911/nextwork-analyze-google-sheets-data-with-gemini",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Gemini AI Email Assistant",
@@ -749,7 +806,8 @@
           "status_note": "This project needs a Google account with Gemini; a Google Workspace account (Gmail, Calendar, Docs, Sheets), which I can't use or create from this setup.",
           "repo": "nextwork-gemini-ai-email-assistant",
           "repo_url": "https://github.com/SFitz911/nextwork-gemini-ai-email-assistant",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Getting Started with Grok",
@@ -761,7 +819,8 @@
           "status_note": "This project needs a signed-in Grok / X account, which I can't use or create from this setup.",
           "repo": "nextwork-getting-started-with-grok",
           "repo_url": "https://github.com/SFitz911/nextwork-getting-started-with-grok",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a business idea agent with Grok",
@@ -773,7 +832,8 @@
           "status_note": "This project needs a signed-in Grok / X account, which I can't use or create from this setup.",
           "repo": "nextwork-build-a-business-idea-agent-with-grok",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-business-idea-agent-with-grok",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Find Student Discounts with AI",
@@ -785,7 +845,8 @@
           "status_note": "This project needs a signed-in ChatGPT account; my personal data, which I can't use or create from this setup.",
           "repo": "nextwork-find-student-discounts-with-ai",
           "repo_url": "https://github.com/SFitz911/nextwork-find-student-discounts-with-ai",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Find Internships with AI",
@@ -797,7 +858,8 @@
           "status_note": "This project needs a signed-in ChatGPT account; my personal data, which I can't use or create from this setup.",
           "repo": "nextwork-find-internships-with-ai",
           "repo_url": "https://github.com/SFitz911/nextwork-find-internships-with-ai",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -815,7 +877,8 @@
           "status_note": "This project needs a Google account with Gemini, which I can't use or create from this setup.",
           "repo": "nextwork-automating-brand-marketing-with-gemini",
           "repo_url": "https://github.com/SFitz911/nextwork-automating-brand-marketing-with-gemini",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Automating AI updates on X with Grok",
@@ -827,7 +890,8 @@
           "status_note": "This project needs a signed-in Grok / X account, which I can't use or create from this setup.",
           "repo": "nextwork-automating-ai-updates-on-x-with-grok",
           "repo_url": "https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build an AI Content Agency with Grok Bot",
@@ -839,7 +903,8 @@
           "status_note": "This project needs a signed-in Grok / X account, which I can't use or create from this setup.",
           "repo": "nextwork-build-an-ai-content-agency-with-grok-bot",
           "repo_url": "https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Edit Videos with AI",
@@ -851,7 +916,8 @@
           "status_note": "This project needs source video footage and AI video-editing tools, which I can't use or create from this setup.",
           "repo": "nextwork-edit-videos-with-ai",
           "repo_url": "https://github.com/SFitz911/nextwork-edit-videos-with-ai",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Edit Videos with Claude Code",
@@ -863,7 +929,8 @@
           "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; source video footage and AI video-editing tools, which I can't use or create from this setup.",
           "repo": "nextwork-edit-videos-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-edit-videos-with-claude-code",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Blog Writing Crew with CrewAI",
@@ -875,7 +942,8 @@
           "status_note": "Four agents (gather points → draft → edit → social posts, the last one being the secret mission) ran end to end on a local model through my own crew wiring and wrote `output/blog_post.md` and `output/social_posts.md`.",
           "repo": "nextwork-build-a-blog-writing-crew-with-crewai",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Viral Carousels with Claude x Paper",
@@ -887,7 +955,8 @@
           "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; the Paper desktop design app, which I can't use or create from this setup.",
           "repo": "nextwork-viral-carousels-with-claude-x-paper",
           "repo_url": "https://github.com/SFitz911/nextwork-viral-carousels-with-claude-x-paper",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Video Editing with Claude x Remotion",
@@ -899,7 +968,8 @@
           "status_note": "This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; source video footage and AI video-editing tools, which I can't use or create from this setup.",
           "repo": "nextwork-video-editing-with-claude-x-remotion",
           "repo_url": "https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -917,7 +987,8 @@
           "status_note": "This project needs v0.dev and Vercel accounts, which I can't use or create from this setup.",
           "repo": "nextwork-ship-a-landing-page-with-v0-and-vercel",
           "repo_url": "https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/065fd851-4e5d-5bd2-828b-d653483d86a9"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/065fd851-4e5d-5bd2-828b-d653483d86a9",
+          "proof_pdf": "proof/ship-a-landing-page-with-v0-and-vercel.pdf"
         },
         {
           "title": "Build a Spotify Clone with Cursor",
@@ -929,7 +1000,8 @@
           "status_note": "This project needs a signed-in Cursor IDE, which I can't use or create from this setup.",
           "repo": "nextwork-build-a-spotify-clone-with-cursor",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-spotify-clone-with-cursor",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -947,7 +1019,8 @@
           "status_note": "Every step ran for real: local commits, a branch, a merge conflict I resolved, and a push to this public repo.",
           "repo": "nextwork-learn-git-fundamentals",
           "repo_url": "https://github.com/SFitz911/nextwork-learn-git-fundamentals",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/8bf3bcb5-a70d-418a-9c76-251365f69028"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/8bf3bcb5-a70d-418a-9c76-251365f69028",
+          "proof_pdf": "proof/learn-git-fundamentals.pdf"
         },
         {
           "title": "Git Undo, Recovery, and Debugging",
@@ -959,7 +1032,8 @@
           "status_note": "Reset, revert, reflog recovery, cherry-pick, and an automated bisect all ran. The release tag is pushed to this repo.",
           "repo": "nextwork-git-undo-recovery-and-debugging",
           "repo_url": "https://github.com/SFitz911/nextwork-git-undo-recovery-and-debugging",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Git Branching and Rebasing",
@@ -971,7 +1045,8 @@
           "status_note": "Merge conflict, rebase, interactive-rebase squash, and stash all ran. The full output is in docs/verification.txt.",
           "repo": "nextwork-git-branching-and-rebasing",
           "repo_url": "https://github.com/SFitz911/nextwork-git-branching-and-rebasing",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Git Pull Requests and Merging",
@@ -983,7 +1058,8 @@
           "status_note": "Two real Issues and two real Pull Requests on this repo, one merged with a merge commit and one squash-merged. Each PR closes its Issue.",
           "repo": "nextwork-git-pull-requests-and-merging",
           "repo_url": "https://github.com/SFitz911/nextwork-git-pull-requests-and-merging",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3ac00a14-cbfc-476a-9a2f-2d9b678880b9"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3ac00a14-cbfc-476a-9a2f-2d9b678880b9",
+          "proof_pdf": "proof/git-pull-requests-and-merging.pdf"
         }
       ]
     },
@@ -1001,7 +1077,8 @@
           "status_note": "All guide steps + secret mission (rate limiting) built and tested on Docker Compose; 11/11 e2e + 3 unit tests passed (run used host-network override due to sandbox firewall).",
           "repo": "nextwork-url-shortener-system-design",
           "repo_url": "https://github.com/SFitz911/nextwork-url-shortener-system-design",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5",
+          "proof_pdf": "proof/url-shortener-system-design.pdf"
         },
         {
           "title": "Break a Distributed System on Purpose",
@@ -1013,7 +1090,8 @@
           "status_note": "Three replicas of my own key-value node (standard-library Python) ran in Docker on one bridge network, and the experiment script checked every step. With all nodes connected, a CP write reached all three. With node3 cut off, CP refused the write (503) and no node kept it. After switching to AP, cutting off node3 and then node1 gave split-brain: node1 said 'one' and node3 said 'three'. The secret mission's heal step (each node pulls from its peers and the newest write wins) brought all three to 'three'.",
           "repo": "nextwork-break-a-distributed-system-on-purpose",
           "repo_url": "https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Launch a Kubernetes Cluster",
@@ -1025,7 +1103,8 @@
           "status_note": "I launched a real Amazon EKS cluster (eksctl, Kubernetes 1.37) with a 3-node managed node group (t3.small) and no NAT Gateway. For the secret mission I terminated a worker EC2 instance: the node group's Auto Scaling group added a replacement node within about 2 minutes and the app went back to 3/3 replicas. The cluster, node group and CloudFormation stacks were deleted right after.",
           "repo": "nextwork-launch-a-kubernetes-cluster",
           "repo_url": "https://github.com/SFitz911/nextwork-launch-a-kubernetes-cluster",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Set Up Kubernetes Deployment",
@@ -1037,7 +1116,8 @@
           "status_note": "I created a real Amazon ECR repository, built the Flask backend image, pushed it (`latest`, about 28.7 MB), and pulled it into a live EKS cluster where 3 replicas ran from it. The ECR repository, its images and the cluster were deleted right after.",
           "repo": "nextwork-set-up-kubernetes-deployment",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-kubernetes-deployment",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Create Kubernetes Manifests",
@@ -1049,7 +1129,8 @@
           "status_note": "I validated the annotated Deployment and Service manifests against a real Amazon EKS API server (`kubectl apply --dry-run=server`), with the image pointing at the real ECR repository, then applied them in the follow-up project. The cluster and ECR repository were deleted right after.",
           "repo": "nextwork-create-kubernetes-manifests",
           "repo_url": "https://github.com/SFitz911/nextwork-create-kubernetes-manifests",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Deploy Backend with Kubernetes",
@@ -1061,7 +1142,8 @@
           "status_note": "I deployed the backend to a real Amazon EKS cluster from Amazon ECR: 3/3 replicas across 3 nodes behind a NodePort Service. `/healthz` returned ok, and `/contents/aws` returned 17 Hacker News stories through the Service. When I terminated a node, EKS replaced it and the Deployment went back to 3/3. Everything (Service, cluster, node group, ECR) was deleted right after.",
           "repo": "nextwork-deploy-backend-with-kubernetes",
           "repo_url": "https://github.com/SFitz911/nextwork-deploy-backend-with-kubernetes",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -1079,7 +1161,8 @@
           "status_note": "Deployed for real on AWS: VPC 10.0.0.0/16, a public subnet with auto-assigned public IPs, and an attached internet gateway. All checks passed against the live account, then everything was torn down.",
           "repo": "nextwork-build-a-virtual-private-cloud",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-virtual-private-cloud",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "VPC Traffic Flow and Security",
@@ -1091,7 +1174,8 @@
           "status_note": "Deployed for real on AWS: the public route table (0.0.0.0/0 → IGW), the web security group (HTTP 80) and a custom network ACL. 8/8 checks passed against the live account, then everything was torn down.",
           "repo": "nextwork-vpc-traffic-flow-and-security",
           "repo_url": "https://github.com/SFitz911/nextwork-vpc-traffic-flow-and-security",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Creating a Private Subnet",
@@ -1103,7 +1187,8 @@
           "status_note": "Deployed for real on AWS: a private subnet with its own route table (no internet route) and a NACL that only admits the public subnet. 11/11 checks passed against the live account, then everything was torn down.",
           "repo": "nextwork-creating-a-private-subnet",
           "repo_url": "https://github.com/SFitz911/nextwork-creating-a-private-subnet",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Launching VPC Resources",
@@ -1115,7 +1200,8 @@
           "status_note": "Deployed for real on AWS: public and private EC2 instances (Amazon Linux 2023, t2.micro) in their subnets. 15/15 checks passed, I SSHed into the public server and reached the internet from it, then everything was torn down.",
           "repo": "nextwork-launching-vpc-resources",
           "repo_url": "https://github.com/SFitz911/nextwork-launching-vpc-resources",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Testing VPC Connectivity",
@@ -1127,7 +1213,8 @@
           "status_note": "Ran the guide's live connectivity tests on real AWS: ping public → private (0% loss), public → internet (HTTP 200), SSH into the private server through the public one, private → internet blocked, and HTTP to the private server blocked by its security group. Everything was torn down afterwards.",
           "repo": "nextwork-testing-vpc-connectivity",
           "repo_url": "https://github.com/SFitz911/nextwork-testing-vpc-connectivity",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "VPC Peering",
@@ -1139,7 +1226,8 @@
           "status_note": "Deployed two VPCs (10.1.0.0/16 and 10.2.0.0/16) with an active peering connection on real AWS, and pinged VPC 2's instance by its private IP from VPC 1 (4/4 replies). Everything was torn down afterwards.",
           "repo": "nextwork-vpc-peering",
           "repo_url": "https://github.com/SFitz911/nextwork-vpc-peering",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "VPC Monitoring with Flow Logs",
@@ -1151,7 +1239,8 @@
           "status_note": "Deployed peered VPCs plus a VPC flow log to CloudWatch Logs on real AWS, generated peer pings, and ran my analyzer on real flow records. 12/12 checks passed, and over 349 records it found 3 accepted ICMP flows from the peer VPC and 217 rejected internet probes. Everything was torn down afterwards.",
           "repo": "nextwork-vpc-monitoring-with-flow-logs",
           "repo_url": "https://github.com/SFitz911/nextwork-vpc-monitoring-with-flow-logs",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Access S3 from a VPC",
@@ -1163,7 +1252,8 @@
           "status_note": "Deployed for real on AWS: an EC2 instance whose instance-profile role is scoped to one S3 bucket. From the instance I listed the bucket, uploaded a file and read a file. A ListAllMyBuckets call was denied, as intended. Everything was torn down afterwards.",
           "repo": "nextwork-access-s3-from-a-vpc",
           "repo_url": "https://github.com/SFitz911/nextwork-access-s3-from-a-vpc",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "VPC Endpoints",
@@ -1175,7 +1265,8 @@
           "status_note": "Real AWS proof of the endpoint-only bucket policy: from the EC2 instance, S3 access through the gateway endpoint was allowed. With the endpoint removed from the route table, the same call got AccessDenied (explicit deny in the bucket policy). Re-attaching the endpoint allowed it again. Everything was torn down afterwards.",
           "repo": "nextwork-vpc-endpoints",
           "repo_url": "https://github.com/SFitz911/nextwork-vpc-endpoints",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Set Up An AWS Account",
@@ -1187,7 +1278,8 @@
           "status_note": "Created a real, dedicated AWS learning account on the Basic (free) support plan with Free Tier usage alerts on. It has an admin IAM user for daily work (not root) and a $50/month budget with email alerts at $5, $20 and $40 actual spend plus a $50 forecast. Root MFA (the secret mission) is left for the account owner to turn on with their own device.",
           "repo": "nextwork-set-up-an-aws-account",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-an-aws-account",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/90e42921-e1f4-5c44-8a1f-394b21d79093"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/90e42921-e1f4-5c44-8a1f-394b21d79093",
+          "proof_pdf": "proof/set-up-an-aws-account.pdf"
         }
       ]
     },
@@ -1205,7 +1297,8 @@
           "status_note": "Created an Aurora MySQL 3 cluster (db.t3.medium writer) and an EC2 client on real AWS. From the instance I connected to the writer endpoint, created the EMPLOYEES table, and inserted and read rows. The database security group only admits 3306 from the EC2 security group. Everything was torn down with no final snapshot.",
           "repo": "nextwork-aurora-database-with-ec2",
           "repo_url": "https://github.com/SFitz911/nextwork-aurora-database-with-ec2",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Connect a Web App with Aurora",
@@ -1217,7 +1310,8 @@
           "status_note": "Ran on real AWS on 2 Dec 2026 (EC2 Apache + PHP → Aurora MySQL, form rows stored and shown, injection stored as text, all torn down). On 3 Dec the page was rewritten in my own code and verified locally against MySQL 8 (7/7 checks). The new page hasn't been run on AWS, so this is partial.",
           "repo": "nextwork-connect-a-web-app-with-aurora",
           "repo_url": "https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Load Data into DynamoDB",
@@ -1229,7 +1323,8 @@
           "status_note": "Created the 4 DynamoDB tables (on-demand) on real AWS, loaded them with the guide's `batch-write-item` commands, and read items back with `get-item`, `scan` counts and a partition-key query. Everything was torn down afterwards.",
           "repo": "nextwork-load-data-into-dynamodb",
           "repo_url": "https://github.com/SFitz911/nextwork-load-data-into-dynamodb",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Query Data with DynamoDB",
@@ -1241,7 +1336,8 @@
           "status_note": "On real DynamoDB I ran GetItem with a projection, partition-key queries, a GSI query, a FilterExpression, and a transaction, including a failed condition that cancels the whole transaction. 12/12 checks passed, then everything was torn down.",
           "repo": "nextwork-query-data-with-dynamodb",
           "repo_url": "https://github.com/SFitz911/nextwork-query-data-with-dynamodb",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Website Delivery with CloudFront",
@@ -1253,7 +1349,8 @@
           "status_note": "The S3 side ran on real AWS (private bucket, public-access block, the 4 site files, and the CloudFront Origin Access Control). AWS refused to create the CloudFront distribution itself: \"Your account must be verified before you can add new CloudFront resources.\" New accounts have to open an AWS Support case first. Everything that was created has been torn down.",
           "repo": "nextwork-website-delivery-with-cloudfront",
           "repo_url": "https://github.com/SFitz911/nextwork-website-delivery-with-cloudfront",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "APIs with Lambda + API Gateway",
@@ -1265,7 +1362,8 @@
           "status_note": "Deployed the REST API (prod stage) → Lambda proxy → DynamoDB on real AWS and called the public invoke URL: 200 with the user, 404 for an unknown user, 400 with no userId. Everything was torn down afterwards.",
           "repo": "nextwork-apis-with-lambda-plus-api-gateway",
           "repo_url": "https://github.com/SFitz911/nextwork-apis-with-lambda-plus-api-gateway",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Fetch Data with AWS Lambda",
@@ -1277,7 +1375,8 @@
           "status_note": "Deployed the RetrieveUserData Lambda (Node.js 20) with a GetItem-only IAM policy and the UserData table on real AWS. `aws lambda invoke` returned the user for userId 1 and null for an unknown user. Everything was torn down, including the CloudWatch log group Lambda creates on its own.",
           "repo": "nextwork-fetch-data-with-aws-lambda",
           "repo_url": "https://github.com/SFitz911/nextwork-fetch-data-with-aws-lambda",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Three-Tier Web App",
@@ -1289,7 +1388,8 @@
           "status_note": "The logic and data tiers ran on real AWS: API Gateway (prod) → Lambda → DynamoDB answered 200, 404 and 400 correctly, and the frontend's own `fetchUser()` worked against the live URL. The presentation tier's files were uploaded to a private S3 bucket. AWS won't create the CloudFront distribution until the new account is verified through AWS Support, so CloudFront was skipped (`-target` excludes it). Everything was torn down.",
           "repo": "nextwork-build-a-three-tier-web-app",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-three-tier-web-app",
-          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f10f5983-0a15-5628-94b2-1cc37b19cb8c"
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f10f5983-0a15-5628-94b2-1cc37b19cb8c",
+          "proof_pdf": "proof/build-a-three-tier-web-app.pdf"
         }
       ]
     },
@@ -1307,7 +1407,8 @@
           "status_note": "This is a concepts lesson (no AWS build): AI, NLU, dialog management, integration. I wrote it up as notes and made the three components concrete with a tiny runnable demo in the local Lex-style simulator.",
           "repo": "nextwork-welcome-to-the-lex-chatbot-series",
           "repo_url": "https://github.com/SFitz911/nextwork-welcome-to-the-lex-chatbot-series",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Chatbot with Amazon Lex",
@@ -1319,7 +1420,8 @@
           "status_note": "Built BankerBot on real Amazon Lex V2 (WelcomeIntent with 7 utterances and rotating replies, plus a custom FallbackIntent) and chatted with it through the Lex runtime: greetings went to WelcomeIntent and \"what is the weather on Mars\" went to FallbackIntent. The bot and its role were deleted afterwards.",
           "repo": "nextwork-build-a-chatbot-with-amazon-lex",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-chatbot-with-amazon-lex",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Add Custom Slots to a Lex Chatbot",
@@ -1331,7 +1433,8 @@
           "status_note": "Built BankerBot on real Amazon Lex V2 with the custom `accountType` slot type (Checking, Savings and Credit, with synonyms) and the CheckBalance intent, which asks for `dateOfBirth` (AMAZON.Date) and `accountType`. Real conversations filled both slots, resolved \"visa\" to Credit from the utterance itself, parsed \"April 21 1990\" as a date, and reached FallbackIntent for off-topic input. Deleted afterwards.",
           "repo": "nextwork-add-custom-slots-to-a-lex-chatbot",
           "repo_url": "https://github.com/SFitz911/nextwork-add-custom-slots-to-a-lex-chatbot",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Connect Amazon Lex with Lambda",
@@ -1343,7 +1446,8 @@
           "status_note": "Deployed the Python 3.12 fulfillment Lambda and wired it to the real Lex V2 bot's TestBotAlias as its code hook. After the bot collected date of birth and account type, Lex invoked the Lambda, which answered \"The balance on your Savings account is $547.88 dollars\". The bot, Lambda, IAM roles and log group were deleted afterwards.",
           "repo": "nextwork-connect-amazon-lex-with-lambda",
           "repo_url": "https://github.com/SFitz911/nextwork-connect-amazon-lex-with-lambda",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Save User Info with a Lex Chatbot",
@@ -1355,7 +1459,8 @@
           "status_note": "On real Lex V2 + Lambda, the Lambda saved the verified date of birth in the `contextCheckBalance` output context. Follow-ups like \"How about my savings account?\" and \"What about credit?\" were answered by FollowupCheckBalance without asking for the date of birth again, because its slot default is `#contextCheckBalance.dateOfBirth`. Deleted afterwards.",
           "repo": "nextwork-save-user-info-with-a-lex-chatbot",
           "repo_url": "https://github.com/SFitz911/nextwork-save-user-info-with-a-lex-chatbot",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Set Up Multiple Slots in a Lex Chatbot",
@@ -1367,7 +1472,8 @@
           "status_note": "On real Lex V2 + Lambda, TransferFunds collected 3 slots (source account, target account and amount), asked the confirmation prompt, and completed the transfer on \"yes\" or answered \"The transfer has been cancelled\" on \"no\". Context carry-over (FollowupCheckBalance reusing the verified date of birth) also worked. Deleted afterwards.",
           "repo": "nextwork-set-up-multiple-slots-in-a-lex-chatbot",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-multiple-slots-in-a-lex-chatbot",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     },
@@ -1385,7 +1491,8 @@
           "status_note": "Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep (secret mission: the commit boundary) all run. The vision step runs on a real vision model: two drawn dashcam stills become validated 7-field Observation objects, which feed the same planners. The model is qwen2.5vl:3b, a local open model through Ollama, standing in for the guide's hosted model. Its answers are cached, so replays never send another image request. 9 tests pass.",
           "repo": "nextwork-build-a-rail-crossing-safety-sandbox",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Mac Toolkit with Vorssaint",
@@ -1397,7 +1504,8 @@
           "status_note": "This project needs a Mac (macOS-only tooling), which I can't use or create from this setup.",
           "repo": "nextwork-build-a-mac-toolkit-with-vorssaint",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-mac-toolkit-with-vorssaint",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Vehicle Telemetry Decoder",
@@ -1409,7 +1517,8 @@
           "status_note": "Profile-driven decoder for the guide's fictional frames: 2D96 → 90 km/h and 75 %, the reversed-order profile, malformed-frame rejection, and the secret-mission temperature signal added through JSON alone. 8 tests pass.",
           "repo": "nextwork-build-a-vehicle-telemetry-decoder",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-vehicle-telemetry-decoder",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Find a Phone with Claude and Bluetooth",
@@ -1421,7 +1530,8 @@
           "status_note": "The software side is built and tested against a physics-based radio simulator: a redacted signal survey, hunt mode with median smoothing and a 10-second stale cut-off, parking-sensor clicks rendered to a WAV, a privacy-safe hunt recording, and the secret-mission home signal map. It has a real BLE backend (bleak), but no Bluetooth hardware was used.",
           "repo": "nextwork-find-a-phone-with-claude-and-bluetooth",
           "repo_url": "https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Robot That Feels a Lock",
@@ -1433,7 +1543,8 @@
           "status_note": "The software side is built and tested against a simulated touch rig. It has ESP32 firmware with hard safety limits (force stop, travel envelope, command timeout, disconnect park), a rig simulator speaking the same protocol, monitor-only mode, and the supervised PUSH/HOLD/BACKOFF loop with a local safety veto and CSV evidence. The secret mission's blind first-contact detection is within 2° over three hidden trials. No hardware was built.",
           "repo": "nextwork-build-a-robot-that-feels-a-lock",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Design a 3D-Printable Bridge with AI",
@@ -1445,7 +1556,8 @@
           "status_note": "I ran the whole constraint loop with real CAD and slicing tools on Linux, using my own brief, reasoning and OpenSCAD design: a five-panel-per-side truss with dovetail panel joints and half-lap floor and top beams. The 609.6 mm one-piece concept fails the 180 mm build volume, and the slicer produces no G-code for it. The 10 panels, 10 beams and a fit coupon fit on six plates. Sliced with PrusaSlicer under an A1-mini-like PLA 0.20 mm profile, they come to 254.5 g and 6.53 h, so build volume, mass and time all PASS. The 100 lb load stays unverified. Secret mission: a 0.28 mm preset saved only 8.8% of print time against a 10% target, so it FAILS (honest result). Partial because Bambu Studio and Claude Code aren't available here, and nothing was printed.",
           "repo": "nextwork-design-a-3d-printable-bridge-with-ai",
           "repo_url": "https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Audit Family Photo Privacy",
@@ -1457,7 +1569,8 @@
           "status_note": "The audit workflow runs end to end on a fictional, redacted inventory: devices under neutral aliases, Photos and Location permissions with their exact labels, and App Privacy Report rows kept as behavior context only. It produces read-only recommendations (Keep/Reduce/Remove/Verify Manually), recounts after the owner-approved changes, and computes the secret mission's confidence-aware risk score. There's no real iPhone or Apple Account, and the recommendation table comes from deterministic rules rather than a Claude Code session.",
           "repo": "nextwork-audit-family-photo-privacy",
           "repo_url": "https://github.com/SFitz911/nextwork-audit-family-photo-privacy",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Fix Slow Wi-Fi with Claude Code",
@@ -1469,7 +1582,8 @@
           "status_note": "Ran the whole measure → audit → one-change-at-a-time loop in a Linux lab, using my own meter, browser script and write-up. A mock \"LabNet AX1800\" admin page runs in one network namespace and the 'laptop' in another, and downloads are paced by a rate model of the Wi-Fi settings. The meter logs every run to wifi-results.csv. A headless-Chromium session logged in, exported the config before any change, and read back every save. Three proposals: legacy b/g → All took the desk from 12.1 to 39.7 Mbps, and enabling 5 GHz took it to 402.4. Channel Auto made no difference at the desk and was reverted, but the bedroom retest (secret mission) showed it lifting 21.9 → 33.7 Mbps, so it went back on. What's left in the bedroom is coverage. Partial because there's no real router, Wi-Fi, Mac or Claude Code with Chrome.",
           "repo": "nextwork-fix-slow-wi-fi-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Audit Your Home Network with Claude Code",
@@ -1481,7 +1595,8 @@
           "status_note": "I wrote my own read-only checker (netcheck.py, standard library only) and ran it in a two-namespace lab home network against a mock router I wrote: telnet, http, SSDP and a UPnP IGD that answers only GetGenericPortMappingEntry. It finds the default gateway itself and refuses any target argument or any gateway outside RFC 1918. The first boundary test caught a real bug, where Python's is_private accepted 203.0.113.1; that's fixed and both tests now refuse. It checks five ports, UPnP mappings (counted only), Wi-Fi security and channel crowding, and reports DNS encryption as unknown. The saved reports hold no SSIDs, MACs or client IPs. Before → after: 11 → 72 (+61). Watch mode reported only the one changed check. Partial because there's no real router or Wi-Fi, and Claude Code wasn't used.",
           "repo": "nextwork-audit-your-home-network-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-audit-your-home-network-with-claude-code",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a LEGO Robot with Claude Code",
@@ -1493,7 +1608,8 @@
           "status_note": "The text-to-brick pipeline is built. `robot.py` writes a 105-part prototype and a 104-part final robot as LDraw files, using only part files from the official LDraw library. `validate.py` independently checks the library, collisions, stud connectivity, the ground plane, and stability. The prototype fails the way the guide's Studio audit expects (floating antenna, lifted foot, unstable), and the final passes. It also exports a BrickLink Wanted List, a parts list, an isometric render, and a layer-by-layer instruction booklet. For the secret mission, a swappable sleepy face reuses only inventory part/colour pairs. The models weren't opened in BrickLink Studio, priced, or physically built.",
           "repo": "nextwork-build-a-lego-robot-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-lego-robot-with-claude-code",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Private DICOM Explorer",
@@ -1505,7 +1621,8 @@
           "status_note": "My local DICOM explorer runs on Vite 8.3.5, Cornerstone3D 5.15.2 and dicom-parser 1.8.21, and was browser-tested by handing a folder to the page's folder input. A 64-slice series fills the axial, sagittal, coronal and experimental 3D panels. Window/level, the millimetre ruler (90.9 mm), 3D rotation and preset switching all work. The geometry panel shows only modality, slice count, matrix, spacing and thickness, and the only host requested is localhost. A scrubbed copy passes my count-only audit and loads too. Secret mission: the real Claude Code CLI denied a Read of the protected folder under my `.claude/settings.json`, while the browser still rendered that series. Partial because Claude Code didn't write the app, and there's no Mac/Safari or real scan.",
           "repo": "nextwork-build-a-private-dicom-explorer",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Claude Code Game Mod",
@@ -1517,7 +1634,8 @@
           "status_note": "My while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` writes and opens my word-rounds game (\"Agent turn running\"). When the turn ends, `turn.complete` opens the finished page, with the banner shown and the input locked. The best round survives a full browser restart (localStorage). Secret mission: the mod is zipped, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image puts the game beside the turn's hook log.",
           "repo": "nextwork-build-a-claude-code-game-mod",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Rebuild a Street Problem in 3D",
@@ -1529,7 +1647,8 @@
           "status_note": "Everything ran on a synthetic street. Six rendered \"photos\" of a pothole with a hidden known size (620 × 410 × 55 mm), all taken from the footpath with the 30 cm ruler kept off the carriageway, stand in for iPhone photos. The single-value baseline (420/219/40 mm) was audited into ranges (470–720 / 340–670 / 20–100 mm, confidence Low) by measuring against the ruler, allowing for uncertainty in the observer's distance. My own brief builder (rewritten 3 Dec) shows the six-photo contact sheet. Its Three.js sketch is drawn at the range midpoints and redraws when the depth range changes. The three wheel drawings use plain geometry: car and bicycle wheels drop about 18% of their radius into the hole, an e-scooter wheel 56%. The one-page A4 landscape brief links Chicago's official CDOT/311 pothole page (not submitted) and retailer cost sources. Secret mission: a second reference (a 1 m rule) widened the width to 340–1170 mm and kept confidence Low. All final ranges contain the hidden truth, while the baseline missed it by 27–47%. Partial because there's no real street, iPhone or Claude Desktop.",
           "repo": "nextwork-rebuild-a-street-problem-in-3d",
           "repo_url": "https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build an AI Tennis Coach",
@@ -1541,7 +1660,8 @@
           "status_note": "My own pose analyser (swing_analyzer.py, MediaPipe Pose Landmarker + OpenCV) ran on freely licensed Wikimedia Commons footage, because nobody filmed their own strokes. It finds strokes from hitting-wrist speed peaks and measures wrist speed, rough shoulder and hip turn, knee flex and wrist position in torso lengths. It wrote annotated videos and per-stroke CSVs: 17 forehand, 19 backhand and 6 pro rows. A screening rule flagged 1+1+0 rows as cuts or glitches. My report says the player-vs-pro comparison is invalid: the footage is edited, the speed is unknown and the camera angles differ. So no cue is supported, and no retest was done. The secret mission wasn't done (no 10-rep footage).",
           "repo": "nextwork-build-an-ai-tennis-coach",
           "repo_url": "https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Create a Cancer Care Family Brief",
@@ -1553,7 +1673,8 @@
           "status_note": "Built the brief workflow with my own organiser on a fictional case I wrote (Riley: lung adenocarcinoma with an indeterminate adrenal spot and pending gene tests). The brief keeps confirmed, suspicious, unresolved and pending findings in separate sections and refuses to render if a stage is marked confirmed or if there are more than 3 actions or 5 questions. A shortlist script queried the live ClinicalTrials.gov API, found 37 recruiting trials with a Houston site, and kept 5, each labelled eligibility unknown with the reasons it might not fit. It also lists 3 second-opinion routes. Secret mission: a mock appointment update moved three pending results to confirmed, added the adrenal biopsy, replaced the plan and appended to the care log; re-applying it is refused. Partial because Antigravity, the third-party skill and a restricted Google Doc weren't used: sharing is a local single-copy stand-in.",
           "repo": "nextwork-create-a-cancer-care-family-brief",
           "repo_url": "https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Customize Your TV with Claude Code",
@@ -1565,7 +1686,8 @@
           "status_note": "The supervised cleanup workflow is built and runs end to end against a simulated Android TV: a read-only probe, a dated recovery record, a reviewed approved list disabled in small batches (with a guard that refuses essential packages), a guarded launcher handover, a verified restore, reapply, and an ADB lock-down that's proven by a refused connection. No real TV was touched.",
           "repo": "nextwork-customize-your-tv-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Generate Your First Anatomy Figure",
@@ -1577,7 +1699,8 @@
           "status_note": "The Anatomy skill was installed with the guide's `npx skills add wheresryan22/anatomy -g -a claude-code` (into an isolated Claude Code config). The real Claude Code CLI lists and launches `anatomy`, and the bundled dial-indicator reference was built and opened in headless Chrome. A local model could not generate the figure: the 7B coder was OOM-killed and the 3B looped into broken CSS. So the build agent wrote the standalone metronome page. In Chrome its pendulum swings at a measured 120 ticks/min, and dragging the weight up slowed both the readout and the measured swing (43 bpm). Review notes name the key simplification, a straight-line tempo scale. Secret mission: v2 computes tempo from a compound-pendulum model (the draft's \"120\" really swings at about 114) and E opens an exploded view. Partial because Claude Code + Anatomy didn't generate the figure and it isn't drawn with the skill's isometric kit.",
           "repo": "nextwork-generate-your-first-anatomy-figure",
           "repo_url": "https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build an MHS-Inspired Light Lab",
@@ -1589,7 +1712,8 @@
           "status_note": "Built end to end on a simulated Arduino. The firmware, bridge, client and sweep are my own code (rewritten from scratch). The firmware compiles for a real Uno and Nano with arduino-cli and runs unchanged in a firmware-in-the-loop simulator: serial over a pseudo-terminal, with a modelled PWM LED and photoresistor divider. The bounded bridge refuses 255 and switches 180 off after exactly 10 s, where the open profile left 255 on. The real Claude Code CLI ran only the allowed `python run_experiment.py` and was refused direct `set 255` and `read`. The sweep wrote 50 readings with an error-bar plot, and a hidden sensor-power fault was diagnosed with bounded commands. Partial because there is no physical rig and the model behind Claude Code is a scripted stand-in.",
           "repo": "nextwork-build-an-mhs-inspired-light-lab",
           "repo_url": "https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Recover iPhone Photos with Claude Code",
@@ -1601,7 +1725,8 @@
           "status_note": "The full recovery tool is built and tested: it previews camera-roll paths from a copy of Manifest.db, recovers media into year folders with date-based names, writes a CSV audit of every outcome, and builds a local gallery plus a one-year gallery from the audit without copying media again (secret mission). It ran against a synthetic backup with the real on-disk layout, not a real iPhone backup.",
           "repo": "nextwork-recover-iphone-photos-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Create CNC Cut Files with Claude",
@@ -1613,7 +1738,8 @@
           "status_note": "A parametric side table exports full-scale SVG and DXF quote drafts. Every part is checked to fit one 48 × 96 in sheet, and there's a parts list and the tight/target/loose fit coupon. 4 tests pass. The Claude-from-reference-image step isn't done.",
           "repo": "nextwork-create-cnc-cut-files-with-claude",
           "repo_url": "https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Simulate a G-code Bookmark",
@@ -1625,7 +1751,8 @@
           "status_note": "I wrote the G-code generator, analyzer, and browser replay viewer myself, and all 4 tests pass. The guide has Claude Code write and analyze them, and I didn't use Claude Code.",
           "repo": "nextwork-simulate-a-g-code-bookmark",
           "repo_url": "https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Explore an Allergy Antibody in 3D",
@@ -1637,7 +1764,8 @@
           "status_note": "My explainer is built and browser-tested. A four-step SVG story (receptors, IgE priming, allergen cross-linking with histamine release, then a step-four idea labelled as not proof) plays and can be stepped with Back and Next. Two 3Dmol.js viewers, built through the 3Dmol API, load the real PDB structures 2Y7Q (red FcεRIα, blue IgE-Fc) and 5G64 (blue IgE-Fc, green omalizumab-derived Fab). The secret mission's two-structure evidence audit is written. Partial because Claude Code didn't write it and the Claude Code audit pass wasn't run.",
           "repo": "nextwork-explore-an-allergy-antibody-in-3d",
           "repo_url": "https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Play Music on Alexa with Claude Code",
@@ -1649,7 +1777,8 @@
           "status_note": "This project needs physical hardware; Amazon developer, AWS and Cloudflare R2 accounts; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
           "repo": "nextwork-play-music-on-alexa-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Private Home Assistant Brain",
@@ -1661,7 +1790,8 @@
           "status_note": "The local smart-home brain runs: Home Assistant (container) plus the Speech-to-Phrase and Piper Wyoming services in Docker. Onboarding is done with a local owner account. A Workshop Light Toggle helper is exposed to Assist and shown on the dashboard, and typed Assist \"turn on Workshop Light\" switched it on. The missing-engine check is recorded: no STT, and only a cloud TTS. The Private Echo pipeline (HA conversation + Speech-to-Phrase + Piper) turned the light off in a Debug text run, and also from real streamed audio. Secret mission: \"make the workshop private\" toggles the light and replies \"Workshop mode changed\". A safety brief for the D9N29T conversion was written from the canonical device page. It's partial because there's no Home Assistant OS VM or app store, no Echo hardware, and Claude Chat is replaced by a local model.",
           "repo": "nextwork-build-a-private-home-assistant-brain",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         },
         {
           "title": "Build a Rocket Money Clone (broke)",
@@ -1673,7 +1803,8 @@
           "status_note": "This project needs an OpenRouter API key; my personal data, which I can't use or create from this setup.",
           "repo": "nextwork-build-a-rocket-money-clone-broke",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-rocket-money-clone-broke",
-          "proof_url": null
+          "proof_url": null,
+          "proof_pdf": null
         }
       ]
     }

@@ -55,7 +55,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
-| Claude Code Skills Basics | ✅ Completed | [nextwork-claude-code-skills-basics](https://github.com/SFitz911/nextwork-claude-code-skills-basics) | [guide](https://nextwork.ai/projects/5bae2568-dd25-5e78-80f4-66a02afac9ca) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5bae2568-dd25-5e78-80f4-66a02afac9ca) |
+| Claude Code Skills Basics | ✅ Completed | [nextwork-claude-code-skills-basics](https://github.com/SFitz911/nextwork-claude-code-skills-basics) | [guide](https://nextwork.ai/projects/5bae2568-dd25-5e78-80f4-66a02afac9ca) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5bae2568-dd25-5e78-80f4-66a02afac9ca) · [PDF](https://github.com/SFitz911/nextwork-claude-code-skills-basics/blob/main/proof/claude-code-skills-basics.pdf) |
 | Set Up Claude Code's Status Line | ✅ Completed | [nextwork-set-up-claude-codes-status-line](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line) | [guide](https://nextwork.ai/projects/1b123e21-a5f0-5730-a342-17d9b54d1a83) | — |
 | Improve AI Answers with /grill-me | ✅ Completed | [nextwork-improve-ai-answers-with-grill-me](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me) | [guide](https://nextwork.ai/projects/01245ecc-5a80-4387-a558-e58deb819405) | — |
 | Claude Code with Git Worktrees | 🟡 Partially completed | [nextwork-claude-code-with-git-worktrees](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) | [guide](https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) | — |
@@ -63,7 +63,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Get Started with Claude Code | 📝 Documented only | [nextwork-get-started-with-claude-code](https://github.com/SFitz911/nextwork-get-started-with-claude-code) | [guide](https://nextwork.ai/projects/f27c129d-947a-48d0-a4c6-8f2f461bc433) | — |
 | Explore Claude.ai, Code, and Cowork | 📝 Documented only | [nextwork-explore-claude-ai-code-and-cowork](https://github.com/SFitz911/nextwork-explore-claude-ai-code-and-cowork) | [guide](https://nextwork.ai/projects/e7423efe-5ed7-5773-8e0c-5f8f7fb4e5cc) | — |
 | Build a Jev Model Router for Claude Code | 📝 Documented only | [nextwork-build-a-jev-model-router-for-claude-code](https://github.com/SFitz911/nextwork-build-a-jev-model-router-for-claude-code) | [guide](https://nextwork.ai/projects/e315e12d-76d8-4a62-b4a7-19bdcf42878c) | — |
-| Build an AI Second Brain with Claude Code | 📝 Documented only | [nextwork-build-an-ai-second-brain-with-claude-code](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code) | [guide](https://nextwork.ai/projects/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) |
+| Build an AI Second Brain with Claude Code | 📝 Documented only | [nextwork-build-an-ai-second-brain-with-claude-code](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code) | [guide](https://nextwork.ai/projects/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) · [PDF](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code/blob/main/proof/build-an-ai-second-brain-with-claude-code.pdf) |
 | Automate Your AI Second Brain | 📝 Documented only | [nextwork-automate-your-ai-second-brain](https://github.com/SFitz911/nextwork-automate-your-ai-second-brain) | [guide](https://nextwork.ai/projects/ca88d155-c925-508c-88eb-ef48455c1a98) | — |
 
 <a id="claude-productivity"></a>
@@ -87,7 +87,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
-| First Steps in AI Solutions Engineering | ✅ Completed | [nextwork-first-steps-in-ai-solutions-engineering](https://github.com/SFitz911/nextwork-first-steps-in-ai-solutions-engineering) | [guide](https://nextwork.ai/projects/354625dc-f56c-4fd5-a225-b577c8b19422) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/354625dc-f56c-4fd5-a225-b577c8b19422) |
+| First Steps in AI Solutions Engineering | ✅ Completed | [nextwork-first-steps-in-ai-solutions-engineering](https://github.com/SFitz911/nextwork-first-steps-in-ai-solutions-engineering) | [guide](https://nextwork.ai/projects/354625dc-f56c-4fd5-a225-b577c8b19422) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/354625dc-f56c-4fd5-a225-b577c8b19422) · [PDF](https://github.com/SFitz911/nextwork-first-steps-in-ai-solutions-engineering/blob/main/proof/first-steps-in-ai-solutions-engineering.pdf) |
 | Engineer Reliable AI Solutions | ✅ Completed | [nextwork-engineer-reliable-ai-solutions](https://github.com/SFitz911/nextwork-engineer-reliable-ai-solutions) | [guide](https://nextwork.ai/projects/8f437714-0223-4f44-8b12-5b717b58a3d8) | — |
 | Triage Incidents with LangGraph | ✅ Completed | [nextwork-triage-incidents-with-langgraph](https://github.com/SFitz911/nextwork-triage-incidents-with-langgraph) | [guide](https://nextwork.ai/projects/99102f24-d8e5-4201-add1-8b6e97e75030) | — |
 | Build a Resumable LangGraph Workflow | ✅ Completed | [nextwork-build-a-resumable-langgraph-workflow](https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow) | [guide](https://nextwork.ai/projects/f94db9b2-1157-404b-a559-83e8752f2f86) | — |
@@ -107,7 +107,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
 | Run Ollama On Your Own Machine | ✅ Completed | [nextwork-run-ollama-on-your-own-machine](https://github.com/SFitz911/nextwork-run-ollama-on-your-own-machine) | [guide](https://nextwork.ai/projects/d29b3139-ab79-5c60-adc3-7ab2d8545479) | — |
-| Build a RAG API with FastAPI | ✅ Completed | [nextwork-build-a-rag-api-with-fastapi](https://github.com/SFitz911/nextwork-build-a-rag-api-with-fastapi) | [guide](https://nextwork.ai/projects/99ec4595-3d7b-5584-a799-aafb9c373bbb) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99ec4595-3d7b-5584-a799-aafb9c373bbb) |
+| Build a RAG API with FastAPI | ✅ Completed | [nextwork-build-a-rag-api-with-fastapi](https://github.com/SFitz911/nextwork-build-a-rag-api-with-fastapi) | [guide](https://nextwork.ai/projects/99ec4595-3d7b-5584-a799-aafb9c373bbb) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99ec4595-3d7b-5584-a799-aafb9c373bbb) · [PDF](https://github.com/SFitz911/nextwork-build-a-rag-api-with-fastapi/blob/main/proof/build-a-rag-api-with-fastapi.pdf) |
 
 <a id="prompt-engineering"></a>
 ### Prompt Engineering
@@ -126,7 +126,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 |---|---|---|---|---|
 | Do this before downloading any MCP or Skill | ✅ Completed | [nextwork-do-this-before-downloading-any-mcp-or-skill](https://github.com/SFitz911/nextwork-do-this-before-downloading-any-mcp-or-skill) | [guide](https://nextwork.ai/projects/e933f851-f343-4108-adbb-e62482dede58) | — |
 | Set Up Claude Code Guardrails | ✅ Completed | [nextwork-set-up-claude-code-guardrails](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails) | [guide](https://nextwork.ai/projects/f961f28a-8128-510c-9a81-29f5c578b4c9) | — |
-| AI Security Scanner for Python | ✅ Completed | [nextwork-ai-security-scanner-for-python](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python) | [guide](https://nextwork.ai/projects/7303f8f5-e0c4-5469-8727-b19d56edf6f5) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f038d600-9596-5ea4-995f-7fa0916693b5) |
+| AI Security Scanner for Python | ✅ Completed | [nextwork-ai-security-scanner-for-python](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python) | [guide](https://nextwork.ai/projects/7303f8f5-e0c4-5469-8727-b19d56edf6f5) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/7303f8f5-e0c4-5469-8727-b19d56edf6f5) · [PDF](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python/blob/main/proof/ai-security-scanner-for-python.pdf) |
 | Claude Guardrail: NVIDIA SkillSpector | 🟡 Partially completed | [nextwork-claude-guardrail-nvidia-skillspector](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector) | [guide](https://nextwork.ai/projects/8f4a304d-7fdb-433a-83ca-da2e349c1478) | — |
 
 <a id="everyday-ai"></a>
@@ -169,7 +169,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
-| Ship a Landing Page with v0 and Vercel | 📝 Documented only | [nextwork-ship-a-landing-page-with-v0-and-vercel](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel) | [guide](https://nextwork.ai/projects/065fd851-4e5d-5bd2-828b-d653483d86a9) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/065fd851-4e5d-5bd2-828b-d653483d86a9) |
+| Ship a Landing Page with v0 and Vercel | 📝 Documented only | [nextwork-ship-a-landing-page-with-v0-and-vercel](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel) | [guide](https://nextwork.ai/projects/065fd851-4e5d-5bd2-828b-d653483d86a9) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/065fd851-4e5d-5bd2-828b-d653483d86a9) · [PDF](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel/blob/main/proof/ship-a-landing-page-with-v0-and-vercel.pdf) |
 | Build a Spotify Clone with Cursor | 📝 Documented only | [nextwork-build-a-spotify-clone-with-cursor](https://github.com/SFitz911/nextwork-build-a-spotify-clone-with-cursor) | [guide](https://nextwork.ai/projects/195dd97d-6a9f-58e5-bbe2-0d80d9daf635) | — |
 
 <a id="git-github"></a>
@@ -177,17 +177,17 @@ Machine-readable index: [`catalog.json`](catalog.json)
 
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
-| Learn Git Fundamentals | ✅ Completed | [nextwork-learn-git-fundamentals](https://github.com/SFitz911/nextwork-learn-git-fundamentals) | [guide](https://nextwork.ai/projects/8bf3bcb5-a70d-418a-9c76-251365f69028) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/8bf3bcb5-a70d-418a-9c76-251365f69028) |
+| Learn Git Fundamentals | ✅ Completed | [nextwork-learn-git-fundamentals](https://github.com/SFitz911/nextwork-learn-git-fundamentals) | [guide](https://nextwork.ai/projects/8bf3bcb5-a70d-418a-9c76-251365f69028) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/8bf3bcb5-a70d-418a-9c76-251365f69028) · [PDF](https://github.com/SFitz911/nextwork-learn-git-fundamentals/blob/main/proof/learn-git-fundamentals.pdf) |
 | Git Undo, Recovery, and Debugging | ✅ Completed | [nextwork-git-undo-recovery-and-debugging](https://github.com/SFitz911/nextwork-git-undo-recovery-and-debugging) | [guide](https://nextwork.ai/projects/2a174c0b-492b-472c-b8de-11c58f71253a) | — |
 | Git Branching and Rebasing | ✅ Completed | [nextwork-git-branching-and-rebasing](https://github.com/SFitz911/nextwork-git-branching-and-rebasing) | [guide](https://nextwork.ai/projects/91663bbf-e290-4b23-a79a-b5ecb09d033a) | — |
-| Git Pull Requests and Merging | ✅ Completed | [nextwork-git-pull-requests-and-merging](https://github.com/SFitz911/nextwork-git-pull-requests-and-merging) | [guide](https://nextwork.ai/projects/3ac00a14-cbfc-476a-9a2f-2d9b678880b9) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3ac00a14-cbfc-476a-9a2f-2d9b678880b9) |
+| Git Pull Requests and Merging | ✅ Completed | [nextwork-git-pull-requests-and-merging](https://github.com/SFitz911/nextwork-git-pull-requests-and-merging) | [guide](https://nextwork.ai/projects/3ac00a14-cbfc-476a-9a2f-2d9b678880b9) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3ac00a14-cbfc-476a-9a2f-2d9b678880b9) · [PDF](https://github.com/SFitz911/nextwork-git-pull-requests-and-merging/blob/main/proof/git-pull-requests-and-merging.pdf) |
 
 <a id="system-design-kubernetes"></a>
 ### System Design & Kubernetes
 
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
-| URL Shortener System Design | ✅ Completed | [nextwork-url-shortener-system-design](https://github.com/SFitz911/nextwork-url-shortener-system-design) | [guide](https://nextwork.ai/projects/02a35a5b-1d8b-43ee-9982-6ceef44145e5) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5) |
+| URL Shortener System Design | ✅ Completed | [nextwork-url-shortener-system-design](https://github.com/SFitz911/nextwork-url-shortener-system-design) | [guide](https://nextwork.ai/projects/02a35a5b-1d8b-43ee-9982-6ceef44145e5) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5) · [PDF](https://github.com/SFitz911/nextwork-url-shortener-system-design/blob/main/proof/url-shortener-system-design.pdf) |
 | Break a Distributed System on Purpose | ✅ Completed | [nextwork-break-a-distributed-system-on-purpose](https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose) | [guide](https://nextwork.ai/projects/56330f0f-e0c6-474e-bda9-d625ff412ba0) | — |
 | Launch a Kubernetes Cluster | ✅ Completed | [nextwork-launch-a-kubernetes-cluster](https://github.com/SFitz911/nextwork-launch-a-kubernetes-cluster) | [guide](https://nextwork.ai/projects/aa8525df-82a0-5697-8721-a03b2db2c635) | — |
 | Set Up Kubernetes Deployment | ✅ Completed | [nextwork-set-up-kubernetes-deployment](https://github.com/SFitz911/nextwork-set-up-kubernetes-deployment) | [guide](https://nextwork.ai/projects/ca1e2f05-dd07-5e77-b83c-1e6a6516944c) | — |
@@ -208,7 +208,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | VPC Monitoring with Flow Logs | ✅ Completed | [nextwork-vpc-monitoring-with-flow-logs](https://github.com/SFitz911/nextwork-vpc-monitoring-with-flow-logs) | [guide](https://nextwork.ai/projects/6954a600-a89e-56b0-886b-7054da118a3b) | — |
 | Access S3 from a VPC | ✅ Completed | [nextwork-access-s3-from-a-vpc](https://github.com/SFitz911/nextwork-access-s3-from-a-vpc) | [guide](https://nextwork.ai/projects/36d7dc8f-3a9f-51ff-91ae-662077ea9920) | — |
 | VPC Endpoints | ✅ Completed | [nextwork-vpc-endpoints](https://github.com/SFitz911/nextwork-vpc-endpoints) | [guide](https://nextwork.ai/projects/749fab76-0a0b-5822-9b31-c7863050c9bd) | — |
-| Set Up An AWS Account | ✅ Completed | [nextwork-set-up-an-aws-account](https://github.com/SFitz911/nextwork-set-up-an-aws-account) | [guide](https://nextwork.ai/projects/90e42921-e1f4-5c44-8a1f-394b21d79093) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/90e42921-e1f4-5c44-8a1f-394b21d79093) |
+| Set Up An AWS Account | ✅ Completed | [nextwork-set-up-an-aws-account](https://github.com/SFitz911/nextwork-set-up-an-aws-account) | [guide](https://nextwork.ai/projects/90e42921-e1f4-5c44-8a1f-394b21d79093) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/90e42921-e1f4-5c44-8a1f-394b21d79093) · [PDF](https://github.com/SFitz911/nextwork-set-up-an-aws-account/blob/main/proof/set-up-an-aws-account.pdf) |
 
 <a id="cloud-aws-data-serverless"></a>
 ### Cloud & AWS Data & Serverless
@@ -222,7 +222,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Fetch Data with AWS Lambda | ✅ Completed | [nextwork-fetch-data-with-aws-lambda](https://github.com/SFitz911/nextwork-fetch-data-with-aws-lambda) | [guide](https://nextwork.ai/projects/465096ce-f136-53fb-8a99-ebab7c406cd9) | — |
 | Connect a Web App with Aurora | 🟡 Partially completed | [nextwork-connect-a-web-app-with-aurora](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora) | [guide](https://nextwork.ai/projects/921d7b78-ffa4-5e41-a5b5-aed76c78efad) | — |
 | Website Delivery with CloudFront | 🟡 Partially completed | [nextwork-website-delivery-with-cloudfront](https://github.com/SFitz911/nextwork-website-delivery-with-cloudfront) | [guide](https://nextwork.ai/projects/c1513937-a6bf-53e9-9512-a7d466c0e79c) | — |
-| Build a Three-Tier Web App | 🟡 Partially completed | [nextwork-build-a-three-tier-web-app](https://github.com/SFitz911/nextwork-build-a-three-tier-web-app) | [guide](https://nextwork.ai/projects/f10f5983-0a15-5628-94b2-1cc37b19cb8c) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f10f5983-0a15-5628-94b2-1cc37b19cb8c) |
+| Build a Three-Tier Web App | 🟡 Partially completed | [nextwork-build-a-three-tier-web-app](https://github.com/SFitz911/nextwork-build-a-three-tier-web-app) | [guide](https://nextwork.ai/projects/f10f5983-0a15-5628-94b2-1cc37b19cb8c) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f10f5983-0a15-5628-94b2-1cc37b19cb8c) · [PDF](https://github.com/SFitz911/nextwork-build-a-three-tier-web-app/blob/main/proof/build-a-three-tier-web-app.pdf) |
 
 <a id="aws-lex-chatbots"></a>
 ### AWS Chatbots (Amazon Lex)

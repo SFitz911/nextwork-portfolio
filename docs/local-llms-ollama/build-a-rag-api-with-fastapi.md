@@ -6,7 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-rag-api-with-fastapi](https://github.com/SFitz911/nextwork-build-a-rag-api-with-fastapi) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/99ec4595-3d7b-5584-a799-aafb9c373bbb) |
-| **Proof** | [my NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99ec4595-3d7b-5584-a799-aafb9c373bbb) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99ec4595-3d7b-5584-a799-aafb9c373bbb) · [PDF](https://github.com/SFitz911/nextwork-build-a-rag-api-with-fastapi/blob/main/proof/build-a-rag-api-with-fastapi.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -16,7 +16,7 @@
 **Category:** Learning › Local LLMs (Ollama)  
 **Status:** ✅ Completed
 
-**Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99ec4595-3d7b-5584-a799-aafb9c373bbb)
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99ec4595-3d7b-5584-a799-aafb9c373bbb) · [PDF](https://github.com/SFitz911/nextwork-build-a-rag-api-with-fastapi/blob/main/proof/build-a-rag-api-with-fastapi.pdf)
 
 ## Overview
 

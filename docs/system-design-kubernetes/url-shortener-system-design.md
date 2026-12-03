@@ -6,7 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-url-shortener-system-design](https://github.com/SFitz911/nextwork-url-shortener-system-design) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/02a35a5b-1d8b-43ee-9982-6ceef44145e5) |
-| **Proof** | [my NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5) · [PDF](https://github.com/SFitz911/nextwork-url-shortener-system-design/blob/main/proof/url-shortener-system-design.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -18,7 +18,7 @@
 **Category:** Learning › System Design & Kubernetes
 **Status:** ✅ Completed
 
-**Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5)
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5) · [PDF](https://github.com/SFitz911/nextwork-url-shortener-system-design/blob/main/proof/url-shortener-system-design.pdf)
 
 ## Overview
 

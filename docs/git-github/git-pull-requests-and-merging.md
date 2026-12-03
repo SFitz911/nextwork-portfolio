@@ -6,7 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-git-pull-requests-and-merging](https://github.com/SFitz911/nextwork-git-pull-requests-and-merging) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/3ac00a14-cbfc-476a-9a2f-2d9b678880b9) |
-| **Proof** | [my NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3ac00a14-cbfc-476a-9a2f-2d9b678880b9) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3ac00a14-cbfc-476a-9a2f-2d9b678880b9) · [PDF](https://github.com/SFitz911/nextwork-git-pull-requests-and-merging/blob/main/proof/git-pull-requests-and-merging.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -16,7 +16,7 @@
 **Category:** Learning › Git & GitHub  
 **Status:** ✅ Completed
 
-**Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3ac00a14-cbfc-476a-9a2f-2d9b678880b9)
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3ac00a14-cbfc-476a-9a2f-2d9b678880b9) · [PDF](https://github.com/SFitz911/nextwork-git-pull-requests-and-merging/blob/main/proof/git-pull-requests-and-merging.pdf)
 
 ## Overview
 

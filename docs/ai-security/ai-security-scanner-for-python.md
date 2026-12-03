@@ -6,7 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-ai-security-scanner-for-python](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/7303f8f5-e0c4-5469-8727-b19d56edf6f5) |
-| **Proof** | [my NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f038d600-9596-5ea4-995f-7fa0916693b5) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/7303f8f5-e0c4-5469-8727-b19d56edf6f5) · [PDF](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python/blob/main/proof/ai-security-scanner-for-python.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -16,7 +16,7 @@
 **Category:** Learning › AI Security  
 **Status:** ✅ Completed
 
-**Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f038d600-9596-5ea4-995f-7fa0916693b5)
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/7303f8f5-e0c4-5469-8727-b19d56edf6f5) · [PDF](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python/blob/main/proof/ai-security-scanner-for-python.pdf)
 
 ## Overview
 
