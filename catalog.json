@@ -5,8 +5,8 @@
   "counts": {
     "total": 131,
     "completed": 54,
-    "partial": 67,
-    "documented": 10
+    "partial": 69,
+    "documented": 8
   },
   "categories": [
     {
@@ -983,8 +983,8 @@
           "url": "https://nextwork.ai/projects/065fd851-4e5d-5bd2-828b-d653483d86a9",
           "category": "design-frontend",
           "category_name": "Design & Frontend",
-          "status": "documented",
-          "status_note": "This project needs v0.dev and Vercel accounts, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "I hand-built a launch page for a concept product (Harbor Desk, based on my triage control room) as one 5 KB HTML file. It has a hero with an inline SVG illustration, how-it-works and pricing sections, and a waitlist form with validation that stores sign-ups only in the visitor's browser. I wrote a pre-ship check in headless Chrome that tests layout at 375, 768 and 1280 px (no sideways scrolling), a single h1, working in-page links, labelled inputs, text alternatives for images, lang/description/viewport tags, a minimum 4.5:1 text contrast (lowest measured 6.3:1), page weight, and the form's bad- and good-email paths. All 12 checks pass, and screenshots at each width are saved. Partial: no v0 generation and no Vercel deployment or domain, so it's checked locally rather than live.",
           "repo": "nextwork-ship-a-landing-page-with-v0-and-vercel",
           "repo_url": "https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel",
           "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/065fd851-4e5d-5bd2-828b-d653483d86a9",
@@ -996,8 +996,8 @@
           "url": "https://nextwork.ai/projects/195dd97d-6a9f-58e5-bbe2-0d80d9daf635",
           "category": "design-frontend",
           "category_name": "Design & Frontend",
-          "status": "documented",
-          "status_note": "This project needs a signed-in Cursor IDE, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "I built my own small music player web app (Tune Queue) with a library of five tone tracks I generated myself and a full play queue: add to queue, play next (inserted right after the current track), move up and down, remove, next and previous, clear, and auto-advance when a track ends. The queue and the playing position are saved in localStorage, so they survive a reload. The queue logic is a DOM-free module with its own unit tests, including the edge cases of moving or removing the playing track, and a headless Chrome walk-through passes 8 of 8. Partial: Cursor wasn't used (I wrote it by hand), and it's a static local app with no accounts, streaming service or real music.",
           "repo": "nextwork-build-a-spotify-clone-with-cursor",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-spotify-clone-with-cursor",
           "proof_url": null,

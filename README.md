@@ -16,8 +16,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 54 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 67 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 10 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| 🟡 Partially completed | 69 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 8 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -169,8 +169,8 @@ Machine-readable index: [`catalog.json`](catalog.json)
 
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
-| Ship a Landing Page with v0 and Vercel | 📝 Documented only | [nextwork-ship-a-landing-page-with-v0-and-vercel](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel) | [guide](https://nextwork.ai/projects/065fd851-4e5d-5bd2-828b-d653483d86a9) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/065fd851-4e5d-5bd2-828b-d653483d86a9) · [PDF](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel/blob/main/proof/ship-a-landing-page-with-v0-and-vercel.pdf) |
-| Build a Spotify Clone with Cursor | 📝 Documented only | [nextwork-build-a-spotify-clone-with-cursor](https://github.com/SFitz911/nextwork-build-a-spotify-clone-with-cursor) | [guide](https://nextwork.ai/projects/195dd97d-6a9f-58e5-bbe2-0d80d9daf635) | — |
+| Ship a Landing Page with v0 and Vercel | 🟡 Partially completed | [nextwork-ship-a-landing-page-with-v0-and-vercel](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel) | [guide](https://nextwork.ai/projects/065fd851-4e5d-5bd2-828b-d653483d86a9) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/065fd851-4e5d-5bd2-828b-d653483d86a9) · [PDF](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel/blob/main/proof/ship-a-landing-page-with-v0-and-vercel.pdf) |
+| Build a Spotify Clone with Cursor | 🟡 Partially completed | [nextwork-build-a-spotify-clone-with-cursor](https://github.com/SFitz911/nextwork-build-a-spotify-clone-with-cursor) | [guide](https://nextwork.ai/projects/195dd97d-6a9f-58e5-bbe2-0d80d9daf635) | — |
 
 <a id="git-github"></a>
 ### Git & GitHub

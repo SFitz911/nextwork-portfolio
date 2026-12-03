@@ -121,8 +121,8 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 
 | Project | Status | Docs | Repo |
 |---|---|---|---|
-| Ship a Landing Page with v0 and Vercel | 📝 Documented only | [docs](design-frontend/ship-a-landing-page-with-v0-and-vercel.md) | [repo](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel) |
-| Build a Spotify Clone with Cursor | 📝 Documented only | [docs](design-frontend/build-a-spotify-clone-with-cursor.md) | [repo](https://github.com/SFitz911/nextwork-build-a-spotify-clone-with-cursor) |
+| Ship a Landing Page with v0 and Vercel | 🟡 Partially completed | [docs](design-frontend/ship-a-landing-page-with-v0-and-vercel.md) | [repo](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel) |
+| Build a Spotify Clone with Cursor | 🟡 Partially completed | [docs](design-frontend/build-a-spotify-clone-with-cursor.md) | [repo](https://github.com/SFitz911/nextwork-build-a-spotify-clone-with-cursor) |
 
 ## Git & GitHub
 
