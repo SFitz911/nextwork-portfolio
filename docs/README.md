@@ -194,14 +194,14 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Build a Robot That Feels a Lock | 🟡 Partially completed | [docs](creative-ai-builds/build-a-robot-that-feels-a-lock.md) | [repo](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock) |
 | Design a 3D-Printable Bridge with AI | 🟡 Partially completed | [docs](creative-ai-builds/design-a-3d-printable-bridge-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai) |
 | Audit Family Photo Privacy | 🟡 Partially completed | [docs](creative-ai-builds/audit-family-photo-privacy.md) | [repo](https://github.com/SFitz911/nextwork-audit-family-photo-privacy) |
-| Fix Slow Wi-Fi with Claude Code | 📝 Documented only | [docs](creative-ai-builds/fix-slow-wi-fi-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code) |
+| Fix Slow Wi-Fi with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/fix-slow-wi-fi-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code) |
 | Audit Your Home Network with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/audit-your-home-network-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-audit-your-home-network-with-claude-code) |
 | Build a LEGO Robot with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/build-a-lego-robot-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-a-lego-robot-with-claude-code) |
 | Build a Private DICOM Explorer | 🟡 Partially completed | [docs](creative-ai-builds/build-a-private-dicom-explorer.md) | [repo](https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer) |
 | Build a Claude Code Game Mod | ✅ Completed | [docs](creative-ai-builds/build-a-claude-code-game-mod.md) | [repo](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod) |
 | Rebuild a Street Problem in 3D | 🟡 Partially completed | [docs](creative-ai-builds/rebuild-a-street-problem-in-3d.md) | [repo](https://github.com/SFitz911/nextwork-rebuild-a-street-problem-in-3d) |
 | Build an AI Tennis Coach | 🟡 Partially completed | [docs](creative-ai-builds/build-an-ai-tennis-coach.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach) |
-| Create a Cancer Care Family Brief | 📝 Documented only | [docs](creative-ai-builds/create-a-cancer-care-family-brief.md) | [repo](https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief) |
+| Create a Cancer Care Family Brief | 🟡 Partially completed | [docs](creative-ai-builds/create-a-cancer-care-family-brief.md) | [repo](https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief) |
 | Customize Your TV with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/customize-your-tv-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code) |
 | Generate Your First Anatomy Figure | 🟡 Partially completed | [docs](creative-ai-builds/generate-your-first-anatomy-figure.md) | [repo](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure) |
 | Build an MHS-Inspired Light Lab | 🟡 Partially completed | [docs](creative-ai-builds/build-an-mhs-inspired-light-lab.md) | [repo](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) |

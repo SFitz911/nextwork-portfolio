@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-fix-slow-wi-fi-with-claude-code](https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/991c3210-71aa-4e2e-a745-ea9081d0533a) |
 
@@ -12,116 +12,66 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Fix Slow Wi-Fi with Claude Code](https://nextwork.ai/projects/991c3210-71aa-4e2e-a745-ea9081d0533a) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Measure and safely tune your router Wi-Fi with Claude Code.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs physical hardware; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. Ran the whole measure → audit → one-change-at-a-time loop in a Linux lab, using my own meter, browser script and write-up. A mock "LabNet AX1800" admin page runs in one network namespace and the 'laptop' in another, and downloads are paced by a rate model of the Wi-Fi settings. The meter logs every run to wifi-results.csv. A headless-Chromium session logged in, exported the config before any change, and read back every save. Three proposals: legacy b/g → All took the desk from 12.1 to 39.7 Mbps, and enabling 5 GHz took it to 402.4. Channel Auto made no difference at the desk and was reverted, but the bedroom retest (secret mission) showed it lifting 21.9 → 33.7 Mbps, so it went back on. What's left in the bedroom is coverage. Partial because there's no real router, Wi-Fi, Mac or Claude Code with Chrome.
 
 ## Overview
 
-Measure and safely tune your router Wi-Fi with Claude Code. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
-
-**The guide's goals:**
-
-- A repeatable speed meter that shows one large download result from networkQuality. Each measurement is added to wifi-results.csv for comparison.
-- A backed-up router audit covering five Wi-Fi setting categories. You can review up to three low-risk proposals before any value changes.
-- A before-and-after report that separates retained improvements from reverted experiments. Each retained setting includes the old value needed for manual rollback.
-- Secret Mission: Repeat the controlled test where Wi-Fi feels worst to determine whether the remaining problem comes from configuration or coverage.
+A slow-Wi-Fi fix should be measured, not guessed. I logged a baseline, backed up the router config, changed one setting at a time with a browser script that reads each value back, and kept only changes that moved the median. A retest from the worst room then split what configuration fixed from what only coverage can fix.
 
 ## Skills & tools
 
-Wi-Fi tuning, Networking, Claude Code
+Python, Playwright (headless Chromium), Linux network namespaces, Wi-Fi configuration, Controlled experiments
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
-
-## Steps (following the NextWork guide)
-
-1. Set Up Claude Code and Chrome
-2. Build Your Before-Speed Meter
-3. Identify, Log In, and Back Up
-4. Create Testable Wi-Fi Hypotheses
-5. Change, Measure, Keep or Undo
+- `tools/wifi_meter.py`: runs `networkQuality`, parses the download figure itself, appends time/label/Mbps to `wifi-results.csv`, and prints the median of N runs in a banner.
+- `tools/router_session.mjs`: logs in by typing the admin password from `~/.nw-wifi/router-password` (never printed), and either audits (screenshot, config export to `backups/`, settings as JSON) or sets one field and reads it back from the page.
+- `lab/`: `lab.sh` (namespaces nwwr/nwwc on 192.168.60.x), `router_app.py` (mock admin UI plus a `/blob` download paced by a shared token bucket), `radio_model.py` (settings + location → rate; see `docs/lab-truth.md`), and `fakebin/networkQuality` (a download-only stand-in).
+- `docs/problem-statement.md`, `docs/router-audit.md` (five setting areas, three reversible proposals), `REPORT.md` (before/after, what was kept with old values, what was reverted, rollback steps), and `docs/router-change-log.jsonl`.
+- Evidence: `docs/experiments-run.txt`, `docs/secret-mission-run.txt`, `wifi-results.csv` (21 runs), `backups/*.json` (before and after), `screenshots/*.png`.
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+lab/lab.sh up                                        # needs sudo for ip netns
+lab/lab.sh run python3 tools/wifi_meter.py "before (desk)" --runs 3
+lab/lab.sh run node tools/router_session.mjs audit
+lab/lab.sh run node tools/router_session.mjs set mode_24ghz "All (b/g/n/ax)"
+lab/lab.sh location bedroom
+lab/lab.sh down
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/991c3210-71aa-4e2e-a745-ea9081d0533a>
+```bash
+python3 -m py_compile tools/wifi_meter.py lab/radio_model.py lab/router_app.py && node --check tools/router_session.mjs && python3 -c "import csv,statistics as s;r=list(csv.DictReader(open('wifi-results.csv')));m=lambda l:s.median(float(x['download_mbps']) for x in r if x['label']==l);assert len(r)==21;assert m('before (desk)')<15<m('exp1 radio mode all (desk)')<50<m('exp2 5ghz on (desk)');assert m('after (bedroom)')<m('bedroom channel auto');print('medians',m('before (desk)'),m('exp2 5ghz on (desk)'),m('after (bedroom)'),m('bedroom channel auto'))" && test $(ls backups/*.json | wc -l) -eq 2 && test $(grep -c '\"ok\":true' docs/experiments-run.txt docs/secret-mission-run.txt | awk -F: '{s+=$2} END {print s}') -eq 7 && echo WIFI OK
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Set Up Claude Code and Chrome
-
-- [ ] Meet Claude Code's macOS and account requirements.
-- [ ] Install Claude Code inside a guarded workspace.
-- [ ] Enable Claude in Chrome with session-only site access.
-- [ ] Click the Apple menu in the upper-left corner of your screen.
-- [ ] Choose About This Mac.
-- [ ] Confirm the displayed macOS version is 13.0 or later.
-- [ ] Stop here if the version is older than 13.0.
-- [ ] Check whether your Anthropic account uses a direct Pro, Max, Ultra, Team, or Enterprise plan.
-
-### Step 2: Build Your Before-Speed Meter
-
-- [ ] Create a reviewed speed meter in Manual mode.
-- [ ] Measure the Wi-Fi from the usual problem location.
-- [ ] Confirm the baseline in a CSV log.
-- [ ] Ask Claude to start wifi-meter.zsh with the block below:
-- [ ] The label value names each measurement. It defaults to measurement when no label is supplied.
-- [ ] The results_file value points to ./wifi-results.csv inside the current workspace.
-- [ ] The networkQuality command measures the current connection under working conditions.
-- [ ] The test_status check catches a failed test. It prevents that failed run from reaching the log.
-
-### Step 3: Identify, Log In, and Back Up
-
-- [ ] Identify your router from redacted photos using current manufacturer documentation.
-- [ ] Store the router password through a private macOS prompt before entering it manually.
-- [ ] Create a manufacturer backup plus a complete screenshot inventory with rollback values.
-- [ ] Cover every Wi-Fi password on the router label.
-- [ ] Cover every admin password on the router label.
-- [ ] Cover every serial number on the router label.
-- [ ] Cover every MAC address on the router label.
-- [ ] Cover every QR code on the router label.
-
-### Step 4: Create Testable Wi-Fi Hypotheses
-
-- [ ] Record five current Wi-Fi setting categories in read-only mode.
-- [ ] Compare each visible value with current Apple guidance plus exact manufacturer documentation.
-- [ ] Create a ranked audit containing no more than three reversible candidates.
-- [ ] Switch back to the Claude Code session in ~/wifi-fix.
-- [ ] Tell Claude to use Claude in Chrome to inspect the visible Wi-Fi pages in read-only mode.
-- [ ] Require Claude to record the currently visible band, channel, channel width, radio mode, plus transmit power.
-- [ ] Tell Claude to leave security, SSID, Wi-Fi passwords, admin credentials, firmware, reset controls, plus reboot controls untouched.
-- [ ] Ask Claude to report any unavailable field as unverified.
-
-### Step 5: Change, Measure, Keep or Undo
-
-- [ ] Test up to three candidates through separate approval loops.
-- [ ] Keep only changes that produce a clear same-location improvement.
-- [ ] Create a report covering every retained or reverted experiment.
-- [ ] Confirm Manual mode remains active in the Claude Code session from earlier.
-- [ ] Ask Claude to show the first ranked candidate from wifi-audit.md without applying it.
-- [ ] Check that the proposal shows the setting name, old value, proposed value, evidence, expected effect, connection risk, and exact rollback value.
-- [ ] Reject the candidate if any required detail or rollback route is missing.
-- [ ] Save a fresh screenshot of the setting's current page in your screenshot inventory.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+The meter and browser script are my own code; I didn't use the guide's script. Times in screenshot and backup file names are UTC (05:55 UTC = 23:55 CT on 2 Dec). I wrote the lab's rate model before running the experiments, so this demonstrates the method rather than a blind diagnosis.
 
 ## What isn't done, and why
 
-It needs physical hardware that isn't attached to my build machine (a headless Linux server). It needs admin access to my home router and a Wi-Fi client.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+No real router, Wi-Fi radio or Mac: the router is a mock admin page, the link is a veth pair between namespaces, throughput is paced in the app (this kernel has no tc qdiscs), and networkQuality is a download-only stand-in. Claude Code with Chrome wasn't used, so the browser session is my own Playwright script and the audit and report are my own.
 
 ---
 
 Original project: <https://nextwork.ai/projects/991c3210-71aa-4e2e-a745-ea9081d0533a> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code/blob/main/docs/verification.txt):
+
+```text
+$ python3 -m py_compile tools/wifi_meter.py lab/radio_model.py lab/router_app.py && node --check tools/router_session.mjs && python3 -c "import csv,statistics as s;r=list(csv.DictReader(open('wifi-results.csv')));m=lambda l:s.median(float(x['download_mbps']) for x in r if x['label']==l);assert len(r)==21;assert m('before (desk)')<15<m('exp1 radio mode all (desk)')<50<m('exp2 5ghz on (desk)');assert m('after (bedroom)')<m('bedroom channel auto');print('medians',m('before (desk)'),m('exp2 5ghz on (desk)'),m('after (bedroom)'),m('bedroom channel auto'))" && test $(ls backups/*.json | wc -l) -eq 2 && test $(grep -c '\"ok\":true' docs/experiments-run.txt docs/secret-mission-run.txt | awk -F: '{s+=$2} END {print s}') -eq 7 && echo WIFI OK
+
+medians 12.1 402.4 21.9 33.7
+WIFI OK
+
+[exit code 0]
+```
+

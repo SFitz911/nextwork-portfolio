@@ -1,12 +1,12 @@
 {
   "group": "Learning",
   "source": "https://nextwork.ai/ (homepage learnlists, 25 lists, deduplicated)",
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "counts": {
     "total": 131,
     "completed": 55,
-    "partial": 26,
-    "documented": 50
+    "partial": 28,
+    "documented": 48
   },
   "categories": [
     {
@@ -1465,8 +1465,8 @@
           "url": "https://nextwork.ai/projects/991c3210-71aa-4e2e-a745-ea9081d0533a",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs physical hardware; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "Ran the whole measure → audit → one-change-at-a-time loop in a Linux lab, using my own meter, browser script and write-up. A mock \"LabNet AX1800\" admin page runs in one network namespace and the 'laptop' in another, and downloads are paced by a rate model of the Wi-Fi settings. The meter logs every run to wifi-results.csv. A headless-Chromium session logged in, exported the config before any change, and read back every save. Three proposals: legacy b/g → All took the desk from 12.1 to 39.7 Mbps, and enabling 5 GHz took it to 402.4. Channel Auto made no difference at the desk and was reverted, but the bedroom retest (secret mission) showed it lifting 21.9 → 33.7 Mbps, so it went back on. What's left in the bedroom is coverage. Partial because there's no real router, Wi-Fi, Mac or Claude Code with Chrome.",
           "repo": "nextwork-fix-slow-wi-fi-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code",
           "proof_url": null
@@ -1549,8 +1549,8 @@
           "url": "https://nextwork.ai/projects/a3e806c9-54c6-4e29-9cc2-49f4107b2ae2",
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
-          "status": "documented",
-          "status_note": "This project needs a signed-in Claude.ai / Claude Desktop account; a Google Workspace account (Gmail, Calendar, Docs, Sheets), which I can't use or create from this setup.",
+          "status": "partial",
+          "status_note": "Built the brief workflow with my own organiser on a fictional case I wrote (Riley: lung adenocarcinoma with an indeterminate adrenal spot and pending gene tests). The brief keeps confirmed, suspicious, unresolved and pending findings in separate sections and refuses to render if a stage is marked confirmed or if there are more than 3 actions or 5 questions. A shortlist script queried the live ClinicalTrials.gov API, found 37 recruiting trials with a Houston site, and kept 5, each labelled eligibility unknown with the reasons it might not fit. It also lists 3 second-opinion routes. Secret mission: a mock appointment update moved three pending results to confirmed, added the adrenal biopsy, replaced the plan and appended to the care log; re-applying it is refused. Partial because Antigravity, the third-party skill and a restricted Google Doc weren't used: sharing is a local single-copy stand-in.",
           "repo": "nextwork-create-a-cancer-care-family-brief",
           "repo_url": "https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief",
           "proof_url": null
