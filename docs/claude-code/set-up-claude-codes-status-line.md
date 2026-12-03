@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Set Up Claude Code's Status Line](https://nextwork.ai/projects/1b123e21-a5f0-5730-a342-17d9b54d1a83) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Set up a live Claude Code status line showing model, context, and cost.*
-
 **Category:** Learning › Claude Code  
-**Status:** ✅ Completed. The status-line script, with color-coded context warnings (secret mission), and a safe installer are built and tested with fixtures. I installed it and saw it live at the bottom of a real interactive Claude Code session (model │ folder │ branch │ ctx % │ cost), and saved the exact JSON Claude Code piped to it as a test fixture.
+**Status:** ✅ Completed
 
 ## Overview
 
 Claude Code can run a command after each turn and show its output under the prompt. It pipes the session as JSON on stdin. `statusline.js` turns that into `model │ folder │ ⎇ branch │ ctx 62% │ $0.42`, with the context percentage green below 50%, yellow below 80%, and red with a `/compact` hint above that.
 
-**The guide's goals:**
+## Summary
 
-- 📊 A working Claude Code status line showing model, context percentage, and cost in real time.
-- 📝 A Node.js status line script at ~/.claude/statusline.js, wired into settings.json.
-- 🧹 Practical habits for using /compact and /clear to manage context efficiently.
-- 💎 Secret Mission: Add color-coded context warnings with /compact and /clear advice.
+The status-line script, with color-coded context warnings (secret mission), and a safe installer are built and tested with fixtures. I installed it and saw it live at the bottom of a real interactive Claude Code session (model │ folder │ branch │ ctx % │ cost), and saved the exact JSON Claude Code piped to it as a test fixture.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,12 +38,6 @@ Claude Code, Node.js, CLI tooling, ANSI colors, Testing with fixtures
 - `demo.sh`: renders every fixture.
 - `docs/live-statusline-capture.md`: a terminal capture of the status line inside a live Claude Code session.
 - `tests/fixtures/real-session-2.1.335.json`: the real JSON Claude Code 2.1.335 sent to the script, which the verification renders again.
-
-## Steps (following the NextWork guide)
-
-1. Get Your Tools Ready
-2. Set Up Your Status Line
-3. Customize Your Status Line
 
 ## How to run
 

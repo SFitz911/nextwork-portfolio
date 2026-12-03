@@ -12,20 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Rail-Crossing Safety Sandbox](https://nextwork.ai/projects/512ec31c-f113-4a33-ac8b-0fbce928bdae) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Use Claude vision and Python to simulate rail-crossing safety decisions.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** ✅ Completed. Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep (secret mission: the commit boundary) all run. The vision step now runs on a real vision model: two dashcam stills become validated 7-field Perception objects, which feed the same planners. The model is a local open model (qwen2.5vl:3b through Ollama) standing in for Claude Haiku, and its answers are cached so replays never repeat an image request. 8 tests pass.
+**Status:** ✅ Completed
 
 ## Overview
 
 This is a small, deterministic safety simulation. Each fictional scene (late signal activation, blocked exit, low-confidence weather, and two labelled reconstructions) is replayed through a naive planner and a safety-first planner. The report shows where the naive planner ends up stopped inside the protected zone over the tracks.
 
-**The guide's goals:**
+## Summary
 
-- Five deterministic replays that let you rerun late activation, traffic blockage, low-confidence weather, and two labelled reconstruction patterns without paying for another image request.
-- A side-by-side safety report that reveals the naive planner's protected-zone stop. Its Markdown, HTML, and SVG views let you compare both scores and trajectories.
-- Secret Mission: A speed-by-deceleration sweep that shows where the planner switches between STOP and CLEAR.
+Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep (secret mission: the commit boundary) all run. The vision step now runs on a real vision model: two dashcam stills become validated 7-field Perception objects, which feed the same planners. The model is a local open model (qwen2.5vl:3b through Ollama) standing in for Claude Haiku, and its answers are cached so replays never repeat an image request. 8 tests pass.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,14 +38,6 @@ Python, Safety-case thinking, Simulation, SVG/HTML reports, pytest
 - `make_frames.py`: draws two fictional dashcam stills (gates down + lamps lit + train approaching; gates up + clear), so no real footage or licensing is involved.
 - `perceive_and_plan.py` + `docs/vision-replay.md`: cached perception → Scene → naive and safe planners, with the model's fields shown against my hand labels. The 3B model got 6 of 8 fields right: it missed the train and saw dark lamps as lit. The planner only reads typed fields, so both errors are visible.
 - `perceptions/*.json`: the saved model answers that the replay reuses. `test_vision.py` proves the contract rejects bad values, the fields map onto the planner, and the replay never calls the model.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Sandbox and Claude API
-2. Make the Naive Rule Fail
-3. Turn a Dashcam Still into Structured Perception
-4. Build the Commit-Aware Safety Planner
-5. Generate the Visual Safety Report
 
 ## How to run
 

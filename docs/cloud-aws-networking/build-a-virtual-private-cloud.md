@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Virtual Private Cloud](https://nextwork.ai/projects/7f907ac7-2473-5c15-a8be-edb36581cdba) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Let's learn the networking backbone of AWS - Amazon VPC!*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Deployed for real on AWS: VPC 10.0.0.0/16, a public subnet with auto-assigned public IPs, and an attached internet gateway. All checks passed against the live account, then everything was torn down.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 1 of the Amazon VPC series. In the console, the guide creates a VPC (10.0.0.0/16), a public subnet (10.0.0.0/24) with auto-assigned public IPs, and an internet gateway attached to the VPC. I reproduced those steps as Infrastructure as Code.
 
-**The guide's goals:**
+## Summary
 
-- ☁️ Create an Amazon VPC.
-- 🥅 Create a public subnet.
-- 🚪 Create an internet gateway.
-- Part 1: You are here!
-- Part 2: VPC Traffic Flow and Security
-- Part 3: Creating a Private Subnet
-- Part 4: Launching VPC Resources
-- Part 5: Testing VPC Connectivity
+Deployed for real on AWS: VPC 10.0.0.0/16, a public subnet with auto-assigned public IPs, and an attached internet gateway. All checks passed against the live account, then everything was torn down.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-virtual-private-cloud/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -42,12 +35,6 @@ Amazon VPC, Subnets, CIDR, Terraform, Infrastructure as Code, boto3, moto (AWS m
 - `providers.tf`: AWS provider that can target real AWS or a local moto endpoint.
 - `checks.py`: boto3 assertions (CIDRs, auto-assigned public IP, IGW attachment).
 - `local-test.sh`: one-command offline apply → check → destroy.
-
-## Steps (following the NextWork guide)
-
-1. Create a VPC
-2. Create Subnets
-3. Create an internet gateway
 
 ## How to run
 

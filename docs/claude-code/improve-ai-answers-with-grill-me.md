@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Improve AI Answers with /grill-me](https://nextwork.ai/projects/01245ecc-5a80-4387-a558-e58deb819405) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Turn vague AI prompts into precise plans using Matt Pocock's grilling skills.*
-
 **Category:** Learning › Claude Code  
-**Status:** ✅ Completed. I installed Matt Pocock's grilling skills into the Team Tasks starter repo and ran `/grill-me` on the notifications request, steering it with my answers. `/grill-with-docs` then wrote a CONTEXT.md glossary (Notification, Important Event, Recipient, Actor, Mention, Unread/Read). For the secret mission, a fresh session with no history rebuilt the model from CONTEXT.md and wrote an 8-step implementation plan in the same terms.
+**Status:** ✅ Completed
 
 ## Overview
 
 Vague requests ("notify users when important things happen") produce vague code. The grilling skills make the agent interview you first. `/grill-me` asks the frontier questions, and `/grill-with-docs` also writes the settled vocabulary into `CONTEXT.md`, so the next agent doesn't have to rediscover it.
 
-**The guide's goals:**
+## Summary
 
-- Visible grilling commands in your coding agent, ready for future projects.
-- A repo-based interview where /grill-me turns one feature request into questions you can steer.
-- A persistent project glossary in CONTEXT.md that future agent sessions can read.
-- Secret Mission: Start a blank agent session and test whether CONTEXT.md can reconstruct the notification model and produce an implementation brief.
+I installed Matt Pocock's grilling skills into the Team Tasks starter repo and ran `/grill-me` on the notifications request, steering it with my answers. `/grill-with-docs` then wrote a CONTEXT.md glossary (Notification, Important Event, Recipient, Actor, Mention, Unread/Read). For the secret mission, a fresh session with no history rebuilt the model from CONTEXT.md and wrote an 8-step implementation plan in the same terms.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,12 +36,6 @@ Claude Code, Agent skills, Requirements interviews, Domain modeling, Context eng
 - `artifacts/CONTEXT.md`: the glossary `/grill-with-docs` wrote.
 - `artifacts/IMPLEMENTATION-PLAN.md`: the plan a fresh agent wrote from CONTEXT.md alone.
 - `artifacts/skills-lock.json`: exactly which skill versions were installed.
-
-## Steps (following the NextWork guide)
-
-1. Install Matt Pocock's Skills
-2. Run Your First Grilling Session
-3. Write Docs While You Grill with /grill-with-docs
 
 ## How to run
 

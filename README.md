@@ -16,8 +16,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 | Status | Count | Meaning |
 |---|---|---|
 | ✅ Completed | 55 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 28 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 48 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| 🟡 Partially completed | 29 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 47 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -72,6 +72,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
 | Getting Started with Claude AI | 🟡 Partially completed | [nextwork-getting-started-with-claude-ai](https://github.com/SFitz911/nextwork-getting-started-with-claude-ai) | [guide](https://nextwork.ai/projects/b5924191-5f90-4064-8f5c-87f3c01b7412) | — |
+| Build a Calorie Tracker with Claude | 🟡 Partially completed | [nextwork-build-a-calorie-tracker-with-claude](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude) | [guide](https://nextwork.ai/projects/7438986a-0e1b-572c-9a0c-abaa710e5102) | — |
 | Automating Google Workspace with Claude | 📝 Documented only | [nextwork-automating-google-workspace-with-claude](https://github.com/SFitz911/nextwork-automating-google-workspace-with-claude) | [guide](https://nextwork.ai/projects/f8df67b2-1bf2-4c8b-80cf-1e87420f44ce) | — |
 | Build a Workspace Agent with Claude | 📝 Documented only | [nextwork-build-a-workspace-agent-with-claude](https://github.com/SFitz911/nextwork-build-a-workspace-agent-with-claude) | [guide](https://nextwork.ai/projects/a4408ba1-a181-4936-ab81-c217cc0b5f73) | — |
 | Automate Your Email Briefing with Claude | 📝 Documented only | [nextwork-automate-your-email-briefing-with-claude](https://github.com/SFitz911/nextwork-automate-your-email-briefing-with-claude) | [guide](https://nextwork.ai/projects/b0cc03cc-5e71-5597-b2cf-ca5be03f5b30) | — |
@@ -80,7 +81,6 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Intro to Linear Agents + Claude | 📝 Documented only | [nextwork-intro-to-linear-agents-plus-claude](https://github.com/SFitz911/nextwork-intro-to-linear-agents-plus-claude) | [guide](https://nextwork.ai/projects/a75b2459-1194-4fa5-9145-0cd7b7846f47) | — |
 | Tailor Your Resume with Claude Dispatch | 📝 Documented only | [nextwork-tailor-your-resume-with-claude-dispatch](https://github.com/SFitz911/nextwork-tailor-your-resume-with-claude-dispatch) | [guide](https://nextwork.ai/projects/2c615e46-1f09-5ad9-8b62-0765be0a0db6) | — |
 | Build a Fitness Coach with Claude | 📝 Documented only | [nextwork-build-a-fitness-coach-with-claude](https://github.com/SFitz911/nextwork-build-a-fitness-coach-with-claude) | [guide](https://nextwork.ai/projects/caca1bc1-1f0e-5c1e-b565-4016a028d8ce) | — |
-| Build a Calorie Tracker with Claude | 📝 Documented only | [nextwork-build-a-calorie-tracker-with-claude](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude) | [guide](https://nextwork.ai/projects/7438986a-0e1b-572c-9a0c-abaa710e5102) | — |
 
 <a id="ai-solutions-engineering"></a>
 ### AI Solutions Engineering

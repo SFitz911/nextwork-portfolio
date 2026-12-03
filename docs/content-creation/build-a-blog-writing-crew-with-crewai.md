@@ -12,22 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Blog Writing Crew with CrewAI](https://nextwork.ai/projects/99b558af-381c-5c9e-afef-a2d5e19992c0) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a multi-agent AI system with CrewAI to write blog posts.*
-
 **Category:** Learning › Content Creation  
-**Status:** ✅ Completed. A 4-agent CrewAI crew (Researcher → Writer → Editor → Social Media Manager, secret mission) ran end to end on a local model and wrote `output/blog_post.md` and `output/social_posts.md`.
+**Status:** ✅ Completed
 
 ## Overview
 
 This is CrewAI's YAML-first project layout. The agents (role, goal, backstory) live in `agents.yaml`, the chained tasks in `tasks.yaml`, and `crew.py` wires them into a sequential process. The model is a small local one through Ollama, so it runs for free. Point `MODEL` at a hosted model for better writing.
 
-**The guide's goals:**
+## Summary
 
-- 🤖 A CrewAI project scaffolded with the CLI, complete with YAML configuration files for agents and tasks.
-- 🔬 Three specialized AI agents (Researcher, Writer, Editor) each with their own role, goal, and backstory defined in agents.yaml.
-- 🔗 Three chained tasks wired together in a sequential workflow using crew.py.
-- 📝 A generated markdown blog post saved to output/blog_post.md, created entirely by your AI crew.
-- 💎 Secret Mission: Add a fourth Social Media Manager agent that creates Twitter/X thread and LinkedIn post summaries from the blog post.
+A 4-agent CrewAI crew (Researcher → Writer → Editor → Social Media Manager, secret mission) ran end to end on a local model and wrote `output/blog_post.md` and `output/social_posts.md`.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,15 +35,6 @@ CrewAI, Multi-agent systems, YAML configuration, Ollama, Python
 - `src/blog_crew/config/tasks.yaml`: 4 sequential tasks, two of which write output files.
 - `src/blog_crew/crew.py` and `main.py`: the crew wiring and entry point.
 - `output/blog_post.md`, `output/social_posts.md`: what the crew produced in the verification run (unedited).
-
-## Steps (following the NextWork guide)
-
-1. Set Up Your Environment
-2. Create Your CrewAI Project
-3. Define Your Agents
-4. Define Your Tasks
-5. Wire Up the Crew in Python
-6. Run Your Blog Writing Crew
 
 ## How to run
 

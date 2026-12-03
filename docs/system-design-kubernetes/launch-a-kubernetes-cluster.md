@@ -12,24 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Launch a Kubernetes Cluster](https://nextwork.ai/projects/aa8525df-82a0-5697-8721-a03b2db2c635) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Here's your beginner friendly intro to Kubernetes and AWS EKS!*
-
 **Category:** Learning › System Design & Kubernetes  
-**Status:** ✅ Completed. I launched a real Amazon EKS cluster (eksctl, Kubernetes 1.37) with a 3-node managed node group (t3.small) and no NAT Gateway. For the secret mission I terminated a worker EC2 instance: the node group's Auto Scaling group added a replacement node within about 2 minutes and the app went back to 3/3 replicas. The cluster, node group and CloudFormation stacks were deleted right after.
+**Status:** ✅ Completed
 
 ## Overview
 
 This is the first project of the Kubernetes x AWS series. The guide launches an EKS cluster with `eksctl` from an EC2 instance, watches CloudFormation build it, and grants console access through an IAM access entry. Here I mirrored the cluster shape (3 worker nodes) locally with kind, proved workloads survive a node failure, and kept the exact eksctl config for EKS.
 
-**The guide's goals:**
+## Summary
 
-- 🌠 Launch and connect to an EC2 instance.
-- ✨ Create your very own Kubernetes cluster.
-- ☁️ Monitor cluster creation with CloudFormation.
-- 🔑 Access your cluster using an IAM access entry.
-- 💎 (Secret Mission) Test the resilience of your Kubernetes cluster.
-- Part 1: You are here!
-- Part 2: Set Up Kubernetes Deployment
+I launched a real Amazon EKS cluster (eksctl, Kubernetes 1.37) with a 3-node managed node group (t3.small) and no NAT Gateway. For the secret mission I terminated a worker EC2 instance: the node group's Auto Scaling group added a replacement node within about 2 minutes and the app went back to 3/3 replicas. The cluster, node group and CloudFormation stacks were deleted right after.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-launch-a-kubernetes-cluster/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,14 +34,6 @@ Kubernetes, Amazon EKS, eksctl, kind, kubectl, Node groups, CloudFormation (conc
 - `eksctl-cluster.yaml`: a declarative version of the guide's `eksctl create cluster` command (3 × t3.micro managed node group, Kubernetes 1.33).
 - `kind-cluster.yaml` and `ensure-cluster.sh`: a local 1 control-plane + 3 worker cluster named `nextwork-eks-cluster`.
 - `resilience-test.sh`: the secret mission adapted for local use. It spreads a deployment across the workers, stops one node, and confirms Kubernetes reschedules the pods and the replica count recovers. (On EKS, the Auto Scaling group would replace the node itself.)
-
-## Steps (following the NextWork guide)
-
-1. Launch and connect to an EC2 instance
-2. Launch an EKS cluster (and get an error)
-3. Launch an EKS cluster (for real this time)
-4. Track how AWS creates your EKS cluster
-5. Access EKS from the Management Console
 
 ## How to run
 

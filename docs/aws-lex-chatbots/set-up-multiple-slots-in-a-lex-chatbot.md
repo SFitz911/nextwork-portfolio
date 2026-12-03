@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Set Up Multiple Slots in a Lex Chatbot](https://nextwork.ai/projects/13cfd692-9802-5c98-ada7-92fde8b30a99) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Get your chatbot to transfer money between accounts!*
-
 **Category:** Learning › AWS Chatbots (Amazon Lex)  
-**Status:** ✅ Completed. On real Lex V2 + Lambda, TransferFunds collected 3 slots (source account, target account and amount), asked the confirmation prompt, and completed the transfer on "yes" or answered "The transfer has been cancelled" on "no". Context carry-over (FollowupCheckBalance reusing the verified date of birth) also worked. Deleted afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 The final build part: BankerBot moves money. `TransferFunds` collects three slots (two reuse the `accountType` slot type, one is `AMAZON.Number`), asks the user to confirm before acting, handles 'no', and the Lambda rejects transfers between the same account.
 
-**The guide's goals:**
+## Summary
 
-- 💬 Define intents
-- 🔀 Provide variations in your bot's responses
-- 🌟 Set up a custom slot type
-- 🤝 Connect your chatbot with AWS Lambda
-- 🚁 Set up context carryover between intents
-- Part 1: Build a Chatbot with Amazon Lex
-- Part 2: Add Custom Slots to a Lex Chatbot
-- Part 3: Connect Amazon Lex with Lambda
+On real Lex V2 + Lambda, TransferFunds collected 3 slots (source account, target account and amount), asked the confirmation prompt, and completed the transfer on "yes" or answered "The transfer has been cancelled" on "no". Context carry-over (FollowupCheckBalance reusing the verified date of birth) also worked. Deleted afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-multiple-slots-in-a-lex-chatbot/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,14 +34,6 @@ Amazon Lex V2, Conversational AI, Intents & utterances, NLU, Python, pytest, Ter
 - `bot/bankerbot.json`: TransferFunds (utterances with all three slots inline, prompts, confirmation and declination responses).
 - `lambda/lambda_function.py`: `transfer_funds` with a same-account validation.
 - `tests/test_part5.py`: step-by-step elicitation, the all-in-one utterance, decline, and the validation failure.
-
-## Steps (following the NextWork guide)
-
-1. Set up a new Lex chatbot
-2. Create the new TransferFunds intent
-3. Cool features in Amazon Lex
-4. Deploy your bot in seconds
-5. Delete Your Resources!
 
 ## How to run
 

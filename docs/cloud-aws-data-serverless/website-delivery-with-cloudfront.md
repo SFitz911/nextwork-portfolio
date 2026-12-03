@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Website Delivery with CloudFront](https://nextwork.ai/projects/c1513937-a6bf-53e9-9512-a7d466c0e79c) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Learn why Content Delivery Networks (CDNs) exist with Amazon CloudFront!*
-
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** 🟡 Partially completed. The S3 side ran on real AWS (private bucket, public-access block, the 4 site files, and the CloudFront Origin Access Control). AWS refused to create the CloudFront distribution itself: "Your account must be verified before you can add new CloudFront resources." New accounts have to open an AWS Support case first. Everything that was created has been torn down.
+**Status:** 🟡 Partial
 
 ## Overview
 
 Part 1 of the three-tier series is the presentation tier. The website files live in an S3 bucket that stays **private**. CloudFront, AWS's CDN, caches them at edge locations around the world and is the only thing allowed to read the bucket, through Origin Access Control (OAC) and a bucket policy scoped to the distribution's ARN.
 
-**The guide's goals:**
+## Summary
 
-- 🪣 Create a storage space in S3 for your website's files.
-- 🌐 Set up CloudFront to distribute your website globally.
-- 🔑 Manage permissions for both S3 and CloudFront.
-- 💎 Compare different methods for hosting your website and analyze their performance.
-- PART TWO (Logic Tier): APIs with Lambda + API Gateway
-- PART THREE (Data Tier): Fetch Data with AWS Lambda
-- PART FOUR (putting all three layers together): Build a Three-Tier Web App
-- Part 1: You are here!
+The S3 side ran on real AWS (private bucket, public-access block, the 4 site files, and the CloudFront Origin Access Control). AWS refused to create the CloudFront distribution itself: "Your account must be verified before you can add new CloudFront resources." New accounts have to open an AWS Support case first. Everything that was created has been torn down.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-website-delivery-with-cloudfront/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,15 +34,6 @@ AWS, Serverless, Terraform, Infrastructure as Code, moto (AWS mock), Amazon S3, 
 - `site/`: the static website (HTML, CSS, JS).
 - `main.tf`: S3 bucket with public access blocked, object uploads with content types, an OAC, a CloudFront distribution (HTTPS redirect, default root object), and a bucket policy limited to the distribution.
 - `perf_compare.py`: secret mission. It benchmarks a slow 'origin' against a caching 'edge' and shows `X-Cache: Hit/Miss` behavior.
-
-## Steps (following the NextWork guide)
-
-1. Set Up an S3 Bucket
-2. Upload Website Files
-3. Set Up a CloudFront Distribution
-4. Verify your CloudFront Distribution
-5. Update your CloudFront settings
-6. Update your S3 bucket's settings
 
 ## How to run
 

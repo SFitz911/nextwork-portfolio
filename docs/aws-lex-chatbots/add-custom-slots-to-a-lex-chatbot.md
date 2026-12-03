@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Add Custom Slots to a Lex Chatbot](https://nextwork.ai/projects/9b23ef35-9a36-5a21-9a3c-cfa3d61a0e2b) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Let's upgrade your chatbot and help users check their account balance!*
-
 **Category:** Learning › AWS Chatbots (Amazon Lex)  
-**Status:** ✅ Completed. Built BankerBot on real Amazon Lex V2 with the custom `accountType` slot type (Checking, Savings and Credit, with synonyms) and the CheckBalance intent, which asks for `dateOfBirth` (AMAZON.Date) and `accountType`. Real conversations filled both slots, resolved "visa" to Credit from the utterance itself, parsed "April 21 1990" as a date, and reached FallbackIntent for off-topic input. Deleted afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 2 teaches BankerBot to check balances. A **custom slot type** `accountType` (Checking, Savings, Credit, plus synonyms like 'visa') and a built-in `AMAZON.Date` slot for the date of birth feed a new `CheckBalance` intent. Sample utterances can carry slots inline (`Balance in {accountType}`). For the secret mission, the bot handles errors with retry prompts and a failure response.
 
-**The guide's goals:**
+## Summary
 
-- 💬 Set up a basic intent (WelcomeIntent)
-- 📋 Create lists of utterances
-- ❌ Handle failures with FallbackIntent
-- 🔀 Define a MessageGroup to send variations in your bot's responses
-- 🧪 Build and test your bot using text and speech
-- Get the user's details i.e. birthday and account type.
-- Find the user's account balance figure using those details.
-- Return the account balance figure to the user.
+Built BankerBot on real Amazon Lex V2 with the custom `accountType` slot type (Checking, Savings and Credit, with synonyms) and the CheckBalance intent, which asks for `dateOfBirth` (AMAZON.Date) and `accountType`. Real conversations filled both slots, resolved "visa" to Credit from the utterance itself, parsed "April 21 1990" as a date, and reached FallbackIntent for off-topic input. Deleted afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-add-custom-slots-to-a-lex-chatbot/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,12 +33,6 @@ Amazon Lex V2, Conversational AI, Intents & utterances, NLU, Python, pytest, Ter
 
 - `bot/bankerbot.json`: adds the `accountType` slot type (TopResolution with synonyms) and CheckBalance (utterances, prompts, retries, failure response).
 - `tests/test_part2.py`: elicitation order, inline slot plus synonym resolution, and retry then failure.
-
-## Steps (following the NextWork guide)
-
-1. Set up a new Lex chatbot
-2. Create a custom slot for account types
-3. Create the CheckBalance intent
 
 ## How to run
 

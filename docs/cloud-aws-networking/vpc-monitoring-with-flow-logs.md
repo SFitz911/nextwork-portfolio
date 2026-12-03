@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [VPC Monitoring with Flow Logs](https://nextwork.ai/projects/6954a600-a89e-56b0-886b-7054da118a3b) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Who knew VPCs could write diaries too?! Introducing Flow Logs.*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Deployed peered VPCs plus a VPC flow log to CloudWatch Logs on real AWS, generated peer pings, and ran my analyzer on real flow records. 12/12 checks passed, and over 349 records it found 3 accepted ICMP flows from the peer VPC and 217 rejected internet probes. Everything was torn down afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 This turns on VPC Flow Logs, the VPC's 'diary' of accepted and rejected connections, and analyzes them. The guide creates a CloudWatch log group, an IAM role the flow-logs service can assume, and a flow log on VPC 1. Then it generates traffic over the peering link and queries the logs with Logs Insights.
 
-**The guide's goals:**
+## Summary
 
-- ☁️ An Amazon VPC (super cool!)
-- 💻 EC2 instances in your public and private subnets (huuuuuuuge!)
-- 🧪 Connectivity tests to validate your VPC set up (let's GO!)
-- 🌉 Peering connections to bridge two VPCs together (that's 200 IQ!)
-- 📊 Checking the source of traffic coming into your VPC,
-- 📊 Analysing how much data is being transferred in your network, and
-- 📊 Identifying traffic that's been blocked by your security settings.
-- Let resources in our network talk to each other + resources outside our VPC
+Deployed peered VPCs plus a VPC flow log to CloudWatch Logs on real AWS, generated peer pings, and ran my analyzer on real flow records. 12/12 checks passed, and over 349 records it found 3 accepted ICMP flows from the peer VPC and 217 rejected internet probes. Everything was torn down afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-vpc-monitoring-with-flow-logs/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,16 +34,6 @@ Amazon VPC, Subnets, CIDR, Terraform, Infrastructure as Code, boto3, moto (AWS m
 - `main.tf`: the peering setup, plus a CloudWatch log group, an IAM role with a trust policy for `vpc-flow-logs.amazonaws.com`, an inline policy scoped to that one log group, and `aws_flow_log` (ALL traffic).
 - `analyze_flow_logs.py`: parses v2 flow-log records and reports top talkers, rejected traffic by port, and accepted ICMP from the peer VPC (the Logs Insights questions from the guide).
 - `sample-flow-logs.txt`: realistic sample records (documentation IP ranges) for testing the analyzer.
-
-## Steps (following the NextWork guide)
-
-1. Set up your VPCs in Minutes
-2. Launch EC2 Instances
-3. Set Up Flow Logs
-4. Set Up A Flow Log IAM Policy and Role
-5. Test VPC Peering
-6. Create a Peering Connection and Configure Route Tables
-7. Analyze Flow Logs
 
 ## How to run
 

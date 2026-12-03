@@ -13,10 +13,8 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Set Up An AWS Account](https://nextwork.ai/projects/90e42921-e1f4-5c44-8a1f-394b21d79093) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Set up your AWS account so you're ready to build cloud projects.*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Created a real, dedicated AWS learning account on the Basic (free) support plan with Free Tier usage alerts on. It has an admin IAM user for daily work (not root) and a $50/month budget with email alerts at $5, $20 and $40 actual spend plus a $50 forecast. Root MFA (the secret mission) is left for the account owner to turn on with their own device.
+**Status:** ✅ Completed
 
 **Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/90e42921-e1f4-5c44-8a1f-394b21d79093)
 
@@ -24,12 +22,11 @@
 
 This is the first step for every AWS project: get an account and make sure it can never surprise you with a bill. Everything that can be automated (budgets with email alerts, an IAM admin user so root can be locked away, a strong password policy) is Terraform. The human-only steps are in a checklist.
 
-**The guide's goals:**
+## Summary
 
-- ☁️ A fully activated AWS account with root user credentials.
-- 💰 Billing alerts configured so you never get a surprise charge.
-- 🆓 An understanding of the AWS Free Tier.
-- 💎 Secret Mission: Add multi-factor authentication to secure your root account like a cloud professional.
+Created a real, dedicated AWS learning account on the Basic (free) support plan with Free Tier usage alerts on. It has an admin IAM user for daily work (not root) and a $50/month budget with email alerts at $5, $20 and $40 actual spend plus a $50 forecast. Root MFA (the secret mission) is left for the account owner to turn on with their own device.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-an-aws-account/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,13 +38,6 @@ AWS account setup, AWS Budgets, Billing alerts, AWS Free Tier, IAM, MFA, Terrafo
 - `ACCOUNT-CHECKLIST.md`: sign-up, support plan, root MFA (secret mission), billing preferences, Free Tier notes.
 - `create_budgets.py`: the same two budgets via boto3. On the mock, Terraform skips the budget resources because moto's Budgets API lacks calls the provider needs, and this script creates them instead.
 - `checks.py`: verifies the budgets, admin user, and password policy on the mock. The email-alert notification blocks are covered only by `terraform validate`.
-
-## Steps (following the NextWork guide)
-
-1. Create Your AWS Account
-2. Set Up Billing
-3. Complete Sign-Up
-4. Enable Free Tier Alerts
 
 ## How to run
 

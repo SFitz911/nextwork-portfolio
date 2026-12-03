@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Git Branching and Rebasing](https://nextwork.ai/projects/91663bbf-e290-4b23-a79a-b5ecb09d033a) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Master merge conflicts, rebasing, and interactive rebase in Git.*
-
 **Category:** Learning › Git & GitHub  
-**Status:** ✅ Completed. Merge conflict, rebase, interactive-rebase squash, and stash all ran. The full output is in docs/verification.txt.
+**Status:** ✅ Completed
 
 ## Overview
 
 I practised intermediate Git skills: resolving a merge conflict by choosing how to combine the changes, rebasing a feature branch so history stays linear, and squashing sloppy commits into one. The editor step of `rebase -i` is scripted with `GIT_SEQUENCE_EDITOR`, so it runs unattended.
 
-**The guide's goals:**
+## Summary
 
-- A resolved merge conflict where you manually chose how to combine competing changes to the same file.
-- A feature branch rebased onto main, giving you a straight-line history with no merge commits.
-- A cleaned-up commit log where multiple sloppy commits are squashed into one polished entry using interactive rebase.
-- Secret Mission: Use git stash to save and restore work-in-progress changes mid-workflow.
+Merge conflict, rebase, interactive-rebase squash, and stash all ran. The full output is in docs/verification.txt.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-git-branching-and-rebasing/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -37,12 +34,6 @@ Git, Merge conflicts, git rebase, Interactive rebase, git stash
 - `practice.sh`: the full session, with checks that the rebased branch has no merge commits.
 - Interactive rebase squashes `wip`, `fix typo`, and `more fixes` into **Add rebasing notes**.
 - Secret mission: stash work in progress, fix main, then `stash pop` back on the feature branch.
-
-## Steps (following the NextWork guide)
-
-1. Set Up Your Repository
-2. Create and Resolve a Merge Conflict
-3. Rebase a Feature Branch onto Main
 
 ## How to run
 

@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Launching VPC Resources](https://nextwork.ai/projects/8f49d756-9e51-58c0-856a-e71e54f064ab) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Ready... Set... Launch!*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Deployed for real on AWS: public and private EC2 instances (Amazon Linux 2023, t2.micro) in their subnets. 15/15 checks passed, I SSHed into the public server and reached the internet from it, then everything was torn down.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 4 of the VPC series puts servers into the network: a public EC2 instance and a private one. The private instance's security group only accepts SSH from the public instance's security group. The guide's 'launch your VPC in minutes' step (the VPC wizard) is exactly what this Terraform does in one `apply`.
 
-**The guide's goals:**
+## Summary
 
-- ☁️ An Amazon VPC (amazing!)
-- 🥅 A public subnet (woohoo!)
-- 🚪 An internet gateway (hot damn!)
-- 🚏 A route table (so good!)
-- 👮‍♀️ A security group (say whaaat!)
-- 📋 A Network ACL, aka Network Access Control List (super cool!)
-- 🚷 Create a private subnet (no way!)
-- 🚧 Create a private route table (you superstar!)
+Deployed for real on AWS: public and private EC2 instances (Amazon Linux 2023, t2.micro) in their subnets. 15/15 checks passed, I SSHed into the public server and reached the internet from it, then everything was torn down.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-launching-vpc-resources/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,13 +33,6 @@ Amazon VPC, Subnets, CIDR, Terraform, Infrastructure as Code, boto3, moto (AWS m
 
 - `main.tf`: the full VPC, plus public and private `aws_instance` resources, a private SG that references the public SG, and an SSH rule.
 - `checks.py`: confirms instance placement, that the private instance has no public IP, and that SG-to-SG SSH works as intended.
-
-## Steps (following the NextWork guide)
-
-1. Set up your VPC basics
-2. Launch a Public EC2 Instance
-3. Launch a Private EC2 Instance
-4. Launch your VPC setup in minutes
 
 ## How to run
 

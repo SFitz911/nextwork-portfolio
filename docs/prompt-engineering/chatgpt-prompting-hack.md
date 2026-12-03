@@ -12,20 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [ChatGPT Prompting Hack](https://nextwork.ai/projects/5af15a1f-39bc-4e78-a881-bd5576183eeb) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Master prompt engineering to get better ChatGPT results every time.*
-
 **Category:** Learning › Prompt Engineering  
-**Status:** ✅ Completed. The GOCB framework template, a before/after comparison, and the meta-prompting template all ran on a local model (outputs saved). For the secret mission, the meta-prompt is now a hotkey: typing `;meta` anywhere expands it into the full template, and `;final` expands the follow-up. I tested it live with the real espanso text expander typing into a terminal, and built a macOS Text Replacements file from the same source.
+**Status:** ✅ Completed
 
 ## Overview
 
 Two habits for better results: **structure** every prompt as Goal, Context, Output, and Boundaries, and **meta-prompt**, where you give a rough idea and let the model ask clarifying questions, then rewrite your prompt. Each technique is shown as a before/after pair.
 
-**The guide's goals:**
+## Summary
 
-- A structured prompting framework (Goal, Context, Output, and Boundaries) that tells ChatGPT exactly what to do, what to know, what to produce, and what to avoid.
-- A meta-prompting technique where you give ChatGPT a rough idea and it asks clarifying questions, then rewrites your prompt for you.
-- Secret Mission: Turn your meta-prompting template into a macOS keyboard shortcut so you can trigger it instantly from any text field.
+The GOCB framework template, a before/after comparison, and the meta-prompting template all ran on a local model (outputs saved). For the secret mission, the meta-prompt is now a hotkey: typing `;meta` anywhere expands it into the full template, and `;final` expands the follow-up. I tested it live with the real espanso text expander typing into a terminal, and built a macOS Text Replacements file from the same source.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-chatgpt-prompting-hack/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,11 +39,6 @@ Prompt engineering, GOCB framework, Meta-prompting, Ollama
 - `hotkey/espanso/match/meta-prompt.yml`: the `;meta` and `;final` expansions for espanso (cross-platform: macOS, Linux, Windows).
 - `hotkey/make_macos_plist.py` → `hotkey/macos/Text Substitutions.plist`: the same expansions in macOS's native Text Replacements format (drag it into System Settings → Keyboard → Text Replacements).
 - `hotkey/live_test.sh` + `hotkey/docs/hotkey-live-test.txt`: a live test. On a private X display, the real espanso daemon runs with these matches, xdotool types `;meta` and `;final` into a terminal, and the terminal receives the expanded templates.
-
-## Steps (following the NextWork guide)
-
-1. Structure Your Prompt
-2. Let ChatGPT Write Your Prompts
 
 ## How to run
 

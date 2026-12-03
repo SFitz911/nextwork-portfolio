@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Private DICOM Explorer](https://nextwork.ai/projects/4b262351-63f1-453e-afbf-985f9ba383b2) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a local DICOM viewer with MPR, 3D views, and a privacy-aware audit.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. The local DICOM explorer is built on the guide's pinned stack: Vite 8.3.5, Cornerstone3D 5.15.2, dicom-parser 1.8.21 and the guide's `src/main.js`. It was browser-tested on a folder handed to the page through the folder input. A 64-slice series fills the axial, sagittal, coronal and experimental 3D panels. Window/level, the millimetre ruler (90.9 mm reading), 3D rotation and preset switching all work. The geometry panel shows only modality, slice count, matrix, spacing and thickness, and the only host requested is localhost. A separate scrubbed copy passes the guide's count-only audit, and it loads too. Secret mission: the real Claude Code CLI denied a Read of the protected folder under the guide's `.claude/settings.json`, while the browser still rendered that series. Claude Code didn't write the app (local models can't drive that build), and there's no Mac/Safari or real scan.
+**Status:** 🟡 Partial
 
 ## Overview
 
 Medical scans carry identifiers in their headers. This viewer opens a scan folder only through the browser's own file picker, so nothing is uploaded. The coding agent is fenced off from the scan folders by permission rules. It renders three anatomical planes plus a rotatable 3D volume, and shows geometry without identifying fields.
 
-**The guide's goals:**
+## Summary
 
-- A private local viewer where a browser-selected DICOM folder fills axial, sagittal, coronal, plus experimental 3D panels.
-- Practical inspection controls for scrolling slices, adjusting window and level, measuring distance, rotating the 3D view, plus switching rendering presets.
-- A privacy-aware audit that checks a separate best-effort header-scrubbed copy without printing the identifier values it compares.
-- Secret Mission: Prove that Claude Code cannot read the protected scan folders while Safari still displays the same local series.
+The local DICOM explorer is built on the guide's pinned stack: Vite 8.3.5, Cornerstone3D 5.15.2, dicom-parser 1.8.21 and the guide's `src/main.js`. It was browser-tested on a folder handed to the page through the folder input. A 64-slice series fills the axial, sagittal, coronal and experimental 3D panels. Window/level, the millimetre ruler (90.9 mm reading), 3D rotation and preset switching all work. The geometry panel shows only modality, slice count, matrix, spacing and thickness, and the only host requested is localhost. A separate scrubbed copy passes the guide's count-only audit, and it loads too. Secret mission: the real Claude Code CLI denied a Read of the protected folder under the guide's `.claude/settings.json`, while the browser still rendered that series. Claude Code didn't write the app (local models can't drive that build), and there's no Mac/Safari or real scan.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-private-dicom-explorer/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,14 +38,6 @@ Cornerstone3D, DICOM, Vite, Browser File API, Privacy engineering, pydicom / dei
 - `tools/browser_check.mjs` (headless Chrome standing in for Safari): picks the folder through the input and checks the load status, stats, enabled controls, window/level drag, ruler (`90.9 mm`), 3D rotation, and a preset switch to CT-MIP. It confirms no page errors and no non-local hosts, and prints counts only. Screenshots: `docs/viewer-loaded.png`, `docs/window-level.png`, `docs/ruler.png`, `docs/volume-3d-rotated-ct-mip.png`.
 - Scrubbed copy: `deid 0.4.13` + `pydicom 3.0.2` and the guide's `tools/audit_deid.py`. The default recipe stripped the UIDs and kept InstitutionName, so the audit counted 0 cleaned files and failed closed. A small explicit recipe (`tools/deid.dicom`) gives 64/64 checked, 0 reusing original identifiers, and 64 flagged `PatientIdentityRemoved=YES` (`docs/audit-deid*.txt`, `docs/deid-findings.md`, `docs/scrubbed-copy-loaded.png`).
 - Secret mission (`docs/secret-mission-claude-code.md`): the real Claude Code 2.1.335 CLI ran in the project with the guide's settings and a scripted stand-in model (`tools/mock_model.py`) that does nothing except request `Read(~/Documents/Private-DICOM/IM0001.dcm)`. Claude Code refused: "File is in a directory that is denied by your permission settings", even with Read pre-allowed. In a control run, the same scripted read of `index.html` was allowed. The browser loaded that same protected series (`docs/viewer-loaded.png`).
-
-## Steps (following the NextWork guide)
-
-1. Set Up a Privacy-First Workspace
-2. Render the First Local Slice
-3. Build MPR and Experimental 3D
-4. Add Inspection Tools and Safe Statistics
-5. Create and Audit a Scrubbed Copy
 
 ## How to run
 

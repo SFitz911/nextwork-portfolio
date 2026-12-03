@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Fetch Data with AWS Lambda](https://nextwork.ai/projects/465096ce-f136-53fb-8a99-ebab7c406cd9) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Learn how to retrieve DynamoDB table data using AWS Lambda function!*
-
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** ✅ Completed. Deployed the RetrieveUserData Lambda (Node.js 20) with a GetItem-only IAM policy and the UserData table on real AWS. `aws lambda invoke` returned the user for userId 1 and null for an unknown user. Everything was torn down, including the CloudWatch log group Lambda creates on its own.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 3 of the three-tier series is the data tier. A DynamoDB `UserData` table holds profiles, and a Node.js Lambda fetches a user by `userId`. You test it with a test event, then secure it. The guide's secret mission replaces the broad `AmazonDynamoDBReadOnlyAccess` with an inline policy allowing only `GetItem` on this one table.
 
-**The guide's goals:**
+## Summary
 
-- 🗄️ Create a database table to store user data.
-- 🐑 Create a serverless function to retrieve user data.
-- 📝 Write tests to validate if your function can fetch data from DynamoDB.
-- 🔑 Secure your serverless function with proper permissions.
-- 💎 Secure your database with an inline policy
-- PART ONE (Presentation Tier): Website Delivery with CloudFront
-- PART TWO (Logic Tier): APIs with Lambda + API Gateway
-- PART FOUR (putting all three layers together): Build a Three-Tier Web App
+Deployed the RetrieveUserData Lambda (Node.js 20) with a GetItem-only IAM policy and the UserData table on real AWS. `aws lambda invoke` returned the user for userId 1 and null for an unknown user. Everything was torn down, including the CloudWatch log group Lambda creates on its own.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-fetch-data-with-aws-lambda/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,16 +34,6 @@ AWS, Serverless, Terraform, Infrastructure as Code, moto (AWS mock), AWS Lambda,
 - `lambda/index.mjs`: the handler (SDK v3 `GetCommand`), with logging as in the guide.
 - `lambda/test.mjs`: the guide's test event `{"userId": "1"}` plus a missing-user case.
 - `main.tf`: the UserData table, a Lambda zipped by `archive_file`, an execution role, and the inline `UserDataGetItemOnly` policy.
-
-## Steps (following the NextWork guide)
-
-1. Set up DynamoDB
-2. Add a Table Item
-3. Create the Lambda Function
-4. Implement the Lambda Function Logic
-5. Write a Lambda Function Test
-6. Grant DynamoDB Access to Lambda
-7. Re-test Your Lambda Function
 
 ## How to run
 

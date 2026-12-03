@@ -12,24 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Triage Incidents with LangGraph](https://nextwork.ai/projects/99102f24-d8e5-4201-add1-8b6e97e75030) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a durable multi-agent CLI that triages incidents with team approvals.*
-
 **Category:** Learning › AI Solutions Engineering  
-**Status:** ✅ Completed. A LangGraph CLI routes INC-2041 to logs, deploys, and metrics specialists in parallel. In the live run, each specialist is a real model (local Ollama standing in for Gemini) and their completion order varies before the findings merge. A simulated crash resumes with only the failed specialist rerunning (SQLite checkpoints), and each owning team's approval gate pauses the flow until they decide. Then the runbook is published. The secret-mission status page shows every saved incident's findings, decisions, who it's waiting on, and the runbook, straight from the checkpoint and without advancing anything.
+**Status:** ✅ Completed
 
 ## Overview
 
 An alert fans out to three specialist agents at once using `Send`. Every step is checkpointed to SQLite, so if one specialist crashes, `resume` reruns only that one and keeps the others' findings. Each proposed fix belongs to a team, and the graph pauses at that team's `interrupt()` gate until it approves or rejects. When both teams have decided, a runbook is written.
 
-**The guide's goals:**
+## Summary
 
-- A parallel specialist triage flow that routes INC-2041 to logs, deploys, and metrics investigators. You can watch their completion order vary before their typed findings merge into one diagnosis.
-- A crash-safe recovery workflow that keeps completed logs and deploys findings. You can restart the CLI and see only the failed metrics investigation run again.
-- A team-owned approval process that remains paused until each service owner decides. The published runbooks/inc-001.md runbook contains approved actions plus a complete decision audit log.
-- Secret Mission: Finish a live web status page in Cloud Shell Web Preview that shows saved findings, team decisions, pending approvals, and the runbook without resuming the workflow.
-- A Google Cloud account with billing enabled for usage-based model requests.
-- Access to Google Cloud Shell , which includes Git, Python, pip, and the Google Cloud CLI.
-- Basic familiarity with Python and LangGraph .
+A LangGraph CLI routes INC-2041 to logs, deploys, and metrics specialists in parallel. In the live run, each specialist is a real model (local Ollama standing in for Gemini) and their completion order varies before the findings merge. A simulated crash resumes with only the failed specialist rerunning (SQLite checkpoints), and each owning team's approval gate pauses the flow until they decide. Then the runbook is published. The secret-mission status page shows every saved incident's findings, decisions, who it's waiting on, and the runbook, straight from the checkpoint and without advancing anything.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-triage-incidents-with-langgraph/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -44,14 +38,6 @@ LangGraph, Multi-agent orchestration, Checkpointing (SQLite), Human-in-the-loop,
 - `SPECIALIST_MODEL=qwen2.5:3b`: each specialist sends its evidence to a local model, which writes the summary and suspect as JSON. If the model fails, it falls back to the rule-based finding, and every finding records which one produced it.
 - `status_page.py` (secret mission): a live, read-only web page (`http://127.0.0.1:8765/`, refreshes every 5 s) for every incident in the checkpoint DB. It uses `get_state` only, refuses POST, and the tests prove that rendering writes nothing to the checkpoint.
 - `docs/llm-run.txt` and `docs/status-page.html`: a captured live run with model-written findings and the status page snapshot taken while waiting on both teams.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Starter Repo
-2. Build Specialist Agents
-3. Route Alerts in Parallel
-4. Resume a Crashed Specialist
-5. Gate Fixes by Team
 
 ## How to run
 

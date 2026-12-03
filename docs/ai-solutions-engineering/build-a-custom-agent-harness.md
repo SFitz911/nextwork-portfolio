@@ -12,24 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Custom Agent Harness](https://nextwork.ai/projects/fbd360ae-3944-42e5-8cc2-2a8a8d6a55b8) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a TypeScript agent harness with tools, approvals, and OpenRouter.*
-
 **Category:** Learning › AI Solutions Engineering  
-**Status:** ✅ Completed. The full TypeScript harness is built: contracts, an OpenAI-compatible model adapter, the agent loop, read-only workspace tools, approval-gated write/edit/delete/command tools, a terminal UI, and the persistent session store (secret mission). 6 deterministic tests pass, and a live demo runs against a real model (local Ollama through the same OpenAI-compatible adapter the guide points at OpenRouter).
+**Status:** ✅ Completed
 
 ## Overview
 
 An agent is a loop: the model sees the conversation and the tool definitions, asks for tool calls, the harness runs them and feeds the results back, and this repeats until the model answers without tools. The harness, not the model, decides what's safe. Read-only tools run freely. Anything that changes the workspace (write, edit, delete, run a command) waits for a y/N approval, can't escape the workspace folder, and can't touch `.git`.
 
-**The guide's goals:**
+## Summary
 
-- 🔁 Complete agent loop: Run a coding task through repeated model turns until the agent returns a final answer.
-- 🐾 Transparent message trail: Watch each user request, model response, tool call, and tool result appear in order.
-- 🔐 Approval-gated execution: Approve consequential tool calls before the agent edits and verifies files inside a protected workspace directory.
-- 💎 Secret Mission: Add a persistent session store that recalls information after the TUI restarts.
-- Git installed for cloning the starter project.
-- Node.js installed for running the TypeScript CLI.
-- A code editor for working with the project files.
+The full TypeScript harness is built: contracts, an OpenAI-compatible model adapter, the agent loop, read-only workspace tools, approval-gated write/edit/delete/command tools, a terminal UI, and the persistent session store (secret mission). 6 deterministic tests pass, and a live demo runs against a real model (local Ollama through the same OpenAI-compatible adapter the guide points at OpenRouter).
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-custom-agent-harness/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -45,14 +39,6 @@ TypeScript, Agent loop, Tool calling, Human-in-the-loop approvals, OpenAI-compat
 - `src/cli.ts`: the terminal UI.
 - `tests/harness.test.ts`: 6 tests.
 - `scripts/live-demo.ts`: fixes a bug with a real local model.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Starter TUI
-2. Define the Contracts and Model Adapter
-3. Build the Agent Runtime
-4. Add Read-Only Workspace Tools
-5. Approve and Run Consequential Tools
 
 ## How to run
 

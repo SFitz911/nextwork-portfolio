@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Find a Phone with Claude and Bluetooth](https://nextwork.ai/projects/ab537dfe-bcde-4c54-8796-b29f0e7ae967) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a Swift tool to find an owned Bluetooth device using RSSI.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. The software side is built and tested against a physics-based radio simulator: a redacted signal survey, hunt mode with median smoothing and a 10-second stale cut-off, parking-sensor clicks rendered to a WAV, a privacy-safe hunt recording, and the secret-mission home signal map. It has a real BLE backend (bleak), but no Bluetooth hardware was used.
+**Status:** 🟡 Partial
 
 ## Overview
 
 Bluetooth signal strength (RSSI) is noisy, but it's enough to find a lost device: walk around, and the smoothed reading climbs as you get closer. This version follows the guide's features, using a log-distance path-loss simulator so it can be tested without a radio.
 
-**The guide's goals:**
+## Summary
 
-- A live signal survey in Terminal that shows changing RSSI readings for nearby Bluetooth devices.
-- A focused hunt mode with a smoothed RSSI display for one owned device. Proximity clicks speed up as you move closer.
-- A privacy-safe hunt recording that hides unrelated names and identifiers. Your notes preserve the elapsed time and strongest reading.
-- Secret Mission: Measure three locations or obstacles to create a personal signal map for your home.
+The software side is built and tested against a physics-based radio simulator: a redacted signal survey, hunt mode with median smoothing and a 10-second stale cut-off, parking-sensor clicks rendered to a WAV, a privacy-safe hunt recording, and the secret-mission home signal map. It has a real BLE backend (bleak), but no Bluetooth hardware was used.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,14 +36,6 @@ Python, Bluetooth LE, Signal smoothing, Privacy redaction, Audio synthesis, Simu
 - `findphone.py map`: the secret mission. It measures three conditions (line of sight, closed door, inside a sofa cushion), repeats the weakest one, and writes `signal-map.md`.
 - `SimRadio`: rssi = tx − 10·n·log10(d) − obstacle loss + Gaussian noise, with dropouts. `BleakRadio`: the real-hardware backend.
 - `test_findphone.py`: 5 tests (redaction, click mapping, median/stale logic, a hunt that gets warmer and records only the target, and the signal map).
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Mac and Claude Code
-2. Make Nearby Bluetooth Signals Visible
-3. Turn the Scanner into Hunt Mode
-4. Add Parking-Sensor Sound
-5. Redact, Record, and Find the Hidden Device
 
 ## How to run
 

@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Claude Code with Git Worktrees](https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a budget tracker with parallel Claude Code worktree sessions*
-
 **Category:** Learning › Claude Code  
-**Status:** 🟡 Partially completed. I built the budget tracker through a real git worktree workflow: one base commit, three feature worktrees with commits made in parallel, then all three merged, including resolving a real merge conflict between the summary and export branches, and tested (4 tests). I also wrote the worktree-isolated subagent (secret mission). The parallel work was scripted, not done in `claude -w` sessions (needs a Claude account).
+**Status:** 🟡 Partial
 
 ## Overview
 
 Git worktrees give each parallel task its own folder and branch from the same repository, so several AI sessions (or people) can edit simultaneously without stepping on each other. Each feature is merged when ready. This repo holds the final budget tracker and a script that replays the whole worktree workflow from scratch.
 
-**The guide's goals:**
+## Summary
 
-- 💰 A working budget tracker that lets you add expenses and income, view categorized spending, and see monthly summary charts.
-- 🌳 Hands-on experience using Git worktrees to run 2-3 Claude Code sessions simultaneously in separate terminals.
-- 🔀 A repeatable parallel workflow you can use on any future project to multiply your productivity with Claude Code.
-- 💎 Secret Mission: Create a custom subagent with worktree isolation that automatically dispatches parallel agents to add new features.
+I built the budget tracker through a real git worktree workflow: one base commit, three feature worktrees with commits made in parallel, then all three merged, including resolving a real merge conflict between the summary and export branches, and tested (4 tests). I also wrote the worktree-isolated subagent (secret mission). The parallel work was scripted, not done in `claude -w` sessions (needs a Claude account).
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,14 +36,6 @@ Git worktrees, Parallel development, Branching and merging, Python, Claude Code 
 - `scripts/worktree-session.sh`: replays base → 3 parallel worktrees → merge → cleanup and checks the result equals `budget.py`.
 - `docs/worktree-session.txt`: the recorded run.
 - `.claude/agents/test-writer.md`: the subagent with `isolation: worktree` (secret mission).
-
-## Steps (following the NextWork guide)
-
-1. Set Up Your Tools
-2. Create Your Project and Learn the Git Basics
-3. Launch Your First Worktree Session
-4. Go Parallel: Run Two More Worktree Sessions Simultaneously
-5. Merge Everything Together
 
 ## How to run
 

@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Claude Code Game Mod](https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe953f) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a Claude Code mod that opens a typing game during each main turn.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** ✅ Completed. The while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` renders and opens the typing sprint ("Claude is working"). When it ends, `turn.complete` opens the done page (banner shown, input disabled). The best score persists in localStorage across a full browser restart. Secret mission: the mod is packaged as a zip, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image shows the game beside the active turn.
+**Status:** ✅ Completed
 
 ## Overview
 
 Waiting on an agent is dead time. This mod uses Claude Code's Mods API (`turn.start` / `turn.complete`, with `$.fs`, `$.process`, and `$.env` only, and no Node imports) to open a small typing sprint while Claude works, then flip it to a "Claude is done" page. A personal best is saved in localStorage.
 
-**The guide's goals:**
+## Summary
 
-- An automatic typing sprint that opens when turn.start detects a main Claude turn. You can play during the wait.
-- A visible finish signal that opens when turn.complete fires. Safari shows Claude is done when the main turn ends.
-- A persistent best score powered by localStorage. Your personal record survives normal Safari reloads and window closes.
-- Secret Mission: A zipped plugin that a friend loads for one session. Your proof screenshot captures the game beside an active Claude Code turn.
+The while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` renders and opens the typing sprint ("Claude is working"). When it ends, `turn.complete` opens the done page (banner shown, input disabled). The best score persists in localStorage across a full browser restart. Secret mission: the mod is packaged as a zip, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image shows the game beside the active turn.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,14 +36,6 @@ Claude Code Mods API, Plugin packaging, JavaScript, localStorage, Browser testin
 - `docs/game-working.png` / `docs/game-done.png`: what the browser showed for each state.
 - `tests/game.test.mjs`: Playwright on the rendered pages checks scoring, the pink wrong-character state, the best score surviving a browser relaunch, and the done-state lock.
 - Secret mission: `package.sh` validates and zips the mod. `friend_test.sh` unpacks it for a brand-new user (empty HOME and Claude Code config) and runs one turn (`docs/friend-test.txt`: both pages opened). `docs/proof-game-beside-turn.png` shows the game next to the active turn.
-
-## Steps (following the NextWork guide)
-
-1. Qualify Your Mac and Set Up Ghostty
-2. Play Intermission and Decode Its Hooks
-3. Create Your First Working Mod
-4. Add the Completion-Aware Typing Game
-5. Persist the High Score and Validate
 
 ## How to run
 

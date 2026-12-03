@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Recover iPhone Photos with Claude Code](https://nextwork.ai/projects/970ea045-830e-4311-8f7b-af23ff830fd9) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a safe local tool to recover, audit, and browse iPhone backup media.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. The full recovery tool is built and tested: it previews camera-roll paths from a copy of Manifest.db, recovers media into year folders with date-based names, writes a CSV audit of every outcome, and builds a local gallery plus a one-year gallery from the audit without copying media again (secret mission). It ran against a synthetic backup with the real on-disk layout, not a real iPhone backup.
+**Status:** 🟡 Partial
 
 ## Overview
 
 A local iPhone backup hides photos behind hashed file names. `Manifest.db` is the index that maps each hash back to a path like `Media/DCIM/100APPLE/IMG_0001.JPG`. This tool reads a **copy** of that index, never writes to the backup, and turns the camera roll back into dated folders you can browse.
 
-**The guide's goals:**
+## Summary
 
-- Used a copied index from Manifest.db to reveal camera-roll paths while the original backup stays unchanged.
-- Recovered available photos and videos into year folders with date-based filenames.
-- Reviewed every recovery outcome through a CSV audit report plus a local gallery for supported images and videos.
-- Secret Mission: Create a second gallery that shows only one selected year without copying the media again.
+The full recovery tool is built and tested: it previews camera-roll paths from a copy of Manifest.db, recovers media into year folders with date-based names, writes a CSV audit of every outcome, and builds a local gallery plus a one-year gallery from the audit without copying media again (secret mission). It ran against a synthetic backup with the real on-disk layout, not a real iPhone backup.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,14 +36,6 @@ Python, SQLite, iOS backup format, EXIF, Read-only forensics, Static HTML galler
 - `recover.py recover`: copies media to `recovery-output/<year>/<YYYY-MM-DD_HHMMSS>_<name>`, using EXIF date, then the Manifest date, then the file time. It writes `audit.csv` (recovered/missing, date source, SHA-256), builds `gallery.html`, and proves the backup is hash-identical afterwards.
 - `recover.py gallery --year 2021`: the secret-mission one-year gallery, built from audit.csv with no media copied.
 - `test_recover.py`: end-to-end tests, including refusing an encrypted backup.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Recovery Toolkit
-2. Find Your iPhone Backup
-3. Preview the Camera Roll Index
-4. Recover and Audit Your Media
-5. Browse the Recovery Gallery
 
 ## How to run
 

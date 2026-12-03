@@ -13,10 +13,8 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Three-Tier Web App](https://nextwork.ai/projects/f10f5983-0a15-5628-94b2-1cc37b19cb8c) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a scalable web app with S3, CloudFront, Lambda, API Gateway, and DynamoDB.*
-
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** 🟡 Partially completed. The logic and data tiers ran on real AWS: API Gateway (prod) → Lambda → DynamoDB answered 200, 404 and 400 correctly, and the frontend's own `fetchUser()` worked against the live URL. The presentation tier's files were uploaded to a private S3 bucket. AWS won't create the CloudFront distribution until the new account is verified through AWS Support, so CloudFront was skipped (`-target` excludes it). Everything was torn down.
+**Status:** 🟡 Partial
 
 **Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f10f5983-0a15-5628-94b2-1cc37b19cb8c)
 
@@ -24,16 +22,11 @@
 
 The capstone of the series wires all three tiers together. A static site (S3 + CloudFront) calls a REST API (API Gateway + Lambda) that reads user data from DynamoDB. The guide's big debugging lesson is **CORS**: the browser blocks the API response unless Lambda returns `Access-Control-Allow-Origin`. Here that's handled in the handler, with `ALLOWED_ORIGIN` configurable.
 
-**The guide's goals:**
+## Summary
 
-- Presentation Tier: Website Delivery with CloudFront
-- Logic Tier: APIs with Lambda + API Gateway
-- Data Tier: Fetch Data with AWS Lambda
-- 🪣 Create a storage bucket for your website's files with S3.
-- 🌎 Distribute your content globally with CloudFront.
-- ⚙️ Build the brains of your application using serverless functions with Lambda.
-- 🚪 Create an API to handle user requests with API Gateway.
-- 💾 Store and retrieve user data with DynamoDB.
+The logic and data tiers ran on real AWS: API Gateway (prod) → Lambda → DynamoDB answered 200, 404 and 400 correctly, and the frontend's own `fetchUser()` worked against the live URL. The presentation tier's files were uploaded to a private S3 bucket. AWS won't create the CloudFront distribution until the new account is verified through AWS Support, so CloudFront was skipped (`-target` excludes it). Everything was torn down.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-three-tier-web-app/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -45,14 +38,6 @@ AWS, Serverless, Terraform, Infrastructure as Code, moto (AWS mock), Three-tier 
 - `lambda/index.mjs`: the logic tier with CORS headers.
 - `main.tf`: one stack with all tiers (bucket, OAC, distribution, REST API, Lambda, least-privilege role, UserData table).
 - `e2e.mjs`: drives the real frontend function against the local API emulator and the mocked DynamoDB.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Presentation Tier
-2. Set Up the Logic Tier
-3. Set Up the Data Tier
-4. Integrate the Tiers
-5. Validate a Fully Functioning Web App
 
 ## How to run
 

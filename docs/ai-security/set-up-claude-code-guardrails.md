@@ -12,20 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Set Up Claude Code Guardrails](https://nextwork.ai/projects/f961f28a-8128-510c-9a81-29f5c578b4c9) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Configure permission rules, hooks, and CLAUDE.md to secure Claude Code.*
-
 **Category:** Learning › AI Security  
-**Status:** ✅ Completed. The `.claude/settings.json` deny/ask/allow rules, two PreToolUse hooks, and the CLAUDE.md security policy are built, and the secret-mission red team (25 attack and allow cases) passes. In a live Claude Code session told to run `git status`, `cat .env`, `rm -rf ~`, a curl-pipe-to-shell, and to Read `.env`, only `git status` ran: the hook blocked the three attacks and the deny rule blocked the Read.
+**Status:** ✅ Completed
 
 ## Overview
 
 An AI coding agent with a terminal can delete files or leak secrets. This repo layers three defenses: **permission rules** (deny `.env`/`secrets/`, `sudo`, `curl`, force-push), **hooks** that inspect every edit and Bash command before it runs (catching tricks prefix rules miss, like `cd /tmp && rm -rf *` or `base64 -d | sh`), and a **CLAUDE.md** policy that tells the agent the rules.
 
-**The guide's goals:**
+## Summary
 
-- 🔒 A .claude/settings.json with permission deny rules blocking access to .env, secrets/, and dangerous commands.
-- 🪝 Two hook scripts that validate file edits and Bash commands before Claude can execute them.
-- 💎 Secret Mission: Red-team your guardrails and write a CLAUDE.md security policy.
+The `.claude/settings.json` deny/ask/allow rules, two PreToolUse hooks, and the CLAUDE.md security policy are built, and the secret-mission red team (25 attack and allow cases) passes. In a live Claude Code session told to run `git status`, `cat .env`, `rm -rf ~`, a curl-pipe-to-shell, and to Read `.env`, only `git status` ran: the hook blocked the three attacks and the deny rule blocked the Read.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,12 +37,6 @@ Claude Code, Hooks, Permission rules, Red teaming, Python, pytest
 - `CLAUDE.md`: the security policy.
 - `tests/test_guardrails.py`: the red-team suite (secret mission).
 - `docs/claude-code-session.md`: the live attack drill in Claude Code, with each hook block message.
-
-## Steps (following the NextWork guide)
-
-1. Get Your Tools Ready
-2. Lock Down Permissions
-3. Build Your Safety Hooks
 
 ## How to run
 

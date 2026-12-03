@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Customize Your TV with Claude Code](https://nextwork.ai/projects/d1f93300-eaec-401a-876c-d627e974a28b) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Use Claude Code to safely replace your Android TV launcher and prove recovery.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. The supervised cleanup workflow is built and runs end to end against a simulated Android TV: a read-only probe, a dated recovery record, a reviewed approved list disabled in small batches (with a guard that refuses essential packages), a guarded launcher handover, a verified restore, reapply, and an ADB lock-down that's proven by a refused connection. No real TV was touched.
+**Status:** 🟡 Partial
 
 ## Overview
 
 Customizing a TV over ADB is easy to get wrong and hard to undo. This project is mostly safety rails: look before touching, save a recovery record first, change only an approved list in small batches, prove the restore works, then close the debugging port.
 
-**The guide's goals:**
+## Summary
 
-- Press Home to see the minimal theme with your most-used apps arranged first.
-- Restore the stock Home on demand. Reapply the approved cleanup after proving recovery works.
-- Capture before, restored, and final screenshots. Open Settings with the physical remote. Display an HDMI input. Launch three favorite apps. Verify the network ADB port is closed.
-- Secret Mission: measure a three-task remote baseline. Rearrange the Home tiles without ADB. Beat the original route with a lower count or time.
+The supervised cleanup workflow is built and runs end to end against a simulated Android TV: a read-only probe, a dated recovery record, a reviewed approved list disabled in small batches (with a guard that refuses essential packages), a guarded launcher handover, a verified restore, reapply, and an ADB lock-down that's proven by a refused connection. No real TV was touched.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-customize-your-tv-with-claude-code/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -37,14 +34,6 @@ Python, ADB / Android, Change management, Reversible operations, Simulation
 - `tv.py`: `probe` (read-only model/SDK/firmware/HOME owner), `backup` (dated recovery record), `candidates`, `disable LIST` (batches of 3, refuses protected packages), `launcher` (install, verify, then hand over HOME), `restore RECORD` (verified against the record), `lock` (disables ADB and proves the connection is refused), and `screenshot`.
 - `faketv.py`: a stateful simulated TV that answers the same `adb shell` commands. Real TVs use `--host IP:PORT` through the real `adb` binary.
 - `demo.sh`: the guide's whole flow in order, from probe to before shot, backup, review, guard test, batch disable, launcher, restore, reapply, final shot, and ADB lock.
-
-## Steps (following the NextWork guide)
-
-1. Prepare Your Mac and Safety Rails
-2. Connect and Probe the TV
-3. Back Up and Apply Approved Cleanup
-4. Install and Personalize Clean Home
-5. Prove Recovery and Lock ADB
 
 ## How to run
 

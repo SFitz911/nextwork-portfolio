@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Creating a Private Subnet](https://nextwork.ai/projects/4e96e29d-98b8-551e-ae93-da39c36e30fd) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Let's set up a private section in your VPC!*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Deployed for real on AWS: a private subnet with its own route table (no internet route) and a NACL that only admits the public subnet. 11/11 checks passed against the live account, then everything was torn down.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 3 of the VPC series. A private subnet is one whose route table has no path to the internet gateway. A dedicated NACL that only admits traffic from the public subnet locks it down further.
 
-**The guide's goals:**
+## Summary
 
-- ☁️ An Amazon VPC (amazing!)
-- 🥅 A public subnet (woohoo!)
-- 🚪 An internet gateway (go you!)
-- 🚏 A route table (so good!)
-- 👮‍♀️ A security group (say whaaat!)
-- 📋 A Network ACL, aka Network Access Control List (super cool!)
-- 🚷 Create a private subnet.
-- 🚧 Create a private route table.
+Deployed for real on AWS: a private subnet with its own route table (no internet route) and a NACL that only admits the public subnet. 11/11 checks passed against the live account, then everything was torn down.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-creating-a-private-subnet/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,13 +33,6 @@ Amazon VPC, Subnets, CIDR, Terraform, Infrastructure as Code, boto3, moto (AWS m
 
 - `main.tf`: Parts 1–2, plus private subnet 10.0.1.0/24, a private route table, and a private NACL limited to 10.0.0.0/24.
 - `checks.py`: confirms no 0.0.0.0/0 route, no auto public IP, and that the NACL only admits the public subnet.
-
-## Steps (following the NextWork guide)
-
-1. Set up your VPC basics
-2. Set up a private subnet
-3. Set up a private route table
-4. Set up a private network ACL
 
 ## How to run
 

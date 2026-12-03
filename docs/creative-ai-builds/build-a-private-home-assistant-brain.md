@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Private Home Assistant Brain](https://nextwork.ai/projects/dea8cc08-8c80-440b-a343-8891b215ec77) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Run a local Home Assistant voice pipeline and prepare an Echo Dot safety brief.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. The local smart-home brain runs: Home Assistant (container) plus the Speech-to-Phrase and Piper Wyoming services in Docker. Onboarding is done with a local owner account. A Workshop Light Toggle helper is exposed to Assist and shown on the dashboard, and typed Assist "turn on Workshop Light" switched it on. The missing-engine check is recorded: no STT, and only a cloud TTS. The Private Echo pipeline (HA conversation + Speech-to-Phrase + Piper) turned the light off in a Debug text run, and also from real streamed audio. Secret mission: "make the workshop private" toggles the light and replies "Workshop mode changed". A safety brief for the D9N29T conversion was written from the canonical device page. It's partial because there's no Home Assistant OS VM or app store, no Echo hardware, and Claude Chat is replaced by a local model.
+**Status:** 🟡 Partial
 
 ## Overview
 
 Voice assistants usually send every request to the cloud. This build keeps the whole loop at home: Home Assistant interprets the command, Speech-to-Phrase turns speech into text, and Piper speaks the reply. Nothing leaves the machine. A written safety brief decides where an old Echo Dot conversion must stop before any hardware is touched.
 
-**The guide's goals:**
+## Summary
 
-- Demonstrate a working smart-home brain when a typed Assist command changes the virtual Workshop Light on the Home Assistant dashboard.
-- Show a local voice pipeline with Speech-to-Phrase handling speech-to-text while Piper handles text-to-speech.
-- Use a Claude-reviewed safety brief to decide when the D9N29T Echo conversion must stop.
-- Secret Mission: Add a custom private-workshop sentence that toggles the virtual light and returns a custom confirmation.
+The local smart-home brain runs: Home Assistant (container) plus the Speech-to-Phrase and Piper Wyoming services in Docker. Onboarding is done with a local owner account. A Workshop Light Toggle helper is exposed to Assist and shown on the dashboard, and typed Assist "turn on Workshop Light" switched it on. The missing-engine check is recorded: no STT, and only a cloud TTS. The Private Echo pipeline (HA conversation + Speech-to-Phrase + Piper) turned the light off in a Debug text run, and also from real streamed audio. Secret mission: "make the workshop private" toggles the light and replies "Workshop mode changed". A safety brief for the D9N29T conversion was written from the canonical device page. It's partial because there's no Home Assistant OS VM or app store, no Echo hardware, and Claude Chat is replaced by a local model.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,14 +37,6 @@ Home Assistant, Assist / voice pipelines, Wyoming protocol, Docker, Home automat
 - `tools/secret_mission.py` → `docs/03-secret-mission.json`: a "Private Workshop Command" automation with a conversation trigger. Typing "make the workshop private" twice flipped off→on→off, and both replies were "Workshop mode changed".
 - `tools/screenshot.mjs` → `docs/dashboard-workshop-light.png`: logs in through the normal HA login page and captures the dashboard with Workshop Light.
 - Safety brief: `docs/source-excerpts.md` (the canonical D9N29T page's Requirements + USB access, verbatim), `docs/claude-chat-draft.md` (a local model given the guide's exact prompt), and `docs/echo-conversion-safety-brief.md` (the corrected brief: D9N29T, Fire OS 6574.1, Linux-PC host with direct USB, so neither Mac qualifies as-is; read-only vs write actions; 7 stop points). No command was run on any device.
-
-## Steps (following the NextWork guide)
-
-1. Launch Home Assistant OS
-2. Create Your First Controllable Device
-3. Identify the Missing Voice Engines
-4. Build the Local Assist Pipeline
-5. Create the Echo Safety Brief
 
 ## How to run
 

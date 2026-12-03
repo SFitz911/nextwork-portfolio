@@ -16,7 +16,7 @@
 > It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › System Design & Kubernetes
-**Status:** ✅ Completed. Every step in the guide, plus the secret mission (rate limiting), was built and tested end to end on Docker. See [Test evidence](#test-evidence).
+**Status:** ✅ Completed
 
 **Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5)
 
@@ -43,6 +43,10 @@ flowchart LR
   W -- 302 Location --> C
 ```
 
+## Summary
+
+Every step in the guide, plus the secret mission (rate limiting), was built and tested end to end on Docker. See [Test evidence](#test-evidence).
+
 ## Skills & tools
 
 System design fundamentals, REST API design, Base62 encoding, the cache-aside pattern, rate limiting,
@@ -61,16 +65,6 @@ health checks, Docker, Docker Compose, Python/Flask, PostgreSQL, Redis, and bash
 - `docker-compose.hostnet.yml`: an optional override that runs the stack on the host network. I added it because my build sandbox's firewall drops container-to-container bridge traffic.
 - `tests/test_base62.py`: pytest unit tests for encoding and validation.
 - `tests/e2e.sh`: an end-to-end script that drives the running stack. It covers shorten, the 302 redirect, cache hit, flush, DB fallback, cache re-population, 404, 400, and the 429 rate limit.
-
-## Steps (following the NextWork guide)
-
-1. **Set up the environment:** terminal, Docker, and a code editor; create `url-shortener/app`.
-2. **Create the architecture:** `docker-compose.yml`, `app/Dockerfile`, `app/requirements.txt`, and `app/init.sql` (the `urls` table).
-3. **Build the shortener logic:** Base62 encoding, `POST /shorten`, `GET /<short_code>` with cache-aside, and `/health`.
-4. **Launch and verify:** `docker compose up --build -d`, `docker compose ps`, and `curl /health`.
-5. **Test and observe:** create links, inspect the 302 with `curl -I`, `FLUSHALL` Redis to force a cache miss, and watch it re-populate.
-6. **Secret mission:** add Redis-backed rate limiting.
-7. **Clean up:** `docker compose down -v`.
 
 ## How to run
 

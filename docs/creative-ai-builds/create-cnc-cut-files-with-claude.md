@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Create CNC Cut Files with Claude](https://nextwork.ai/projects/7e626517-fd2a-4dee-8eeb-e4d4ce40604e) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Turn a furniture reference into SVG and DXF quote drafts for a CNC-cut table.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. A parametric side table exports full-scale SVG and DXF quote drafts. Every part is checked to fit one 48 × 96 in sheet, and there's a parts list and the tight/target/loose fit coupon. 4 tests pass. The Claude-from-reference-image step isn't done.
+**Status:** 🟡 Partial
 
 ## Overview
 
 This is a flat-pack side table (two slotted legs that cross, plus a round top) described by parameters in inches. It's laid out on one 48 × 96 in sheet and exported as SVG and DXF for a shop quote. A small coupon lets the shop compare tight, target, and loose slot fits before cutting the full table.
 
-**The guide's goals:**
+## Summary
 
-- A rotatable table preview that lets you compare the simplified silhouette with your reference image.
-- Full-scale SVG plus DXF quote drafts that you can download after confirming every part stays inside one 48 x 96 inch sheet.
-- A shop-ready quote request supported by a parts list plus a three-picture assembly guide. It asks the shop to confirm the remaining manufacturing inputs.
-- Secret Mission: Generate a three-slot coupon that lets the shop compare tight, target, and loose fits before cutting the full table.
+A parametric side table exports full-scale SVG and DXF quote drafts. Every part is checked to fit one 48 × 96 in sheet, and there's a parts list and the tight/target/loose fit coupon. 4 tests pass. The Claude-from-reference-image step isn't done.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -38,14 +35,6 @@ CNC, DXF/SVG, Parametric design, Python, pytest
 - `docs/table.svg`, `docs/table.dxf`, `docs/fit-coupon.dxf`, `docs/quote.json`: the generated drafts.
 - `QUOTE-REQUEST.md`: what to ask the shop to confirm.
 - `test_table.py`: 4 tests.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Fabrication Workspace
-2. Create the Rotatable Table Preview
-3. Generate the One-Sheet Cut Layout
-4. Audit the Slots Against the Shop Process
-5. Build the Quote Packet and Request a Quote
 
 ## How to run
 

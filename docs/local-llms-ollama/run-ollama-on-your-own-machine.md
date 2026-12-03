@@ -12,23 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Run Ollama On Your Own Machine](https://nextwork.ai/projects/d29b3139-ab79-5c60-adc3-7ab2d8545479) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Install Ollama and run your first local AI model on your own machine*
-
 **Category:** Learning › Local LLMs (Ollama)  
-**Status:** ✅ Completed. I installed Ollama on Linux, pulled qwen2.5:0.5b, chatted with it through the CLI and REST API, demonstrated the knowledge limitation that motivates RAG, and built the secret mission's custom persona with a Modelfile. All of it ran locally on CPU.
+**Status:** ✅ Completed
 
 ## Overview
 
 Ollama runs open-weight LLMs entirely on your own machine: no API key, no cost per token, and your data never leaves the box. I installed it, pulled the small `qwen2.5:0.5b` model, and talked to it. The guide's key lesson is that the model knows general facts but nothing about *you*, which is why RAG exists (the next project). For the secret mission, I gave the model a persona with a Modelfile system prompt.
 
-**The guide's goals:**
+## Summary
 
-- 🦙 Ollama installed and running as a local service on your machine.
-- 🤖 The qwen2.5:0.5b model downloaded and ready to use.
-- 💬 An interactive chat experience with a local AI through your terminal.
-- 💎 Secret Mission: Create a custom AI persona with its own personality using a Modelfile.
-- Part 1: You are here!
-- Part 2: Build a RAG API with FastAPI
+I installed Ollama on Linux, pulled qwen2.5:0.5b, chatted with it through the CLI and REST API, demonstrated the knowledge limitation that motivates RAG, and built the secret mission's custom persona with a Modelfile. All of it ran locally on CPU.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-run-ollama-on-your-own-machine/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,12 +36,6 @@ Ollama, Local LLMs, qwen2.5, REST APIs, Modelfiles, System prompts, Bash, Python
 - `limitations.py`: asks the model about the user and shows it can't know, then shows that adding context to the prompt fixes it (RAG in miniature).
 - `Modelfile` (secret mission): `CaptainByte`, a pirate-themed cloud tutor persona built on qwen2.5:0.5b with a system prompt and temperature.
 - `persona-test.sh`: builds the persona and checks it stays in character.
-
-## Steps (following the NextWork guide)
-
-1. Install Ollama
-2. Pull and Test Your AI Model
-3. Understand Local AI Limitations
 
 ## How to run
 

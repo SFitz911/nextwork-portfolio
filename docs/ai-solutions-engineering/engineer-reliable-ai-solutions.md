@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Engineer Reliable AI Solutions](https://nextwork.ai/projects/8f437714-0223-4f44-8b12-5b717b58a3d8) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Add deterministic AI evals and CI gates to a support triage service.*
-
 **Category:** Learning › AI Solutions Engineering  
-**Status:** ✅ Completed. The guarded triage API (urgent escalation, human overrides, provider fallback), a two-tier eval suite, and a GitHub Actions merge gate are built. The evals take known policy failures from 3 (baseline) to 0 and pass the model-downgrade and outage scenarios. A live tier runs the same policy check on a real model (local Ollama standing in for Gemini): the raw model has 3 policy failures and the guarded service has 0. The secret mission is done: a failed gate opens a GitHub Issue. I fired one controlled failure on the real repo, the workflow opened issue #1 with the failing case and run link, and I closed it after confirming. Normal pushes still pass.
+**Status:** ✅ Completed
 
 ## Overview
 
 An AI classifier will sometimes be wrong, so reliability comes from what wraps it. The model *proposes* a priority and team. Policy code forces P1 plus human review for outages, security, and double charges, honors human overrides, and falls back to rules if the provider fails or returns junk. `evals.py` shows the baseline's policy failures, proves the guarded version has none, and checks resilience to a downgraded model and a provider outage.
 
-**The guide's goals:**
+## Summary
 
-- A guarded triage API that routes urgent cases safely, honors human overrides, and falls back when the model provider fails.
-- A two-tier evaluation suite that reduces five known policy failures to zero and tests model downgrades, provider failures, and human overrides without live model calls.
-- An automated merge gate that blocks unreliable changes through GitHub Actions without storing a Gemini credential.
-- Secret Mission: Extend the evaluation workflow so one controlled failure opens a GitHub Issue automatically without leaving the gate broken.
-- Starting code: Complete First Steps in AI Solutions Engineering and keep its ai-architecture-nextwork repository ready, or use the shared starter repository in Step 1.
-- Confirm your Google account can open Google AI Studio .
-- Install Git if it is not already available on your computer.
-- Install Python 3.11 or higher if your computer uses an older version.
+The guarded triage API (urgent escalation, human overrides, provider fallback), a two-tier eval suite, and a GitHub Actions merge gate are built. The evals take known policy failures from 3 (baseline) to 0 and pass the model-downgrade and outage scenarios. A live tier runs the same policy check on a real model (local Ollama standing in for Gemini): the raw model has 3 policy failures and the guarded service has 0. The secret mission is done: a failed gate opens a GitHub Issue. I fired one controlled failure on the real repo, the workflow opened issue #1 with the failing case and run link, and I closed it after confirming. Normal pushes still pass.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-engineer-reliable-ai-solutions/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -48,13 +41,6 @@ AI evals, Guardrails, Fallbacks, FastAPI, GitHub Actions, Reliability engineerin
 - `open_issue.py` + the `if: failure()` step in `.github/workflows/gate.yml` (secret mission): a failed gate opens one labelled `reliability-gate` issue with the failing cases, run link, and gate output. A repeat failure comments on that issue instead of opening a duplicate.
 - `docs/controlled-failure-run.md`: evidence from the live controlled failure (run, steps, issue #1, closed).
 - Controlled failure: a manual `workflow_dispatch` run with `force_fail` (`EVAL_FORCE_FAIL=1`) adds one mislabelled urgent ticket, so the gate fails on purpose without breaking normal pushes. Tests prove the gate fails, the issue text is right, and the open-then-comment handoff works against a fake GitHub API.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Evaluation Extension
-2. Build the Baseline and Expose Its Gaps
-3. Test Model-Assisted Resilience
-4. Wire the API, Architecture, and CI Gate
 
 ## How to run
 

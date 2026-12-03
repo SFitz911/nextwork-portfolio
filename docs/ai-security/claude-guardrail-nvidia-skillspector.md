@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Claude Guardrail: NVIDIA SkillSpector](https://nextwork.ai/projects/8f4a304d-7fdb-433a-83ca-da2e349c1478) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a Claude Code skill that scans untrusted skills before installation.*
-
 **Category:** Learning › AI Security  
-**Status:** 🟡 Partially completed. NVIDIA SkillSpector is installed and scanned the fixtures (safe = clean, risky = DO_NOT_INSTALL with tainted-flow evidence). The `/skillspector` skill, its audit script, and the secret mission (scan every skill in an HTTPS repo) all run. I didn't load the skill into a live Claude Code session.
+**Status:** 🟡 Partial
 
 ## Overview
 
 Agent skills are code plus instructions, so installing one blind is a supply-chain risk. This project wraps NVIDIA's SkillSpector scanner in a Claude Code skill and an audit script. It quarantines a remote repo (clone only), scans each skill, and prints an explainable verdict with rule IDs, file:line evidence, and remediation.
 
-**The guide's goals:**
+## Summary
 
-- 🔍 Explainable security review: Connect SkillSpector rules, scoring, and evidence to each recommendation.
-- 🛡️ Personal audit command: Test any local skill you choose.
-- 📦 Manual quarantine workflow: Download and inspect a real GitHub skill before connecting it to Claude Code.
-- 🕵️ Secret Mission: Upgrade /skillspector to accept an HTTPS repository URL, scan every contained skill, and report each verdict.
-- Python 3.12, 3.13, or 3.14 with the built-in venv module and pip.
-- uv 0.12.17 or later for installing Python runtimes and SkillSpector.
-- Claude Code access through a paid Claude plan, Anthropic Console, or a supported cloud provider.
-- Git for downloading SkillSpector and candidate skills.
+NVIDIA SkillSpector is installed and scanned the fixtures (safe = clean, risky = DO_NOT_INSTALL with tainted-flow evidence). The `/skillspector` skill, its audit script, and the secret mission (scan every skill in an HTTPS repo) all run. I didn't load the skill into a live Claude Code session.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -42,13 +35,6 @@ NVIDIA SkillSpector, Supply-chain security, Claude Code skills, Bash, Static ana
 - `.claude/skills/skillspector/SKILL.md`: the `/skillspector` skill (frontmatter plus a workflow that limits it to the audit script).
 - `scripts/audit.sh`: local path or HTTPS URL → quarantined clone (hooks disabled) → a scan per skill → a verdict table.
 - `tests/run.sh`: fixture assertions, then the secret mission: a full scan of the public `anthropics/skills` repo (verdicts in `docs/verification.txt`).
-
-## Steps (following the NextWork guide)
-
-1. Install and Verify the Security Toolchain
-2. Scan Fixtures and Inspect Raw JSON
-3. Package the Claude Code Skill
-4. Install and Test Your Personal Guardrail
 
 ## How to run
 

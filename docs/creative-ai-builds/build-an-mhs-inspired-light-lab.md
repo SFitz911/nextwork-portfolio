@@ -13,11 +13,17 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build an MHS-Inspired Light Lab](https://nextwork.ai/projects/6d60bf15-437e-43fc-9997-6fe849b082c0) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. Built end to end on a simulated Arduino. The firmware, bridge, client and sweep are my own code (rewritten from scratch). The firmware compiles for a real Uno and Nano with arduino-cli and runs unchanged in a firmware-in-the-loop simulator: serial over a pseudo-terminal, with a modelled PWM LED and photoresistor divider. The bounded bridge refuses 255 and switches 180 off after exactly 10 s, where the open profile left 255 on. The real Claude Code CLI ran only the allowed `python run_experiment.py` and was refused direct `set 255` and `read`. The sweep wrote 50 readings with an error-bar plot, and a hidden sensor-power fault was diagnosed with bounded commands. Partial because there is no physical rig and the model behind Claude Code is a scripted stand-in.
+**Status:** 🟡 Partial
 
 ## Overview
 
 Letting an AI agent touch hardware needs a boundary the hardware itself enforces. Here a small host bridge caps brightness and always switches the LED off, Claude Code may run only one approved experiment script, and every claim in the report is checked against a measured sweep.
+
+## Summary
+
+Built end to end on a simulated Arduino. The firmware, bridge, client and sweep are my own code (rewritten from scratch). The firmware compiles for a real Uno and Nano with arduino-cli and runs unchanged in a firmware-in-the-loop simulator: serial over a pseudo-terminal, with a modelled PWM LED and photoresistor divider. The bounded bridge refuses 255 and switches 180 off after exactly 10 s, where the open profile left 255 on. The real Claude Code CLI ran only the allowed `python run_experiment.py` and was refused direct `set 255` and `read`. The sweep wrote 50 readings with an error-bar plot, and a hidden sensor-power fault was diagnosed with bounded commands. Partial because there is no physical rig and the model behind Claude Code is a scripted stand-in.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab/blob/main/docs/verification.txt).
 
 ## Skills & tools
 

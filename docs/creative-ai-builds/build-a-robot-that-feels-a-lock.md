@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Robot That Feels a Lock](https://nextwork.ai/projects/96d96b53-ced0-4139-a432-a6749da2f716) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a force-sensing ESP32 robot with supervised Claude control.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. The software side is built and tested against a simulated touch rig. It has ESP32 firmware with hard safety limits (force stop, travel envelope, command timeout, disconnect park), a rig simulator speaking the same protocol, monitor-only mode, and the supervised PUSH/HOLD/BACKOFF loop with a local safety veto and CSV evidence. The secret mission's blind first-contact detection is within 2° over three hidden trials. No hardware was built.
+**Status:** 🟡 Partial
 
 ## Overview
 
 A probe on a load cell pushes one pin of a clear practice lock. The point is layered control: the firmware owns the hard limits, local Python logic can veto, and the AI supervisor only *requests* PUSH, HOLD, or BACKOFF about once every 1.2 s.
 
-**The guide's goals:**
+## Summary
 
-- A calibrated touch rig where the terminal settles near 100 g under the 100 g calibration weight.
-- A live force display that responds to pressure while monitor-only mode keeps the servo parked.
-- A supervised closed loop where Claude chooses PUSH, HOLD, or BACKOFF while local safety logic controls the final movement.
-- Secret Mission: Hide the clear lock from view and identify first contact from the force signature alone.
+The software side is built and tested against a simulated touch rig. It has ESP32 firmware with hard safety limits (force stop, travel envelope, command timeout, disconnect park), a rig simulator speaking the same protocol, monitor-only mode, and the supervised PUSH/HOLD/BACKOFF loop with a local safety veto and CSV evidence. The secret mission's blind first-contact detection is within 2° over three hidden trials. No hardware was built.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,14 +36,6 @@ Embedded C++ (ESP32), Control loops, Safety engineering, Python, Simulation, LLM
 - `robot_touch.py`: monitor-only mode (commands ignored, servo parked) and supervised mode. A supervisor (`rule` baseline or `ollama` LLM) proposes an action from a force summary, `local_safety` can veto it, and the firmware rules still apply. Each run writes `force.csv` and `decisions.csv`.
 - `first_contact()`: the secret mission. It finds first contact from the force signature alone (baseline + 6σ, sustained), and the test checks it against three hidden contact points.
 - `test_robot.py`: 6 tests (parked monitor mode, contact under the cap, latching force stop, timeout back-off, local veto, blind contact detection).
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Mac and Development Tools
-2. Build and Calibrate the Touch Rig
-3. Stream Force Data to the Mac
-4. Run Claude’s Supervised Control Loop
-5. Capture a One-Pin Evidence Run
 
 ## How to run
 

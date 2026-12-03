@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a LEGO Robot with Claude Code](https://nextwork.ai/projects/bb801541-7d0b-43ea-97c2-5783ec6f04d0) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Design, validate, and build a LEGO desk robot with Claude Code and Studio.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. The text-to-brick pipeline is built. `robot.py` writes a 105-part prototype and a 104-part final robot as LDraw files, using only part files from the official LDraw library. `validate.py` independently checks the library, collisions, stud connectivity, the ground plane, and stability. The prototype fails the way the guide's Studio audit expects (floating antenna, lifted foot, unstable), and the final passes. It also exports a BrickLink Wanted List, a parts list, an isometric render, and a layer-by-layer instruction booklet. For the secret mission, a swappable sleepy face reuses only inventory part/colour pairs. The models weren't opened in BrickLink Studio, priced, or physically built.
+**Status:** 🟡 Partial
 
 ## Overview
 
 LEGO models can be written as text: an LDraw file is one line per brick, giving its colour, position, rotation, and part file. That makes it easy for code (or an AI) to draft a robot, and just as easy to draft one that can't be built. So the real work here is the independent checker.
 
-**The guide's goals:**
+## Summary
 
-- A 100-to-110-part robot that you can open and rotate as a complete digital model.
-- A validated Studio design with visible results for collisions, connectivity, stability, color availability, and price.
-- A photorealistic render, a printable PDF instruction booklet, and a BrickLink Wanted List that support the physical build.
-- Secret Mission: Give the robot a swappable facial expression using only part types and colors from its existing inventory.
+The text-to-brick pipeline is built. `robot.py` writes a 105-part prototype and a 104-part final robot as LDraw files, using only part files from the official LDraw library. `validate.py` independently checks the library, collisions, stud connectivity, the ground plane, and stability. The prototype fails the way the guide's Studio audit expects (floating antenna, lifted foot, unstable), and the final passes. It also exports a BrickLink Wanted List, a parts list, an isometric render, and a layer-by-layer instruction booklet. For the secret mission, a swappable sleepy face reuses only inventory part/colour pairs. The models weren't opened in BrickLink Studio, priced, or physically built.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-lego-robot-with-claude-code/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,14 +37,6 @@ Python, LDraw, 3D geometry, Graph connectivity, Stability analysis, BrickLink XM
 - `render.py`: an isometric SVG render and `instructions.html`, one step per layer.
 - `face_swap.py`: the secret mission. It proves the second expression swaps only the face module and uses only (part, colour) pairs already in the inventory.
 - `docs/`: the generated wanted list, parts list, renders, and instruction booklet.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the AI-to-Brick Workshop
-2. Generate a Visual-First Prototype
-3. Audit the Prototype in Studio
-4. Repair and Verify the Robot
-5. Publish, Source, and Build the Desk Buddy
 
 ## How to run
 

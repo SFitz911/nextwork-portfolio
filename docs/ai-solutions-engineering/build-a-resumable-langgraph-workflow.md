@@ -12,23 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Resumable LangGraph Workflow](https://nextwork.ai/projects/f94db9b2-1157-404b-a559-83e8752f2f86) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a resumable incident workflow with LangGraph, approvals, and audit trails.*
-
 **Category:** Learning › AI Solutions Engineering  
-**Status:** ✅ Completed. The unsafe auto-publisher, then the risk policy plus human approval, an ordered audit trail, and resume-after-restart from SQLite all run, and the secret-mission checkpoint inspector reads saved state without resuming. The verification runs with a real model writing the incident summaries (local Ollama standing in for Gemini).
+**Status:** ✅ Completed
 
 ## Overview
 
 This project starts with a deliberately unsafe auto-publisher, where the analysis goes straight to action. It then adds a risk policy: irreversible or all-user actions are high risk and pause at a human `interrupt()`. Every stage appends an audit event. The SQLite checkpointer lets a brand-new process pick up the paused incident and finish it.
 
-**The guide's goals:**
+## Summary
 
-- 🚨 Complete incident loop: Take an outage through AI analysis, risk policy, and approval.
-- 🧾 Decision trail: See each policy result, operator decision, and audit event in order.
-- 🔁 Checkpoint recovery: Restart the program and resume the incident from SQLite.
-- 💎 Secret Mission: Build a checkpoint inspector that reads saved state without resuming.
-- A Google Account .
-- A Google Cloud billing account .
+The unsafe auto-publisher, then the risk policy plus human approval, an ordered audit trail, and resume-after-restart from SQLite all run, and the secret-mission checkpoint inspector reads saved state without resuming. The verification runs with a real model writing the incident summaries (local Ollama standing in for Gemini).
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,13 +34,6 @@ LangGraph, Human-in-the-loop, Risk policies, Audit trails, SQLite checkpoints
 - `workflow.py`: the graph with `--unsafe` (step 1) vs policy and approval (steps 2-3), plus `start`/`decide` commands.
 - `inspect_checkpoint.py`: a read-only checkpoint inspector (secret mission).
 - `demo.sh` and `test_workflow.py`: 5 tests.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Cloud Shell Environment
-2. Build the Unsafe Auto-Publisher
-3. Add Risk Policy and Human Approval
-4. Resume the Approved Workflow
 
 ## How to run
 

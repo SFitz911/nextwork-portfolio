@@ -12,22 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Prompt Engineering for Research](https://nextwork.ai/projects/ab15adf9-b347-5635-9366-981dd567d992) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Master four prompting techniques to supercharge your research workflow.*
-
 **Category:** Learning › Prompt Engineering  
-**Status:** ✅ Completed. All four techniques (role, iterative multi-turn, chain-of-thought, adversarial review) and the secret-mission mega-prompt template ran against one fictional research question, and the outputs are saved. The model is a local open model instead of Claude.
+**Status:** ✅ Completed
 
 ## Overview
 
 One fictional research question ("Does a 4-day school week change student attendance?") is taken through four techniques. **Role prompting** picks a methodology, **iterative prompting** refines a survey, **chain-of-thought** walks through the analysis, and **adversarial prompting** attacks the design. The secret mission combines all four into one template.
 
-**The guide's goals:**
+## Summary
 
-- 🎯 A methodology recommendation generated through role prompting.
-- 📋 A data collection instrument (survey or interview guide) refined through iterative prompting.
-- 🔍 A step-by-step data analysis walkthrough produced via chain-of-thought prompting.
-- 🛡️ A methodology critique that stress-tests your research design through adversarial prompting.
-- 💎 Secret Mission: Build a structured "mega-prompt" template that combines all four techniques.
+All four techniques (role, iterative multi-turn, chain-of-thought, adversarial review) and the secret-mission mega-prompt template ran against one fictional research question, and the outputs are saved. The model is a local open model instead of Claude.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-prompt-engineering-for-research/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,14 +35,6 @@ Role prompting, Iterative prompting, Chain-of-thought, Adversarial prompting, Re
 - `prompts/5-mega-prompt.md`: the combined template (secret mission).
 - `run_prompts.py`: runs every prompt (including multi-turn follow-ups) on a local model.
 - `outputs/`: the real responses from the verification run.
-
-## Steps (following the NextWork guide)
-
-1. Get Your Tools Ready
-2. Get Claude to Recommend a Research Approach
-3. Build a Survey or Interview Guide Through Iteration
-4. Walk Claude Through a Step-by-Step Analysis
-5. Find Weaknesses in a Research Design
 
 ## How to run
 

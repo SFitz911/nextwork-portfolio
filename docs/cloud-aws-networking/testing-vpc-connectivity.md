@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Testing VPC Connectivity](https://nextwork.ai/projects/da091986-ef01-5973-a070-b15e174f59d8) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Let's see our VPC in action!*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Ran the guide's live connectivity tests on real AWS: ping public → private (0% loss), public → internet (HTTP 200), SSH into the private server through the public one, private → internet blocked, and HTTP to the private server blocked by its security group. Everything was torn down afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 5 of the VPC series tests the network. In the guide you SSH into the public server, ping the private one, and curl the internet, then fix the SG and NACL rules that block you. Without real instances, I wrote a small reachability analyzer that reads the actual SG, NACL, and route-table configuration and evaluates each hop. It's the same reasoning AWS Reachability Analyzer automates.
 
-**The guide's goals:**
+## Summary
 
-- ☁️ An Amazon VPC (amazing!)
-- 🥅 A public subnet (woohoo!)
-- 🚪 An internet gateway (go you!)
-- 🚏 A route table (so good!)
-- 👮‍♀️ A security group (say whaaat!)
-- 📋 A Network ACL, aka Network Access Control List (super cool!)
-- 🚷 A private subnet (no way!)
-- 🚧 A private route table (you superstar!)
+Ran the guide's live connectivity tests on real AWS: ping public → private (0% loss), public → internet (HTTP 200), SSH into the private server through the public one, private → internet blocked, and HTTP to the private server blocked by its security group. Everything was torn down afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-testing-vpc-connectivity/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,13 +34,6 @@ Amazon VPC, Subnets, CIDR, Terraform, Infrastructure as Code, boto3, moto (AWS m
 - `main.tf`: the full VPC, both instances, and an ICMP rule from the public SG to the private SG (the guide's fix for the failed ping).
 - `reachability.py`: hop-by-hop evaluator for source NACL egress, destination NACL ingress, and destination SG, plus an internet-route check.
 - `checks.py`: asserts SSH and ping are reachable, HTTP to the private tier is blocked, the public subnet has an internet route, and the private subnet doesn't.
-
-## Steps (following the NextWork guide)
-
-1. Set up your VPC basics
-2. Connect to NextWork Public Server
-3. Test connectivity between your EC2 instances
-4. Test VPC connectivity with the internet
 
 ## How to run
 

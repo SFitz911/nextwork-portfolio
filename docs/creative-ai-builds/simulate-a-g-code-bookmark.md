@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Simulate a G-code Bookmark](https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56dc20d) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Create and analyze a three-layer G-code bookmark with Claude Code and a browser.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. I wrote the G-code generator, analyzer, and browser replay viewer myself, and all 4 tests pass. The guide has Claude Code write and analyze them, and I didn't use Claude Code.
+**Status:** 🟡 Partial
 
 ## Overview
 
 I generate a bookmark-shaped print (two base layers plus a layer of five aligned star motifs) as G-code. The analyzer reports layers, travel vs extrusion, filament, time, and findings for PLA in an open chamber. A single-file browser viewer draws travel in gray and extrusion in color, and replays the toolhead move by move.
 
-**The guide's goals:**
+## Summary
 
-- See travel versus extrusion at a glance as gray moves sit beside colored paths in one viewer.
-- Replay three layers move by move while the virtual toolhead traces five aligned motifs.
-- Run visual analysis with PLA in an open chamber to inspect overlays plus finding cards.
-- Secret Mission: Add a fourth layer that raises only the center motif.
+I wrote the G-code generator, analyzer, and browser replay viewer myself, and all 4 tests pass. The guide has Claude Code write and analyze them, and I didn't use Claude Code.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,14 +36,6 @@ G-code, 3D printing, Python, Canvas visualization, pytest
 - `viewer.html`: load a `.gcode` file, filter by layer, and press Replay to watch the virtual toolhead.
 - `docs/viewer.png`: a headless-Chrome screenshot of the viewer.
 - `test_gcode.py`: 4 tests.
-
-## Steps (following the NextWork guide)
-
-1. Set Up a Safe Simulation Workspace
-2. Draw a Travel-Only Bookmark Frame
-3. Turn Travels into Extrusion Paths
-4. Build the Three-Layer Asanoha Pattern
-5. Simulate and Analyze the Toolpath
 
 ## How to run
 

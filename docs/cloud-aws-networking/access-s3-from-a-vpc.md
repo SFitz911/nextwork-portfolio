@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Access S3 from a VPC](https://nextwork.ai/projects/36d7dc8f-3a9f-51ff-91ae-662077ea9920) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Get resources in your VPC to interact with S3!*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Deployed for real on AWS: an EC2 instance whose instance-profile role is scoped to one S3 bucket. From the instance I listed the bucket, uploaded a file and read a file. A ListAllMyBuckets call was denied, as intended. Everything was torn down afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 This gets an EC2 instance inside a VPC talking to Amazon S3. The guide creates IAM access keys and runs `aws configure` on the instance. I deliberately swapped that for an **IAM instance profile** (temporary, auto-rotated credentials scoped to the one bucket), which is AWS best practice and means no long-lived keys exist to leak.
 
-**The guide's goals:**
+## Summary
 
-- ☁️ Set up a VPC with an EC2 instance.
-- 🔑 Use access keys to give your EC2 instance the power to use your AWS account.
-- 🪣 Interact with Amazon S3... through your EC2 instance!
-- Part 1: Build a Virtual Private Cloud
-- Part 2: VPC Traffic Flow and Security
-- Part 3: Creating a Private Subnet
-- Part 4: Launching VPC Resources
-- Part 5: Testing VPC Connectivity
+Deployed for real on AWS: an EC2 instance whose instance-profile role is scoped to one S3 bucket. From the instance I listed the bucket, uploaded a file and read a file. A ListAllMyBuckets call was denied, as intended. Everything was torn down afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-access-s3-from-a-vpc/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,14 +33,6 @@ Amazon VPC, Subnets, CIDR, Terraform, Infrastructure as Code, boto3, moto (AWS m
 
 - `main.tf`: VPC, public subnet and routing, an S3 bucket with `nextwork-file-1.txt` and `-2.txt`, an IAM role and policy scoped to the bucket, an instance profile, and an EC2 instance.
 - `checks.py`: lists the files, runs the `aws s3 cp` equivalent, and verifies the instance profile and policy scope.
-
-## Steps (following the NextWork guide)
-
-1. Set up your VPC and EC2 Instance
-2. Connect to Your EC2 Instance
-3. Create Access Keys
-4. Create an S3 bucket with 2 files
-5. Connect to your S3 bucket
 
 ## How to run
 

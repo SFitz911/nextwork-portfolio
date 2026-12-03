@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Create a Docker Container using Cursor](https://nextwork.ai/projects/4b773c49-8a82-5db1-8464-78eaa8077b10) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Create a PostgreSQL Docker container using natural language in Cursor.*
-
 **Category:** Learning › AI Agents & MCP  
-**Status:** ✅ Completed. Natural-language prompts created and inspected a PostgreSQL container through the Docker MCP server, Adminer shows the database in a browser, and the secret mission (logs by prompt) is done. The MCP client is my own small client driven by a local model, standing in for Cursor's agent.
+**Status:** ✅ Completed
 
 ## Overview
 
 The goal is to control Docker by chatting instead of typing commands. An AI client connects to the Docker MCP server, which exposes `create-container`, `list-containers`, `get-logs`, and `deploy-compose`. The model turns my sentence into a tool call. I used a local model as the client, so no account or API key is needed.
 
-**The guide's goals:**
+## Summary
 
-- ⚙️ Docker Desktop and Cursor installed and ready to go.
-- 🔌 Docker MCP connected to Cursor, giving Cursor the power to control Docker.
-- 🐘 A running PostgreSQL container created with a single chat prompt.
-- 💎 Secret Mission: Check out your container logs using Cursor prompts.
+Natural-language prompts created and inspected a PostgreSQL container through the Docker MCP server, Adminer shows the database in a browser, and the secret mission (logs by prompt) is done. The MCP client is my own small client driven by a local model, standing in for Cursor's agent.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,13 +36,6 @@ Model Context Protocol (MCP), Docker, PostgreSQL, Adminer, Ollama tool calling, 
 - `docker-compose.yml`: PostgreSQL plus Adminer on http://localhost:8081.
 - `docs/adminer.png`: Adminer logged in to the `nextwork` database (headless-Chrome screenshot).
 - `verify_docker_mcp.py`: a no-LLM check that the MCP server exposes the tools and that my-db is running.
-
-## Steps (following the NextWork guide)
-
-1. Get Your Tools Ready
-2. Set Up the Docker MCP
-3. Create Your Docker Container
-4. See Your Database in the Browser
 
 ## How to run
 

@@ -12,22 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Create Kubernetes Manifests](https://nextwork.ai/projects/ccc2aecf-ba9e-5ebe-98ec-e0c4aec9c4ea) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Introducing the key to Kubernetes deployments - manifest files!*
-
 **Category:** Learning › System Design & Kubernetes  
-**Status:** ✅ Completed. I validated the annotated Deployment and Service manifests against a real Amazon EKS API server (`kubectl apply --dry-run=server`), with the image pointing at the real ECR repository, then applied them in the follow-up project. The cluster and ECR repository were deleted right after.
+**Status:** ✅ Completed
 
 ## Overview
 
 Project 3 of the series covers manifest files, the declarative contract that tells Kubernetes what to run (the Deployment) and how to reach it (the Service). Both manifests are commented line by line for the secret mission. I added production-minded extras: probes and resource requests and limits.
 
-**The guide's goals:**
+## Summary
 
-- 🛫 Set up a Deployment manifest that tells Kubernetes how to deploy your backend.
-- 🚚 Set up a Service manifest that tells Kubernetes how to expose your backend to your users.
-- 💎 (Secret Mission) Dive into the details of your manifest files and discover new learnings!
-- Part 1: Launch a Kubernetes Cluster
-- Part 2: Set Up Kubernetes Deployment
+I validated the annotated Deployment and Service manifests against a real Amazon EKS API server (`kubectl apply --dry-run=server`), with the image pointing at the real ECR repository, then applied them in the follow-up project. The cluster and ECR repository were deleted right after.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-create-kubernetes-manifests/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -38,15 +34,6 @@ Kubernetes manifests, Deployments, Services (NodePort), Labels & selectors, Prob
 - `flask-deployment.yaml`: 3 replicas, label selector, container port 8080, readiness and liveness probes, resources, and annotations explaining each field.
 - `flask-service.yaml`: NodePort Service that selects the backend pods.
 - `validate.sh`: kubeconform schema validation in strict mode, plus `kubectl apply --dry-run=server` against the local kind cluster.
-
-## Steps (following the NextWork guide)
-
-1. Set up EC2 and EKS
-2. Pull the Code for your Backend
-3. Build a Container Image for Your Backend
-4. Push Your Container Image to Amazon ECR
-5. Set Up Your App for Deployment
-6. Create your Service Manifest
 
 ## How to run
 

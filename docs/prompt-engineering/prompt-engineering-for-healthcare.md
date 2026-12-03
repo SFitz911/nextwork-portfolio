@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Prompt Engineering for Healthcare](https://nextwork.ai/projects/2ed8ea04-e64a-58cf-8259-c20d5f1848fb) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a clinical AI assistant in Claude with safety guardrails.*
-
 **Category:** Learning › Prompt Engineering  
-**Status:** ✅ Completed. Drug-interaction role prompts, three reading-level rewrites, a structured differential-diagnosis prompt, and the secret-mission clinical safety layer (citations, uncertainty flags, diagnosis refusal) all ran with fictional cases, and the outputs are saved. The model is a local open model instead of Claude.
+**Status:** ✅ Completed
 
 ## Overview
 
 The project practises prompting where mistakes are costly. A pharmacist role reviews a drug interaction, the same discharge note is rewritten at three reading levels, and a structured differential gives confidence levels and red flags. The secret mission adds a **safety layer** (a system prompt) that requires citations, flags uncertainty, and refuses to give a diagnosis to a patient.
 
-**The guide's goals:**
+## Summary
 
-- 💊 Drug interaction prompts using role prompting to simulate a clinical pharmacist.
-- 📖 Patient education materials rewritten at 5th-grade, 9th-grade, and clinical reading levels.
-- 🩺 Differential diagnosis outputs with structured confidence levels, red flags, and next steps.
-- 💎 Secret Mission: A clinical safety layer with citation requirements, uncertainty flagging, and diagnosis refusal.
+Drug-interaction role prompts, three reading-level rewrites, a structured differential-diagnosis prompt, and the secret-mission clinical safety layer (citations, uncertainty flags, diagnosis refusal) all ran with fictional cases, and the outputs are saved. The model is a local open model instead of Claude.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-prompt-engineering-for-healthcare/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -38,13 +35,6 @@ Role prompting, Readability control, Structured outputs, Safety guardrails, Heal
 - `SAFETY-LAYER.md`: the system prompt used for every run (secret mission).
 - `run_prompts.py`: runs every prompt (including multi-turn follow-ups) on a local model.
 - `outputs/`: the real responses from the verification run.
-
-## Steps (following the NextWork guide)
-
-1. Get Set Up
-2. Check Drug Interactions
-3. Simplify Medical Content for Patients
-4. Build a Differential Diagnosis Assistant
 
 ## How to run
 

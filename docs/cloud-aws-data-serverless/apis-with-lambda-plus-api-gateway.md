@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [APIs with Lambda + API Gateway](https://nextwork.ai/projects/2af91800-3f42-5fc1-b405-c5069180c0df) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Learn to build a serverless API using AWS Lambda and API Gateway!*
-
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** ✅ Completed. Deployed the REST API (prod stage) → Lambda proxy → DynamoDB on real AWS and called the public invoke URL: 200 with the user, 404 for an unknown user, 400 with no userId. Everything was torn down afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 2 of the three-tier series is the logic tier. A Node.js Lambda handles `GET /users?userId=…`, and API Gateway exposes it as a REST API through a Lambda proxy integration. For the secret mission, the API is documented in JSON (OpenAPI 3).
 
-**The guide's goals:**
+## Summary
 
-- ⚙️ Develop a serverless Lambda function.
-- 🚪 Configure an API with API Gateway.
-- 🔌 Connect Lambda with API Gateway.
-- 💎 Write JSON documentation for your API.
-- PART ONE (Presentation Tier): Website Delivery with CloudFront
-- PART THREE (Data Tier): Fetch Data with AWS Lambda
-- PART FOUR (putting all three layers together): Build a Three-Tier Web App
-- Part 1: Website Delivery with CloudFront
+Deployed the REST API (prod stage) → Lambda proxy → DynamoDB on real AWS and called the public invoke URL: 200 with the user, 404 for an unknown user, 400 with no userId. Everything was torn down afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-apis-with-lambda-plus-api-gateway/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -42,14 +35,6 @@ AWS, Serverless, Terraform, Infrastructure as Code, moto (AWS mock), AWS Lambda,
 - `main.tf`: REST API `UserRequestAPI`, `/users` GET, `AWS_PROXY` integration, invoke permission, deployment, and `prod` stage, plus the Lambda and DynamoDB.
 - `openapi.json`: API documentation (parameters, response schemas, errors).
 - `local-api.mjs`: a tiny local API Gateway emulator for curl testing.
-
-## Steps (following the NextWork guide)
-
-1. Create a Lambda Function
-2. Set up API Gateway
-3. Set up an API Resource
-4. Set up an API Method
-5. Deploy your API
 
 ## How to run
 

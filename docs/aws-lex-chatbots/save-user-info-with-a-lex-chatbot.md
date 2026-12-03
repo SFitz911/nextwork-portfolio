@@ -12,24 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Save User Info with a Lex Chatbot](https://nextwork.ai/projects/19e304aa-a759-5670-97ff-e3e1c45436eb) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Get your chatbot to remember a user's personal details!*
-
 **Category:** Learning › AWS Chatbots (Amazon Lex)  
-**Status:** ✅ Completed. On real Lex V2 + Lambda, the Lambda saved the verified date of birth in the `contextCheckBalance` output context. Follow-ups like "How about my savings account?" and "What about credit?" were answered by FollowupCheckBalance without asking for the date of birth again, because its slot default is `#contextCheckBalance.dateOfBirth`. Deleted afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 4 makes BankerBot remember. After a balance check, an **output context** (`contextCheckBalance`) stores the verified date of birth for a few turns. A new `FollowupCheckBalance` intent ('How about my savings account?') only activates while that context is live, and fills `dateOfBirth` from it, so the user isn't asked again.
 
-**The guide's goals:**
+## Summary
 
-- 💬 Define intents
-- 🔀 Provide variations in your bot's responses
-- 🌟 Set up a custom slot type
-- 🤝 Connect your chatbot with AWS Lambda
-- Part 1: Build a Chatbot with Amazon Lex
-- Part 2: Add Custom Slots to a Lex Chatbot
-- Part 3: Connect Amazon Lex with Lambda
+On real Lex V2 + Lambda, the Lambda saved the verified date of birth in the `contextCheckBalance` output context. Follow-ups like "How about my savings account?" and "What about credit?" were answered by FollowupCheckBalance without asking for the date of birth again, because its slot default is `#contextCheckBalance.dateOfBirth`. Deleted afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-save-user-info-with-a-lex-chatbot/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,13 +34,6 @@ Amazon Lex V2, Conversational AI, Intents & utterances, NLU, Python, pytest, Ter
 - `bot/bankerbot.json`: CheckBalance `outputContexts`, plus FollowupCheckBalance with `inputContexts` and a default value from the context.
 - `lambda/lambda_function.py`: returns `activeContexts` with `contextAttributes.dateOfBirth`, and adds a `followup_check_balance` handler.
 - `tests/test_part4.py`: the follow-up skips the DOB question, and without an active context the bot must re-verify.
-
-## Steps (following the NextWork guide)
-
-1. Set up a new Lex chatbot
-2. Remember information stored in CheckBalance
-3. Create the FollowupCheckBalance intent
-4. Finishing Touches for FollowupCheckBalance
 
 ## How to run
 

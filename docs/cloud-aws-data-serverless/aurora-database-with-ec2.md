@@ -12,14 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Aurora Database with EC2](https://nextwork.ai/projects/cee72c3a-f285-55a6-8217-3cee4023a3bf) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Create an Amazon Aurora DB and connect it with Amazon EC2!*
-
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** ✅ Completed. Created an Aurora MySQL 3 cluster (db.t3.medium writer) and an EC2 client on real AWS. From the instance I connected to the writer endpoint, created the EMPLOYEES table, and inserted and read rows. The database security group only admits 3306 from the EC2 security group. Everything was torn down with no final snapshot.
+**Status:** ✅ Completed
 
 ## Overview
 
 This creates a relational database (Amazon Aurora, MySQL-compatible) and connects to it from an EC2 instance using the `mysql` client. The guide's key security point is that the database's security group only accepts port 3306 from the EC2 instance's security group, never from the internet.
+
+## Summary
+
+Created an Aurora MySQL 3 cluster (db.t3.medium writer) and an EC2 client on real AWS. From the instance I connected to the writer endpoint, created the EMPLOYEES table, and inserted and read rows. The database security group only admits 3306 from the EC2 security group. Everything was torn down with no final snapshot.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-aurora-database-with-ec2/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -30,13 +34,6 @@ AWS, Terraform, Infrastructure as Code, moto (AWS mock), Amazon Aurora, Amazon R
 - `main.tf`: Aurora MySQL cluster (database `sample`), a writer instance, an EC2 client, and two security groups chained 3306 ← EC2 SG. The password comes from a sensitive variable and is never hard-coded.
 - `mysql-connect-test.sh`: real MySQL 8 'database' and client containers on an isolated network. It connects, creates `EMPLOYEES`, inserts rows, and reads them back.
 - `checks.py`: verifies the cluster, writer, and SG rule on the mock.
-
-## Steps (following the NextWork guide)
-
-1. Login with your IAM user
-2. Create an Aurora MySQL Database
-3. Launch an EC2 instance
-4. Create your Aurora Database
 
 ## How to run
 

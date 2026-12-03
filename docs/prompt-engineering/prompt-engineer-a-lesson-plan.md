@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Prompt Engineer a Lesson Plan](https://nextwork.ai/projects/f0040df9-b0f8-5424-88c8-d3668ad8bd2e) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a reusable prompt template that generates lesson plans with Claude.*
-
 **Category:** Learning › Prompt Engineering  
-**Status:** ✅ Completed. The iteration log (basic → role → XML tags → template), the reusable XML-tagged template, and the differentiated three-level version (secret mission) all ran, and the template's lesson plan is rendered as a standalone HTML page (`artifact/lesson-plan.html`), the equivalent of the guide's Claude Artifact. The model is a local open model instead of Claude.
+**Status:** ✅ Completed
 
 ## Overview
 
 The iteration log shows how each technique changes the output: a one-line request, then role prompting, then XML tags that separate instructions from inputs. That ends in a fill-in-the-blanks template. The secret mission asks for three difficulty levels in one go.
 
-**The guide's goals:**
+## Summary
 
-- 🧩 A reusable prompt template incorporating role prompting, XML tags, and iterative refinement.
-- 📝 A complete, standards-aligned lesson plan on your chosen topic rendered as a Claude Artifact.
-- 🔄 A prompt iteration log showing progression from a basic prompt to an advanced, multi-technique prompt.
-- 💎 Secret Mission: Add differentiated instruction to generate three difficulty-level lesson plans.
+The iteration log (basic → role → XML tags → template), the reusable XML-tagged template, and the differentiated three-level version (secret mission) all ran, and the template's lesson plan is rendered as a standalone HTML page (`artifact/lesson-plan.html`), the equivalent of the guide's Claude Artifact. The model is a local open model instead of Claude.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-prompt-engineer-a-lesson-plan/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,13 +37,6 @@ Role prompting, XML-tagged prompts, Iterative refinement, Prompt templates, Inst
 - `run_prompts.py`: runs every prompt (including multi-turn follow-ups) on a local model.
 - `outputs/`: the real responses from the verification run.
 - `render_artifact.py` → `artifact/lesson-plan.html`: the lesson plan as a standalone page, standing in for the Claude Artifact.
-
-## Steps (following the NextWork guide)
-
-1. Get Your Tools Ready
-2. Write Your First Prompt
-3. Level Up Your Prompts
-4. Build Your Prompt Template
 
 ## How to run
 

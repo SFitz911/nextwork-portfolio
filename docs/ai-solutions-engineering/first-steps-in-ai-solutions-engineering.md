@@ -13,10 +13,8 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [First Steps in AI Solutions Engineering](https://nextwork.ai/projects/354625dc-f56c-4fd5-a225-b577c8b19422) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Design a C4 diagram first, then build a FastAPI AI service that matches it.*
-
 **Category:** Learning › AI Solutions Engineering  
-**Status:** ✅ Completed. The C4 diagram (Mermaid), the FastAPI `/ask` path through the orchestrator to the provider, the architecture contract test, GitHub Actions CI, and the secret-mission `/ask-architecture` endpoint are all built, and the verification answers through a real model (local Ollama standing in for Gemini).
+**Status:** ✅ Completed
 
 **Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/354625dc-f56c-4fd5-a225-b577c8b19422)
 
@@ -24,12 +22,11 @@
 
 Design first, then code that provably matches the design. `docs/architecture.md` holds the C4 context and container diagrams plus a table mapping each container to one Python module and its allowed dependencies. `tests/test_architecture.py` parses that table and the code's imports, so CI fails if, for example, the API starts calling the provider directly.
 
-**The guide's goals:**
+## Summary
 
-- 🗺️ A C4 system design that renders in your README and maps every application container to a Python file.
-- 💬 A live /ask endpoint that routes questions through FastAPI, an orchestrator, and the Gemini model provider.
-- 🚦 An architecture contract in CI that rejects code when its module boundaries drift from the diagram.
-- 🛡️ Secret Mission: Build an Ask Your Architecture endpoint that grounds Gemini in your system's own C4 context.
+The C4 diagram (Mermaid), the FastAPI `/ask` path through the orchestrator to the provider, the architecture contract test, GitHub Actions CI, and the secret-mission `/ask-architecture` endpoint are all built, and the verification answers through a real model (local Ollama standing in for Gemini).
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-first-steps-in-ai-solutions-engineering/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -42,14 +39,6 @@ C4 model, Mermaid, FastAPI, Architecture testing, GitHub Actions, LLM provider a
 - `tests/test_architecture.py`: the contract (every container has a module, every module is in the diagram, and imports follow the arrows).
 - `.github/workflows/ci.yml`: runs everything on each push, with no secrets needed.
 - `POST /ask-architecture`: answers questions about the system, grounded in the diagram (secret mission).
-
-## Steps (following the NextWork guide)
-
-1. Set Up Your Project
-2. Draw Your Architecture First
-3. Build the Endpoint (Take the Shortcut)
-4. Make the Code Match the Diagram
-5. Prove the Match Automatically
 
 ## How to run
 

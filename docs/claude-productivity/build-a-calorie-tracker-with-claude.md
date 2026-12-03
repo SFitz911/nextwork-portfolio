@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Claude for Work & Life |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-build-a-calorie-tracker-with-claude](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/7438986a-0e1b-572c-9a0c-abaa710e5102) |
 
@@ -12,107 +12,66 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Calorie Tracker with Claude](https://nextwork.ai/projects/7438986a-0e1b-572c-9a0c-abaa710e5102) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Connect Claude AI to Notion and build a personalized calorie tracker.*
-
 **Category:** Learning › Claude for Work & Life  
-**Status:** 📝 Documented only. This project needs a signed-in Claude.ai / Claude Desktop account; a Notion workspace connected to Claude; my personal data, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed
 
 ## Overview
 
-Connect Claude AI to Notion and build a personalized calorie tracker. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Logging food by chat only works if the assistant keeps a consistent ledger. This run tests that with a small local model and shows where it breaks, which points to doing the arithmetic outside the model.
 
-**The guide's goals:**
+## Summary
 
-- 🔗 A connected Claude.ai + Notion workspace via the Notion connector.
-- 🍽️ A personalized calorie tracker database in Notion with columns for meals, calories, macros, and daily targets.
-- 🤖 A Claude.ai Project with persistent instructions that tells Claude about your tracker and dietary goals.
-- 💬 A tested meal-logging workflow where you chat with Claude to log meals and track your nutrition.
-- 💎 Secret Mission: Build a goal progress checker to analyze your nutrition data.
+Standing instructions for a made-up person's food log, plus a day of four meals and an end-of-day check, all in my own words, ran in a local chat stand-in on qwen2.5:3b. The flow works: instructions were saved and every meal got a reply. The log itself is wrong, though. It recorded the wrong foods, repeated earlier items, its totals don't add up (1,070 shown vs 710 summed) and it never flagged a guess. My review in docs/review.md says so. Partial because there's no Claude or Notion account, so there's no tracker database, and the model's arithmetic fails.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
-Claude, Notion MCP connector, Tracking
+Prompt engineering, Iterative prompting, Python, Local LLMs (Ollama)
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
-
-## Steps (following the NextWork guide)
-
-1. Get Your Tools Ready
-2. Find and Explore Your Tracker Template
-3. Personalize Your Tracker
-4. Set Up Your Claude.ai Project
+- `chat.py`: a small local stand-in for the vendor's chat app. It has saved conversations you can rename, list and reopen, custom instructions, a memory file read by every new chat, and artifacts saved as files. It runs on qwen2.5:3b through Ollama. `test_chat.py` covers it offline.
+- `session.json`: my own prompts for a made-up person (none copied from the guide), run with `python chat.py run session.json`, which writes `docs/transcript.md`.
+- `docs/transcript.md`: the standing instructions, three tips, four logged meals and the end-of-day table.
+- `docs/review.md`: my check of every reply against the instructions.
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+# needs Ollama with qwen2.5:3b
+python chat.py run session.json      # replays my prompts, writes docs/transcript.md
+python chat.py list | python chat.py show <id>
+python -m pytest -q test_chat.py
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/7438986a-0e1b-572c-9a0c-abaa710e5102>
-
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
-
-### Step 1: Get Your Tools Ready
-
-- [ ] Sign in to Claude.ai.
-- [ ] Sign in to Notion.
-- [ ] Connect Notion to Claude.ai using the Notion connector.
-- [ ] Click Log in and enter your email and password.
-- [ ] Go to claude.ai and click Sign up.
-- [ ] Enter your email address and create a password.
-- [ ] Verify your email when you receive the confirmation message.
-- [ ] Once verified, click Log in and enter your credentials.
-
-### Step 2: Find and Explore Your Tracker Template
-
-- [ ] Get a calorie tracker template into your Notion workspace.
-- [ ] Use Claude.ai to explore and understand the template.
-- [ ] Open the NextWork calorie tracker template: NextWork Calorie Tracker .
-- [ ] Head to Claude.ai and start a new chat.
-- [ ] Type this prompt:
-- [ ] Pick a template you like.
-- [ ] Click Duplicate in the top-right corner of the template page.
-- [ ] Select your workspace from the dropdown and confirm.
-
-### Step 3: Personalize Your Tracker
-
-- [ ] Tell Claude about your personal dietary goals.
-- [ ] Customize your tracker with new columns and views.
-- [ ] Test your tracker by logging a sample meal.
-- [ ] Open your conversation with Claude where you explored the template.
-- [ ] Send this prompt to Claude:
-- [ ] Answer Claude's questions honestly based on your actual goals.
-- [ ] Open your Notion tracker and review the changes Claude made.
-- [ ] Ask Claude to log a test meal entry. For example:
-
-### Step 4: Set Up Your Claude.ai Project
-
-- [ ] Create a Claude.ai Project for your calorie tracker.
-- [ ] Write persistent instructions that tell Claude about your tracker and goals.
-- [ ] Test your daily meal-logging workflow.
-- [ ] In Claude.ai , click Projects in the left sidebar.
-- [ ] Click New Project.
-- [ ] Enter a name for your Project, such as NextBite.
-- [ ] Add a short description, such as Daily calorie tracking assistant connected to my Notion database.
-- [ ] Click Create Project.
-
-### Step 5: Secret mission
-
-- [ ] Create a Progress Checker Claude Skill.
-- [ ] Test your progress checker by activating the skill and asking Claude how you are doing.
-- [ ] Refine your progress reports with different types of analysis.
+```bash
+/workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && test -s docs/review.md && grep -q 'Priya' docs/transcript.md && echo CHAT OK
+```
 
 ## What isn't done, and why
 
-This portfolio was built on a headless machine, without creating new accounts or signing in to outside services. It works on my own personal data and accounts, which I keep out of a public learning portfolio.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+This doesn't use Claude.ai with Notion or its account: the app is a local stand-in and the model is qwen2.5:3b, which is much weaker than the vendor's model. Features that only exist in the vendor's product aren't reproduced. There's no Notion workspace or template, so meals live only in the chat, not in a database. The model's logging and totals are wrong, as documented.
 
 ---
 
 Original project: <https://nextwork.ai/projects/7438986a-0e1b-572c-9a0c-abaa710e5102> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-calorie-tracker-with-claude/blob/main/docs/verification.txt):
+
+```text
+$ /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_chat.py && test -s docs/transcript.md && test -s docs/review.md && grep -q 'Priya' docs/transcript.md && echo CHAT OK
+
+...                                                                      [100%]
+3 passed in 0.05s
+CHAT OK
+
+[exit code 0]
+```
+

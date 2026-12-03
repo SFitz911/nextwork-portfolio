@@ -12,20 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Query Data with DynamoDB](https://nextwork.ai/projects/0001cf4c-8256-52ae-b09c-6e99ed36462f) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Let's supercharge our DynamoDB skills with queries!*
-
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** ✅ Completed. On real DynamoDB I ran GetItem with a projection, partition-key queries, a GSI query, a FilterExpression, and a transaction, including a failed condition that cancels the whole transaction. 12/12 checks passed, then everything was torn down.
+**Status:** ✅ Completed
 
 ## Overview
 
 This project gets insights out of the data. You query by partition key, narrow with sort-key conditions, query a secondary index, filter, and then use a **transaction** to update two tables at once: add a comment and increment the forum's message counter, all-or-nothing.
 
-**The guide's goals:**
+## Summary
 
-- 🌟 Upload tables and data into DynamoDB using CloudShell
-- 🔎 Query DyanmoDB through the console and CloudShell
-- 🪄 Set up a transaction i.e. edit TWO tables at once
+On real DynamoDB I ran GetItem with a projection, partition-key queries, a GSI query, a FilterExpression, and a transaction, including a failed condition that cancels the whole transaction. 12/12 checks passed, then everything was torn down.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-query-data-with-dynamodb/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -35,15 +33,6 @@ AWS, Terraform, Infrastructure as Code, moto (AWS mock), Amazon DynamoDB, Query 
 
 - `queries.py`: `get_project` (projection + consistent read), `comments_on_post` (key query), `comments_by_user_since` (GSI + sort-key range), `posts_in_forum_with_min_views` (filter expression), and `add_comment_transaction` (`TransactWriteItems` across Comment + Forum with condition checks).
 - `checks.py`: asserts each query result, the transaction's effect, and that a failed condition rolls back the whole transaction.
-
-## Steps (following the NextWork guide)
-
-1. Login with your IAM user
-2. Set Up DynamoDB Tables with AWS CLI
-3. Load Data into Your Tables
-4. Run your first query with the console
-5. Run Queries with AWS CLI
-6. Set up a transaction
 
 ## How to run
 

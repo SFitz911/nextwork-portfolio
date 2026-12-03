@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Generate Your First Anatomy Figure](https://nextwork.ai/projects/fc800e5d-42ae-42cd-b1c5-0d1d875b6e0d) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Create and improve an interactive metronome with Anatomy and Claude Code.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. The Anatomy skill was installed with the guide's `npx skills add wheresryan22/anatomy -g -a claude-code` (into an isolated Claude Code config). The real Claude Code CLI lists and launches `anatomy`, and the bundled dial-indicator reference was built and opened in headless Chrome. A local model could not generate the figure: the 7B coder was OOM-killed and the 3B looped into broken CSS. So the build agent wrote the standalone metronome page. In Chrome its pendulum swings at a measured 120 ticks/min, and dragging the weight up slowed both the readout and the measured swing (43 bpm). Review notes name the key simplification, a straight-line tempo scale. Secret mission: v2 computes tempo from a compound-pendulum model (the draft's "120" really swings at about 114) and E opens an exploded view. Partial because Claude Code + Anatomy didn't generate the figure and it isn't drawn with the skill's isometric kit.
+**Status:** 🟡 Partial
 
 ## Overview
 
 A moving figure can explain a mechanism faster than a paragraph, but only if its motion is true. This build makes a first-draft metronome, then audits it. The draft's straight-line tempo scale is the weak point, so the corrected version drives every number from a pendulum model and lets you take the mechanism apart.
 
-**The guide's goals:**
+## Summary
 
-- A repeatable Anatomy workflow that turns a precise prompt into a standalone HTML figure you can open in Google Chrome.
-- Responsive metronome controls where dragging the sliding weight changes the pendulum motion or tempo readout.
-- Review notes that identify the model's most important simplification. They also explain why motion communicates the mechanism more clearly than a paragraph.
-- Secret Mission: Correct one simplification. Add an exploded view that reveals the pendulum, escapement, and spring housing.
+The Anatomy skill was installed with the guide's `npx skills add wheresryan22/anatomy -g -a claude-code` (into an isolated Claude Code config). The real Claude Code CLI lists and launches `anatomy`, and the bundled dial-indicator reference was built and opened in headless Chrome. A local model could not generate the figure: the 7B coder was OOM-killed and the 3B looped into broken CSS. So the build agent wrote the standalone metronome page. In Chrome its pendulum swings at a measured 120 ticks/min, and dragging the weight up slowed both the readout and the measured swing (43 bpm). Review notes name the key simplification, a straight-line tempo scale. Secret mission: v2 computes tempo from a compound-pendulum model (the draft's "120" really swings at about 114) and E opens an exploded view. Partial because Claude Code + Anatomy didn't generate the figure and it isn't drawn with the skill's isometric kit.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-generate-your-first-anatomy-figure/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,12 +37,6 @@ Claude Code skills, Interactive SVG, Physics modelling, Browser testing (Playwri
 - `metronome.html`, the first draft written by the build agent: a light-theme metronome on a wooden plinth in a card (Fig 1, title, hint, live readout), with a draggable sliding weight, arrow keys, an escape wheel that ticks once per swing, and reduced-motion support. `docs/check-v1.json` (`tools/check_figure.mjs`): no page errors, the pendulum moves, the start readout is 120 bpm and the measured swing is 120 ticks/min. After dragging the weight up 90 px, the readout is 43 bpm and the measured swing is 43 ticks/min (`docs/v1-start.png`, `docs/v1-after-drag.png`).
 - `review-notes.md`: the guide's critique prompt answered by qwen2.5:3b (verbatim in `docs/review-raw-qwen2.5-3b.md`, with its two factual errors called out), then the reviewed critique. The most important assumption is the straight-line tempo-vs-position scale; the notes also cover constant amplitude, a decorative escapement, point masses and small angles, and why motion beats a paragraph.
 - Secret mission, `v2/metronome.html`: `bpmAt(s)` is the compound-pendulum period (50 g bob 4 cm below the pivot, 10 g sliding weight, 12 g/m rod). The scale marks sit at the model's positions, and E eases the case front, pendulum, clockwork and plinth apart and back. `docs/check-v2.json`: 120 bpm at 9.9 cm, measured 120 ticks/min, drag to 47 bpm and measured 47 ticks/min. Exploded = 1.00, then reassembled = 0.00, and the draft's 120 position really runs at 113.9 bpm (`docs/v2-start.png`, `docs/v2-after-drag.png`, `docs/v2-exploded.png`).
-
-## Steps (following the NextWork guide)
-
-1. Set Up Your Mac
-2. Install Anatomy and Explore a Reference Figure
-3. Generate and Critique the Metronome
 
 ## How to run
 

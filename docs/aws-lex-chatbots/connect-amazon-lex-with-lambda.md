@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Connect Amazon Lex with Lambda](https://nextwork.ai/projects/05a8853b-a1e0-5be3-a93f-adeecd72e61c) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Watch the magic happen once you connect Lex with Lambda!*
-
 **Category:** Learning › AWS Chatbots (Amazon Lex)  
-**Status:** ✅ Completed. Deployed the Python 3.12 fulfillment Lambda and wired it to the real Lex V2 bot's TestBotAlias as its code hook. After the bot collected date of birth and account type, Lex invoked the Lambda, which answered "The balance on your Savings account is $547.88 dollars". The bot, Lambda, IAM roles and log group were deleted afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 3 gives BankerBot a brain. When CheckBalance has all its slots, Lex invokes a Lambda function (the fulfillment code hook) that 'looks up' the balance (a random number, as in the guide) and closes the dialog with the answer.
 
-**The guide's goals:**
+## Summary
 
-- 💬 Define intents
-- 🔀 Provide variations in your bot's responses
-- 🌟 Set up a custom slot type
-- 🧪 Build and test your bot using text and speech
-- Part 1: Build a Chatbot with Amazon Lex
-- Part 2: Add Custom Slots to a Lex Chatbot
-- Part 3: You are here!
-- Part 4: Save User Info with a Lex Chatbot
+Deployed the Python 3.12 fulfillment Lambda and wired it to the real Lex V2 bot's TestBotAlias as its code hook. After the bot collected date of birth and account type, Lex invoked the Lambda, which answered "The balance on your Savings account is $547.88 dollars". The bot, Lambda, IAM roles and log group were deleted afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-connect-amazon-lex-with-lambda/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,13 +34,6 @@ Amazon Lex V2, Conversational AI, Intents & utterances, NLU, Python, pytest, Ter
 - `lambda/lambda_function.py`: `lambda_handler` → `dispatch` → `check_balance`, which reads slots from `sessionState.intent.slots` and returns a `Close` dialog action.
 - `lex.tf`: adds the Lambda (archive_file zip), its role, and a `lambda:InvokeFunction` permission for `lexv2.amazonaws.com`.
 - `tests/test_part3.py`: fulfillment through the bot, plus a direct Lex V2 event test.
-
-## Steps (following the NextWork guide)
-
-1. Set up a new Lex chatbot
-2. Create Your AWS Lambda Function
-3. Connect AWS Lambda with Amazon Lex
-4. Connect your CheckBalance intent with your Lambda function
 
 ## How to run
 

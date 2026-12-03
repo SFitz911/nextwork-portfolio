@@ -13,11 +13,17 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Design a 3D-Printable Bridge with AI](https://nextwork.ai/projects/8d7f8497-594a-41ac-bcdc-56433c04d7e5) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. I ran the whole constraint loop with real CAD and slicing tools on Linux, using my own brief, reasoning and OpenSCAD design: a five-panel-per-side truss with dovetail panel joints and half-lap floor and top beams. The 609.6 mm one-piece concept fails the 180 mm build volume, and the slicer produces no G-code for it. The 10 panels, 10 beams and a fit coupon fit on six plates. Sliced with PrusaSlicer under an A1-mini-like PLA 0.20 mm profile, they come to 254.5 g and 6.53 h, so build volume, mass and time all PASS. The 100 lb load stays unverified. Secret mission: a 0.28 mm preset saved only 8.8% of print time against a 10% target, so it FAILS (honest result). Partial because Bambu Studio and Claude Code aren't available here, and nothing was printed.
+**Status:** 🟡 Partial
 
 ## Overview
 
 A two-foot bridge from a printer that only fits 180 mm means the real design work is in how it splits. This repo goes from form choice to CAD, a build-volume check, plate layouts and sliced mass and time, and keeps the 100 lb goal clearly marked as untested.
+
+## Summary
+
+I ran the whole constraint loop with real CAD and slicing tools on Linux, using my own brief, reasoning and OpenSCAD design: a five-panel-per-side truss with dovetail panel joints and half-lap floor and top beams. The 609.6 mm one-piece concept fails the 180 mm build volume, and the slicer produces no G-code for it. The 10 panels, 10 beams and a fit coupon fit on six plates. Sliced with PrusaSlicer under an A1-mini-like PLA 0.20 mm profile, they come to 254.5 g and 6.53 h, so build volume, mass and time all PASS. The 100 lb load stays unverified. Secret mission: a 0.28 mm preset saved only 8.8% of print time against a 10% target, so it FAILS (honest result). Partial because Bambu Studio and Claude Code aren't available here, and nothing was printed.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai/blob/main/docs/verification.txt).
 
 ## Skills & tools
 

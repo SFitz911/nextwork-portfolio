@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Connect a Web App with Aurora](https://nextwork.ai/projects/921d7b78-ffa4-5e41-a5b5-aed76c78efad) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Create a web app that runs on EC2 and connect it to Aurora DB.*
-
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** ✅ Completed. On real AWS I turned the EC2 instance into the guide's Apache + PHP web server, pointed SamplePage.php at the Aurora MySQL writer endpoint, and submitted the form. Rows were stored in and rendered from Aurora, and a SQL-injection attempt was stored as plain text because the page uses prepared statements. Everything was torn down with no final snapshot.
+**Status:** ✅ Completed
 
 ## Overview
 
 This builds a web app on EC2 (Apache + PHP) that writes form input into an Aurora MySQL database and displays it. I kept the guide's `SamplePage.php` flow and improved two things. The DB credentials come from environment variables instead of a hard-coded file, and inserts use **prepared statements**, so the classic Bobby-Tables injection is stored as harmless text.
 
-**The guide's goals:**
+## Summary
 
-- 🧱 Create an Aurora MySQL Database.
-- 🌐 Build and connect a web app.
-- 🔗 Connect your database to the web app!!
-- ✨ Make magic happen - enter data through your web app, and see the data get stored in your Aurora database.
+On real AWS I turned the EC2 instance into the guide's Apache + PHP web server, pointed SamplePage.php at the Aurora MySQL writer endpoint, and submitted the form. Rows were stored in and rendered from Aurora, and a SQL-injection attempt was stored as plain text because the page uses prepared statements. Everything was torn down with no final snapshot.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,15 +36,6 @@ AWS, Terraform, Infrastructure as Code, moto (AWS mock), PHP, Apache, MySQL, Ama
 - `docker-compose.yml` and `web/Dockerfile`: php:8.3-apache with mysqli, plus MySQL 8.
 - `web-e2e.sh`: submits the form, attempts an injection, and checks rows in the DB.
 - `main.tf`: Aurora cluster, writer, EC2, and SGs (as in the previous project).
-
-## Steps (following the NextWork guide)
-
-1. Login with your IAM user
-2. Launch an EC2 instance for your web app
-3. Create an Aurora MySQL Database
-4. Create your web app
-5. Make your Web App Cool
-6. Check that it worked!
 
 ## How to run
 

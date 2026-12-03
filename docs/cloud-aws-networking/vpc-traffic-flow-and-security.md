@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [VPC Traffic Flow and Security](https://nextwork.ai/projects/fe5ed473-5874-57e1-a58f-d9b3d652330c) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Let's continue building our Amazon VPC!*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Deployed for real on AWS: the public route table (0.0.0.0/0 → IGW), the web security group (HTTP 80) and a custom network ACL. 8/8 checks passed against the live account, then everything was torn down.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 2 of the VPC series adds the traffic controls. A route table sends internet-bound traffic to the IGW. A stateful security group allows HTTP at the resource level. A stateless network ACL guards the subnet boundary.
 
-**The guide's goals:**
+## Summary
 
-- ☁️ An Amazon VPC (amazing!)
-- 🥅 A public subnet (woohoo!)
-- 🚪 An internet gateway (go you!)
-- 🚏 Create a route table.
-- 👮‍♀️ Create a security group.
-- 📋 Create a Network ACL (Network Access Control List).
-- Part 1: Build a Virtual Private Cloud
-- Part 2: You are here!
+Deployed for real on AWS: the public route table (0.0.0.0/0 → IGW), the web security group (HTTP 80) and a custom network ACL. 8/8 checks passed against the live account, then everything was torn down.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-vpc-traffic-flow-and-security/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,13 +33,6 @@ Amazon VPC, Subnets, CIDR, Terraform, Infrastructure as Code, boto3, moto (AWS m
 
 - `main.tf`: Part 1 resources, plus a public route table and association, a security group (HTTP in, all out), and a custom NACL.
 - `checks.py`: verifies the default route goes to the IGW, the SG has the HTTP rule, and the custom NACL is associated.
-
-## Steps (following the NextWork guide)
-
-1. Set up your VPC basics
-2. Create a route table
-3. Create a security group
-4. Create a Network ACL
 
 ## How to run
 

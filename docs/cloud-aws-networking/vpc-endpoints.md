@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [VPC Endpoints](https://nextwork.ai/projects/749fab76-0a0b-5822-9b31-c7863050c9bd) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Connect your VPC to other AWS services directly, no internet needed!*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Real AWS proof of the endpoint-only bucket policy: from the EC2 instance, S3 access through the gateway endpoint was allowed. With the endpoint removed from the route table, the same call got AccessDenied (explicit deny in the bucket policy). Re-attaching the endpoint allowed it again. Everything was torn down afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 This adds a **gateway VPC endpoint** so the instance reaches S3 over AWS's private network instead of the internet. It then locks the bucket with a policy that denies every request not arriving through that endpoint (`aws:sourceVpce`). The guide shows that this blocks even the console and your laptop.
 
-**The guide's goals:**
+## Summary
 
-- 🚪 Use VPC endpoints to directly access your S3 bucket from your VPC.
-- 🔐 Test your endpoint setup using an S3 security tool called bucket policies!
-- Part 1: Build a Virtual Private Cloud
-- Part 2: VPC Traffic Flow and Security
-- Part 3: Creating a Private Subnet
-- Part 4: Launching VPC Resources
-- Part 5: Testing VPC Connectivity
-- Part 6: VPC Peering
+Real AWS proof of the endpoint-only bucket policy: from the EC2 instance, S3 access through the gateway endpoint was allowed. With the endpoint removed from the route table, the same call got AccessDenied (explicit deny in the bucket policy). Re-attaching the endpoint allowed it again. Everything was torn down afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-vpc-endpoints/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,17 +33,6 @@ Amazon VPC, Subnets, CIDR, Terraform, Infrastructure as Code, boto3, moto (AWS m
 
 - `main.tf`: the access-S3 setup, plus `aws_vpc_endpoint` (Gateway, S3) on the public route table and an `aws_s3_bucket_policy` that denies unless `aws:sourceVpce` matches.
 - `checks.py`: verifies the endpoint type and service, the route-table attachment, and the policy condition.
-
-## Steps (following the NextWork guide)
-
-1. Set up your Architecture
-2. Connect to Your EC2 Instance
-3. Create Access Keys
-4. Connect to your S3 bucket
-5. Create an endpoint
-6. Create a super secure bucket policy
-7. Access your S3 bucket again!
-8. Access your S3 bucket (one last time)!
 
 ## How to run
 

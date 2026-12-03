@@ -12,23 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Set Up Kubernetes Deployment](https://nextwork.ai/projects/ca1e2f05-dd07-5e77-b83c-1e6a6516944c) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Prepare an app's backend for deployment with Kubernetes!*
-
 **Category:** Learning › System Design & Kubernetes  
-**Status:** ✅ Completed. I created a real Amazon ECR repository, built the Flask backend image, pushed it (`latest`, about 28.7 MB), and pulled it into a live EKS cluster where 3 replicas ran from it. The ECR repository, its images and the cluster were deleted right after.
+**Status:** ✅ Completed
 
 ## Overview
 
 Project 2 of the Kubernetes x AWS series: get a backend ready to deploy. The backend is a Flask + flask-restx API that searches Hacker News for a topic. I built it into a hardened container image (non-root, pinned deps), tested it, and pushed it to a registry, using a local `registry:2` container in place of Amazon ECR.
 
-**The guide's goals:**
+## Summary
 
-- 📥 Clone a backend application from GitHub.
-- 💿 Build a Docker image of the backend.
-- 🗃️ Push your image to an Amazon ECR repository.
-- 🤯 Troubleshoot installation and configuration errors - as a PRO student, get ready to face errors head-on and push your skills to the next level.
-- 💎 (Secret Mission) Dive into the backend code on GitHub.
-- Part 1: Launch a Kubernetes Cluster
+I created a real Amazon ECR repository, built the Flask backend image, pushed it (`latest`, about 28.7 MB), and pulled it into a live EKS cluster where 3 replicas ran from it. The ECR repository, its images and the cluster were deleted right after.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-kubernetes-deployment/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,13 +35,6 @@ Docker, Container images, Container registries, Amazon ECR (CLI), Flask, flask-r
 - `backend/Dockerfile`: Python 3.12 alpine image that runs as a non-root user.
 - `push-image.sh`: build, tag, and push to a local registry at `localhost:5050`, mirroring the `docker tag` and `docker push` flow from ECR.
 - `ecr-commands.md`: the exact AWS commands for real ECR (create repository with scan-on-push, log in, tag, push).
-
-## Steps (following the NextWork guide)
-
-1. Set up EC2 and EKS
-2. Pull the Code for your Backend
-3. Build a Container Image for Your Backend
-4. Push Your Container Image to Amazon ECR
 
 ## How to run
 

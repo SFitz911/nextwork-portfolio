@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Set Up Hermes Agent for Free](https://nextwork.ai/projects/f1f2d67d-98f8-44a3-966f-45d6515d43c5) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Install a self-hosted AI agent and have it build a working web app for you.*
-
 **Category:** Learning › AI Agents & MCP  
-**Status:** ✅ Completed. Hermes Agent, running on a free OpenRouter model, built the Pomodoro app from one prompt. A headless browser test confirms the app works. The secret mission (texting the agent from a phone) isn't done.
+**Status:** ✅ Completed
 
 ## Overview
 
 I used a self-hosted AI agent (Hermes Agent) connected to a free model on OpenRouter and asked it, in one prompt, to build a Pomodoro timer as a single offline HTML file. `index.html` is exactly what the agent wrote, unedited. `docs/hermes-transcript.txt` is the agent's reply, and the tests drive the app in headless Chrome to prove it works.
 
-**The guide's goals:**
+## Summary
 
-- A self-hosted Hermes Agent connected to a free AI Model.
-- A working Pomodoro timer app built entirely by the agent from one prompt.
-- A screenshot and conversation transcript proving an AI wrote working software for you.
-- Secret Mission: Text your agent an app idea from your phone.
+Hermes Agent, running on a free OpenRouter model, built the Pomodoro app from one prompt. A headless browser test confirms the app works. The secret mission (texting the agent from a phone) isn't done.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-hermes-agent-for-free/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -39,14 +36,6 @@ AI agents, Hermes Agent, OpenRouter, Prompting, HTML/CSS/JS, Playwright
 - `docs/hermes-transcript.txt`: the agent's final answer (the proof).
 - `docs/screenshot.png` and `docs/running.png`: headless-Chrome screenshots, idle and counting down.
 - `tests/pomodoro.test.mjs`: a browser test of start, pause, reset, and the break tab, plus checks for no external dependencies.
-
-## Steps (following the NextWork guide)
-
-1. Install Hermes Agent
-2. Connect a Free Model via OpenRouter
-3. Start Your First Conversation
-4. Have the Agent Build You an App
-5. Capture Your Proof
 
 ## How to run
 

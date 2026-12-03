@@ -13,11 +13,17 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Create a Cancer Care Family Brief](https://nextwork.ai/projects/a3e806c9-54c6-4e29-9cc2-49f4107b2ae2) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. Built the brief workflow with my own organiser on a fictional case I wrote (Riley: lung adenocarcinoma with an indeterminate adrenal spot and pending gene tests). The brief keeps confirmed, suspicious, unresolved and pending findings in separate sections and refuses to render if a stage is marked confirmed or if there are more than 3 actions or 5 questions. A shortlist script queried the live ClinicalTrials.gov API, found 37 recruiting trials with a Houston site, and kept 5, each labelled eligibility unknown with the reasons it might not fit. It also lists 3 second-opinion routes. Secret mission: a mock appointment update moved three pending results to confirmed, added the adrenal biopsy, replaced the plan and appended to the care log; re-applying it is refused. Partial because Antigravity, the third-party skill and a restricted Google Doc weren't used: sharing is a local single-copy stand-in.
+**Status:** 🟡 Partial
 
 ## Overview
 
 A family brief is useful only if a suspicion never reads as a fact. This repo encodes that rule in the data: each finding carries a certainty level and a source, the renderer enforces the limits, and trial results stay conditional until a site confirms eligibility.
+
+## Summary
+
+Built the brief workflow with my own organiser on a fictional case I wrote (Riley: lung adenocarcinoma with an indeterminate adrenal spot and pending gene tests). The brief keeps confirmed, suspicious, unresolved and pending findings in separate sections and refuses to render if a stage is marked confirmed or if there are more than 3 actions or 5 questions. A shortlist script queried the live ClinicalTrials.gov API, found 37 recruiting trials with a Houston site, and kept 5, each labelled eligibility unknown with the reasons it might not fit. It also lists 3 second-opinion routes. Secret mission: a mock appointment update moved three pending results to confirmed, added the adrenal biopsy, replaced the plan and appended to the care log; re-applying it is refused. Partial because Antigravity, the third-party skill and a restricted Google Doc weren't used: sharing is a local single-copy stand-in.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-create-a-cancer-care-family-brief/blob/main/docs/verification.txt).
 
 ## Skills & tools
 

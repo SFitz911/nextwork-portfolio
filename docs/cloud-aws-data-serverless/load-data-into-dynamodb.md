@@ -12,20 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Load Data into DynamoDB](https://nextwork.ai/projects/8bd82466-f5ee-569e-9125-2c4c6ce7a07f) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Let's learn about non-relational databases with Amazon DynamoDB!*
-
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** ✅ Completed. Created the 4 DynamoDB tables (on-demand) on real AWS, loaded them with the guide's `batch-write-item` commands, and read items back with `get-item`, `scan` counts and a partition-key query. Everything was torn down afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 This project introduces non-relational data with Amazon DynamoDB. You create tables keyed by partition (and sort) keys, bulk-load JSON with `batch-write-item` from CloudShell, and edit items. The flexible schema means items in the same table can have different attributes.
 
-**The guide's goals:**
+## Summary
 
-- 🌟 Create a table with Amazon DynamoDB
-- ⬆️ Upload data into DynamoDB using AWS CloudShell
-- 🔧 Edit data in your DynamoDB tables
+Created the 4 DynamoDB tables (on-demand) on real AWS, loaded them with the guide's `batch-write-item` commands, and read items back with `get-item`, `scan` counts and a partition-key query. Everything was torn down afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-load-data-into-dynamodb/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -37,13 +35,6 @@ AWS, Terraform, Infrastructure as Code, moto (AWS mock), Amazon DynamoDB, NoSQL 
 - `data/*.json`: sample items in DynamoDB's batch-write format.
 - `load_data.py`: the boto3 version of the CloudShell `batch-write-item` loop. `cli-commands.sh` has the original AWS CLI commands.
 - `checks.py`: confirms load counts, scans, and an item edit.
-
-## Steps (following the NextWork guide)
-
-1. Login with your IAM user
-2. Create your first DynamoDB table
-3. Create DynamoDB tables with AWS CloudShell
-4. Load Data into Your Tables
 
 ## How to run
 

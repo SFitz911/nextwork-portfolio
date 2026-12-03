@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Welcome to the Lex Chatbot series!](https://nextwork.ai/projects/b8a94149-158f-5c63-9ce2-309eddc98c64) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*In this series, you'll create an AI-powered banking assistant! Designed for absolute beginners.*
-
 **Category:** Learning › AWS Chatbots (Amazon Lex)  
-**Status:** ✅ Completed. This is a concepts lesson (no AWS build): AI, NLU, dialog management, integration. I wrote it up as notes and made the three components concrete with a tiny runnable demo in the local Lex-style simulator.
+**Status:** ✅ Completed
 
 ## Overview
 
 The series kickoff explains what AI is and how a chatbot is built from three parts: natural language understanding, dialog management, and integration. That sets up the BankerBot build in the following projects.
 
-**The guide's goals:**
+## Summary
 
-- Greet users and understand different ways people ask for help
-- Recognize specific banking terms and account types
-- Retrieve account balances using backend logic
-- Remember user information to create smoother conversations
-- 🤝 Step-by-step instructions guide you through each project. You've got this!
-- 🎥 Live demos of every project on YouTube if you prefer to watch and follow along.
-- 📖 Clear explanations of chatbot concepts as we go (no confusing jargon).
-- 📝 Line-by-line explanations of any code (no coding experience needed at all).
+This is a concepts lesson (no AWS build): AI, NLU, dialog management, integration. I wrote it up as notes and made the three components concrete with a tiny runnable demo in the local Lex-style simulator.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-welcome-to-the-lex-chatbot-series/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,13 +33,6 @@ Conversational AI concepts, NLU, Dialog management, Amazon Lex (concepts), Pytho
 
 - `CONCEPTS.md`: notes mapping each chatbot component to Amazon Lex features.
 - `demo.py`: a minimal bot showing intent classification, the confidence threshold, and fallback in action (uses `simulator/lexsim.py`).
-
-## Steps (following the NextWork guide)
-
-1. First things first
-2. What is AI?
-3. How do you build a chatbot?
-4. Ready for the first challenge?
 
 ## How to run
 

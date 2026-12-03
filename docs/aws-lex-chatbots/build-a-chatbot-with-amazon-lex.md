@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Build a Chatbot with Amazon Lex](https://nextwork.ai/projects/143bcc99-ef5a-58e7-96f0-45d7c00b761a) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Let's set up your very own chatbot... in just one hour!*
-
 **Category:** Learning › AWS Chatbots (Amazon Lex)  
-**Status:** ✅ Completed. Built BankerBot on real Amazon Lex V2 (WelcomeIntent with 7 utterances and rotating replies, plus a custom FallbackIntent) and chatted with it through the Lex runtime: greetings went to WelcomeIntent and "what is the weather on Mars" went to FallbackIntent. The bot and its role were deleted afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 Part 1 of the Lex series. You create BankerBot, a WelcomeIntent trained on greeting utterances, and a FallbackIntent for anything the bot doesn't understand. Responses use message groups with variations so the bot doesn't sound robotic.
 
-**The guide's goals:**
+## Summary
 
-- Part 1: You are here!
-- Part 2: Add Custom Slots to a Lex Chatbot
-- Part 3: Connect Amazon Lex with Lambda
-- Part 4: Save User Info with a Lex Chatbot
+Built BankerBot on real Amazon Lex V2 (WelcomeIntent with 7 utterances and rotating replies, plus a custom FallbackIntent) and chatted with it through the Lex runtime: greetings went to WelcomeIntent and "what is the weather on Mars" went to FallbackIntent. The bot and its role were deleted afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-chatbot-with-amazon-lex/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -38,13 +35,6 @@ Amazon Lex V2, Conversational AI, Intents & utterances, NLU, Python, pytest, Ter
 - `simulator/lexsim.py`: the local Lex V2-style runtime (shared across the series).
 - `tests/test_part1.py`: greeting variations, fuzzy matching, and fallback.
 - `lex.tf`: `aws_lexv2models_bot`, bot locale, and WelcomeIntent.
-
-## Steps (following the NextWork guide)
-
-1. Set up your Lex chatbot
-2. Create your first intent
-3. Manage FallbackIntent
-4. WOAH! Did you just complete a project?
 
 ## How to run
 

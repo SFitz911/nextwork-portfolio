@@ -13,10 +13,8 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [AI Security Scanner for Python](https://nextwork.ai/projects/7303f8f5-e0c4-5469-8727-b19d56edf6f5) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a CLI tool that uses Gemini AI to scan Python code for security vulnerabilities.*
-
 **Category:** Learning › AI Security  
-**Status:** ✅ Completed. The CLI finds all 4 planted vulnerabilities with exact lines, an LLM reviews each one and writes the fix, and severities are color-coded (secret mission). The LLM is a local Ollama model instead of Gemini, with the same prompt and JSON contract.
+**Status:** ✅ Completed
 
 **Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f038d600-9596-5ea4-995f-7fa0916693b5)
 
@@ -24,12 +22,11 @@
 
 This command-line tool sends each Python file, with line numbers, to an LLM along with a security-expert prompt. It parses the JSON findings (line, type, severity, fix) and prints them sorted by severity with colors. `samples/vulnerable_app.py` has 4 planted bugs (SQL injection, MD5 password hashing, shell injection, and a hard-coded key). `samples/safe_app.py` is the fixed version.
 
-**The guide's goals:**
+## Summary
 
-- 🔑 Connected to Gemini API with a securely stored API key.
-- 🛡️ Crafted a security prompt that catches SQL injection, weak hashing, and command injection.
-- 🔍 Scanned real Python files and found 4 vulnerabilities.
-- 💎 Secret Mission: Color-coded severity ratings to prioritize what to fix first.
+The CLI finds all 4 planted vulnerabilities with exact lines, an LLM reviews each one and writes the fix, and severities are color-coded (secret mission). The LLM is a local Ollama model instead of Gemini, with the same prompt and JSON contract.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,16 +38,6 @@ LLM-assisted code review, Prompt engineering, Python security, Ollama, CLI desig
 - `samples/`: the vulnerable and fixed sample files.
 - `test_scanner.py`: the static detector (4/4 on the vulnerable file, 0 on the fixed one) plus the LLM review of each finding.
 - `docs/scan-output.txt`: real scanner output from the verification run.
-
-## Steps (following the NextWork guide)
-
-1. Get Gemini API Key
-2. Set Up Your Virtual Environment
-3. Install Packages
-4. Connect to Gemini
-5. Add Security Expertise
-6. Scan Real Files
-7. Test Your Scanner
 
 ## How to run
 

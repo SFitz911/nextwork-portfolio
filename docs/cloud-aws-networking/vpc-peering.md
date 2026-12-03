@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [VPC Peering](https://nextwork.ai/projects/fd75209e-d2a1-5bdd-90e8-bdb9ee49de16) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Worlds collide - let's get TWO VPCs to talk to each other!*
-
 **Category:** Learning › Cloud & AWS Networking  
-**Status:** ✅ Completed. Deployed two VPCs (10.1.0.0/16 and 10.2.0.0/16) with an active peering connection on real AWS, and pinged VPC 2's instance by its private IP from VPC 1 (4/4 replies). Everything was torn down afterwards.
+**Status:** ✅ Completed
 
 ## Overview
 
 This connects two VPCs (10.1.0.0/16 and 10.2.0.0/16) privately with a peering connection. The guide's key lesson is that peering alone isn't enough: each VPC's route table needs a route to the other's CIDR through the peering connection, and security groups must allow the traffic (ICMP for the ping test).
 
-**The guide's goals:**
+## Summary
 
-- ☁️ An Amazon VPC (amazing!)
-- 🥅 A public subnet (woohoo!)
-- 🚪 An internet gateway (go you!)
-- 🚏 A route table (so good!)
-- 👮‍♀️ A security group (say whaaat!)
-- 📋 A Network ACL, aka Network Access Control List (super cool!)
-- 🚷 A private subnet (no way!)
-- 🚧 A private route table (you superstar!)
+Deployed two VPCs (10.1.0.0/16 and 10.2.0.0/16) with an active peering connection on real AWS, and pinged VPC 2's instance by its private IP from VPC 1 (4/4 replies). Everything was torn down afterwards.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-vpc-peering/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,16 +33,6 @@ Amazon VPC, Subnets, CIDR, Terraform, Infrastructure as Code, boto3, moto (AWS m
 
 - `main.tf`: `for_each` over two VPCs (subnet, IGW, route table, SG, instance) plus an auto-accepted peering connection, with peer routes in both directions.
 - `checks.py`: verifies the peering is active, routes run both ways, and instances sit in the right CIDRs.
-
-## Steps (following the NextWork guide)
-
-1. Set up your VPCs in Minutes
-2. Create a Peering Connection
-3. Update Route Tables
-4. Launch EC2 Instances
-5. Connect to Instance 1
-6. Connect to Instance 1 (round two!)
-7. Test VPC Peering
 
 ## How to run
 

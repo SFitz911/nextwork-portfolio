@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Break a Distributed System on Purpose](https://nextwork.ai/projects/56330f0f-e0c6-474e-bda9-d625ff412ba0) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a 3-node key-value store and observe the CAP theorem firsthand.*
-
 **Category:** Learning › System Design & Kubernetes  
-**Status:** ✅ Completed. I built the 3-node cluster and ran every experiment on Docker: CP-mode partition, AP-mode split-brain, and the secret mission (timestamp last-write-wins merge when the partition heals). The scripted experiment passed.
+**Status:** ✅ Completed
 
 ## Overview
 
 A 3-node in-memory key-value store. Each node is a Flask container that replicates writes to its peers. Disconnecting a node from the Docker network simulates a partition and forces the CAP trade-off. In **CP** mode, writes are rejected unless every peer acknowledges them. In **AP** mode, writes always succeed and the nodes diverge (split-brain). For the secret mission, every value carries a timestamp, and a `/sync` anti-entropy endpoint merges diverged nodes with last-write-wins.
 
-**The guide's goals:**
+## Summary
 
-- A running 3-node distributed cluster built with Python, Flask, and Docker.
-- Firsthand evidence of the CAP theorem by observing how a network partition forces a choice between consistency and availability.
-- A clear mental model of CP vs AP systems that maps to real-world databases like PostgreSQL and Cassandra.
-- Secret Mission: Add timestamp-based conflict resolution so nodes can automatically merge diverged data when the partition heals.
+I built the 3-node cluster and ran every experiment on Docker: CP-mode partition, AP-mode split-brain, and the secret mission (timestamp last-write-wins merge when the partition heals). The scripted experiment passed.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -37,13 +34,6 @@ Distributed systems, CAP theorem, Replication, Network partitions, Split-brain, 
 - `app.py`: a node with `GET/PUT /data/<key>`, `POST /replicate`, `GET/POST /mode` (CP/AP switch at runtime) and `POST /sync` (anti-entropy pull from peers, merged by timestamp).
 - `docker-compose.yml`: three nodes on a named `capnet` bridge network, ports 5001-5003.
 - `experiment.sh`: an automated run of the whole guide. It covers normal replication, partitioning node3, a rejected write in CP mode, a split-brain write in AP mode, then healing and resolving the conflict.
-
-## Steps (following the NextWork guide)
-
-1. Set Up the Project and Build the Node
-2. Launch the Cluster and Test Normal Operation
-3. Simulate a Network Partition in CP Mode
-4. Switch to AP Mode and Observe Split-Brain
 
 ## How to run
 

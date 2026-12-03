@@ -12,25 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Deploy Backend with Kubernetes](https://nextwork.ai/projects/090a4709-f1f4-5d95-ae4d-b8199bf808ed) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Welcome to the final project in our Kubernetes x AWS series!*
-
 **Category:** Learning › System Design & Kubernetes  
-**Status:** ✅ Completed. I deployed the backend to a real Amazon EKS cluster from Amazon ECR: 3/3 replicas across 3 nodes behind a NodePort Service. `/healthz` returned ok, and `/contents/aws` returned 17 Hacker News stories through the Service. When I terminated a node, EKS replaced it and the Deployment went back to 3/3. Everything (Service, cluster, node group, ECR) was deleted right after.
+**Status:** ✅ Completed
 
 ## Overview
 
 This is the series finale: cluster → image → registry → manifests → `kubectl apply` → reach the app. I ran the whole pipeline locally. The secret mission (verify the deployment) was done from the CLI: rollout status, pods spread across nodes, and a live request through the NodePort.
 
-**The guide's goals:**
+## Summary
 
-- Deploy an EKS cluster, which is a group of containers that EKS (Elastic Kubernetes Service) will manage.
-- Build a container image, which packages up an app's backend code that you want to deploy into a format that Kubernetes can run.
-- Set up manifest files, which are instructions that tell Kubernetes how to deploy and run your container image on your EKS cluster.
-- 🚢 Set up the backend of an app for deployment.
-- ⬇️ Install kubectl.
-- 🚀 Deploy the backend on a Kubernetes cluster.
-- 💎 (Secret Mission) Track your Kubernetes deployment using EKS.
-- Part 1: Launch a Kubernetes Cluster
+I deployed the backend to a real Amazon EKS cluster from Amazon ECR: 3/3 replicas across 3 nodes behind a NodePort Service. `/healthz` returned ok, and `/contents/aws` returned 17 Hacker News stories through the Service. When I terminated a node, EKS replaced it and the Deployment went back to 3/3. Everything (Service, cluster, node group, ECR) was deleted right after.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-deploy-backend-with-kubernetes/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -41,15 +34,6 @@ Kubernetes, kubectl apply, Deployments, NodePort Services, kind, Docker, Self-he
 - `backend/`: containerized Flask backend (my re-implementation of the guide's app).
 - `k8s/flask-deployment.yaml` and `k8s/flask-service.yaml`: the manifests.
 - `deploy.sh`: builds the image, loads it into kind (standing in for an ECR pull), applies the manifests, waits for the rollout, calls `/contents/<topic>` through the Service, deletes a pod to show self-healing, then cleans up.
-
-## Steps (following the NextWork guide)
-
-1. Set up your EKS cluster
-2. Pull the Code for your Backend
-3. Build a Container Image for Your Backend
-4. Push Your Container Image to Amazon ECR
-5. Set Up Your App for Deployment
-6. Deploy Your Backend Application
 
 ## How to run
 

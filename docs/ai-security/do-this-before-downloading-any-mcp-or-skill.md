@@ -12,21 +12,18 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Do this before downloading any MCP or Skill](https://nextwork.ai/projects/e933f851-f343-4108-adbb-e62482dede58) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Build a repeatable safety-checking workflow to vet MCP servers and skills.*
-
 **Category:** Learning › AI Security  
-**Status:** ✅ Completed. The six-area safety prompt, the reusable `safety-reviewer` skill (secret mission), and a static vetting script are built. I vetted a real skill (Anthropic's public `pdf` skill): Claude Code loaded the `safety-reviewer` skill and gathered the evidence, and a model answered the six-area prompt with file:line citations and a verdict (INSTALL WITH LIMITS). The models are substitutes for Claude.
+**Status:** ✅ Completed
 
 ## Overview
 
 The habit this project builds: never install an MCP server or skill on vibes. `SAFETY-PROMPT.md` makes an AI reviewer answer six concrete risk areas with file:line evidence. `vet.py` gathers that evidence statically, without running anything, and `skills/safety-reviewer/SKILL.md` makes it automatic.
 
-**The guide's goals:**
+## Summary
 
-- A structured safety prompt that forces Claude to examine six specific risk areas instead of giving a vague "looks fine" answer.
-- Hands-on experience vetting a real skill from Anthropic's public skills repository, so you know what trustworthy code actually looks like.
-- A reusable Claude skill that triggers this safety review automatically whenever you paste a link for vetting.
-- Secret Mission: Build your own "safety-reviewer" skill from scratch and upload it to Claude.
+The six-area safety prompt, the reusable `safety-reviewer` skill (secret mission), and a static vetting script are built. I vetted a real skill (Anthropic's public `pdf` skill): Claude Code loaded the `safety-reviewer` skill and gathered the evidence, and a model answered the six-area prompt with file:line citations and a verdict (INSTALL WITH LIMITS). The models are substitutes for Claude.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-do-this-before-downloading-any-mcp-or-skill/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
@@ -40,11 +37,6 @@ AI supply-chain security, Prompt design, Agent skills, Static analysis, Python
 - `docs/vet-anthropic-pdf-skill.md`: the report for Anthropic's public `pdf` skill.
 - `docs/claude-code-session.md`: a live Claude Code session (free OpenRouter model) that invokes the `safety-reviewer` skill on the cloned `pdf` skill, lists its files, and runs `vet.py`. The free tier's daily limit cut it off before the written judgment.
 - `review_with_llm.py` + `docs/llm-safety-review.md`: the judgment step, which is the guide's "paste the prompt into Claude" step. It sends SAFETY-PROMPT.md and the vet.py evidence to a local model (qwen2.5:3b via Ollama), which answers all six areas with file:line evidence and the verdict.
-
-## Steps (following the NextWork guide)
-
-1. Set Up Claude
-2. Vet a Real Skill
 
 ## How to run
 

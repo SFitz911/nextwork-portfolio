@@ -13,11 +13,17 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Fix Slow Wi-Fi with Claude Code](https://nextwork.ai/projects/991c3210-71aa-4e2e-a745-ea9081d0533a) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. Ran the whole measure → audit → one-change-at-a-time loop in a Linux lab, using my own meter, browser script and write-up. A mock "LabNet AX1800" admin page runs in one network namespace and the 'laptop' in another, and downloads are paced by a rate model of the Wi-Fi settings. The meter logs every run to wifi-results.csv. A headless-Chromium session logged in, exported the config before any change, and read back every save. Three proposals: legacy b/g → All took the desk from 12.1 to 39.7 Mbps, and enabling 5 GHz took it to 402.4. Channel Auto made no difference at the desk and was reverted, but the bedroom retest (secret mission) showed it lifting 21.9 → 33.7 Mbps, so it went back on. What's left in the bedroom is coverage. Partial because there's no real router, Wi-Fi, Mac or Claude Code with Chrome.
+**Status:** 🟡 Partial
 
 ## Overview
 
 A slow-Wi-Fi fix should be measured, not guessed. I logged a baseline, backed up the router config, changed one setting at a time with a browser script that reads each value back, and kept only changes that moved the median. A retest from the worst room then split what configuration fixed from what only coverage can fix.
+
+## Summary
+
+Ran the whole measure → audit → one-change-at-a-time loop in a Linux lab, using my own meter, browser script and write-up. A mock "LabNet AX1800" admin page runs in one network namespace and the 'laptop' in another, and downloads are paced by a rate model of the Wi-Fi settings. The meter logs every run to wifi-results.csv. A headless-Chromium session logged in, exported the config before any change, and read back every save. Three proposals: legacy b/g → All took the desk from 12.1 to 39.7 Mbps, and enabling 5 GHz took it to 402.4. Channel Auto made no difference at the desk and was reverted, but the bedroom retest (secret mission) showed it lifting 21.9 → 33.7 Mbps, so it went back on. What's left in the bedroom is coverage. Partial because there's no real router, Wi-Fi, Mac or Claude Code with Chrome.
+
+The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-fix-slow-wi-fi-with-claude-code/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
