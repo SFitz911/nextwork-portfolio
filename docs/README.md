@@ -51,9 +51,9 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Build a Resumable LangGraph Workflow | ✅ Completed | [docs](ai-solutions-engineering/build-a-resumable-langgraph-workflow.md) | [repo](https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow) |
 | Connect the Triage Workflow to Linear | 🟡 Partially completed | [docs](ai-solutions-engineering/connect-the-triage-workflow-to-linear.md) | [repo](https://github.com/SFitz911/nextwork-connect-the-triage-workflow-to-linear) |
 | Build an AI Triage Control Room | 🟡 Partially completed | [docs](ai-solutions-engineering/build-an-ai-triage-control-room.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-triage-control-room) |
-| Deploy Linear Triage to Cloud Run | 📝 Documented only | [docs](ai-solutions-engineering/deploy-linear-triage-to-cloud-run.md) | [repo](https://github.com/SFitz911/nextwork-deploy-linear-triage-to-cloud-run) |
+| Deploy Linear Triage to Cloud Run | 🟡 Partially completed | [docs](ai-solutions-engineering/deploy-linear-triage-to-cloud-run.md) | [repo](https://github.com/SFitz911/nextwork-deploy-linear-triage-to-cloud-run) |
 | Observe Agent Workflows with Langfuse | 🟡 Partially completed | [docs](ai-solutions-engineering/observe-agent-workflows-with-langfuse.md) | [repo](https://github.com/SFitz911/nextwork-observe-agent-workflows-with-langfuse) |
-| Use Linear and GitHub to Ship AI Fixes | 📝 Documented only | [docs](ai-solutions-engineering/use-linear-and-github-to-ship-ai-fixes.md) | [repo](https://github.com/SFitz911/nextwork-use-linear-and-github-to-ship-ai-fixes) |
+| Use Linear and GitHub to Ship AI Fixes | 🟡 Partially completed | [docs](ai-solutions-engineering/use-linear-and-github-to-ship-ai-fixes.md) | [repo](https://github.com/SFitz911/nextwork-use-linear-and-github-to-ship-ai-fixes) |
 | Route AI Requests with LiteLLM | 🟡 Partially completed | [docs](ai-solutions-engineering/route-ai-requests-with-litellm.md) | [repo](https://github.com/SFitz911/nextwork-route-ai-requests-with-litellm) |
 | Build a Custom Agent Harness | ✅ Completed | [docs](ai-solutions-engineering/build-a-custom-agent-harness.md) | [repo](https://github.com/SFitz911/nextwork-build-a-custom-agent-harness) |
 | Run a Stateful Agent on Agent Substrate | 🟡 Partially completed | [docs](ai-solutions-engineering/run-a-stateful-agent-on-agent-substrate.md) | [repo](https://github.com/SFitz911/nextwork-run-a-stateful-agent-on-agent-substrate) |
@@ -88,7 +88,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 
 | Project | Status | Docs | Repo |
 |---|---|---|---|
-| Automate Your Calendar with AI | 📝 Documented only | [docs](everyday-ai/automate-your-calendar-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-calendar-with-ai) |
+| Automate Your Calendar with AI | 🟡 Partially completed | [docs](everyday-ai/automate-your-calendar-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-calendar-with-ai) |
 | Getting Started with ChatGPT | 🟡 Partially completed | [docs](everyday-ai/getting-started-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-chatgpt) |
 | Automating daily tasks with ChatGPT | 🟡 Partially completed | [docs](everyday-ai/automating-daily-tasks-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-automating-daily-tasks-with-chatgpt) |
 | Build a job hunt agent with ChatGPT | 🟡 Partially completed | [docs](everyday-ai/build-a-job-hunt-agent-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-build-a-job-hunt-agent-with-chatgpt) |
@@ -112,7 +112,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Automating AI updates on X with Grok | 🟡 Partially completed | [docs](content-creation/automating-ai-updates-on-x-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-automating-ai-updates-on-x-with-grok) |
 | Build an AI Content Agency with Grok Bot | 🟡 Partially completed | [docs](content-creation/build-an-ai-content-agency-with-grok-bot.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-content-agency-with-grok-bot) |
 | Edit Videos with AI | 📝 Documented only | [docs](content-creation/edit-videos-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-ai) |
-| Edit Videos with Claude Code | 📝 Documented only | [docs](content-creation/edit-videos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) |
+| Edit Videos with Claude Code | 🟡 Partially completed | [docs](content-creation/edit-videos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-edit-videos-with-claude-code) |
 | Build a Blog Writing Crew with CrewAI | ✅ Completed | [docs](content-creation/build-a-blog-writing-crew-with-crewai.md) | [repo](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai) |
 | Viral Carousels with Claude x Paper | 🟡 Partially completed | [docs](content-creation/viral-carousels-with-claude-x-paper.md) | [repo](https://github.com/SFitz911/nextwork-viral-carousels-with-claude-x-paper) |
 | Video Editing with Claude x Remotion | 🟡 Partially completed | [docs](content-creation/video-editing-with-claude-x-remotion.md) | [repo](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion) |

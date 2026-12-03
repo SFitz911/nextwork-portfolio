@@ -4,6 +4,7 @@
 
 | Project | Status | Docs | Repo | Guide |
 |---|---|---|---|---|
+| Automate Your Calendar with AI | 🟡 Partially completed | [docs](automate-your-calendar-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-calendar-with-ai) | [guide](https://nextwork.ai/projects/6ac4b62d-0558-51eb-a3cc-89522aa5cf45) |
 | Getting Started with ChatGPT | 🟡 Partially completed | [docs](getting-started-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-getting-started-with-chatgpt) | [guide](https://nextwork.ai/projects/aff83d67-c63c-4deb-8dcb-7b20e9f6a93b) |
 | Automating daily tasks with ChatGPT | 🟡 Partially completed | [docs](automating-daily-tasks-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-automating-daily-tasks-with-chatgpt) | [guide](https://nextwork.ai/projects/b6fbdf6e-c54f-4008-bd49-cb8f241393c2) |
 | Build a job hunt agent with ChatGPT | 🟡 Partially completed | [docs](build-a-job-hunt-agent-with-chatgpt.md) | [repo](https://github.com/SFitz911/nextwork-build-a-job-hunt-agent-with-chatgpt) | [guide](https://nextwork.ai/projects/70569d0a-373a-467f-951d-a9cc7e27efb4) |
@@ -17,5 +18,4 @@
 | Build a business idea agent with Grok | 🟡 Partially completed | [docs](build-a-business-idea-agent-with-grok.md) | [repo](https://github.com/SFitz911/nextwork-build-a-business-idea-agent-with-grok) | [guide](https://nextwork.ai/projects/471a4e8b-17f3-4917-a64a-731588fd6561) |
 | Find Student Discounts with AI | 🟡 Partially completed | [docs](find-student-discounts-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-find-student-discounts-with-ai) | [guide](https://nextwork.ai/projects/60dea08b-8bdb-4824-8bec-e2f3acc8893e) |
 | Find Internships with AI | 🟡 Partially completed | [docs](find-internships-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-find-internships-with-ai) | [guide](https://nextwork.ai/projects/bf9da588-3a76-4146-95bf-4901d39b0ba6) |
-| Automate Your Calendar with AI | 📝 Documented only | [docs](automate-your-calendar-with-ai.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-calendar-with-ai) | [guide](https://nextwork.ai/projects/6ac4b62d-0558-51eb-a3cc-89522aa5cf45) |
 | Gemini AI Email Assistant | 📝 Documented only | [docs](gemini-ai-email-assistant.md) | [repo](https://github.com/SFitz911/nextwork-gemini-ai-email-assistant) | [guide](https://nextwork.ai/projects/51572738-9a67-4c79-83f6-47e3c5ad40cf) |
