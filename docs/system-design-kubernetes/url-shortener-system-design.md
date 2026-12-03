@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-url-shortener-system-design](https://github.com/SFitz911/nextwork-url-shortener-system-design) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/02a35a5b-1d8b-43ee-9982-6ceef44145e5) |
+| **Proof** | [my NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -16,6 +17,8 @@
 
 **Category:** Learning › System Design & Kubernetes
 **Status:** ✅ Completed. Every step in the guide, plus the secret mission (rate limiting), was built and tested end to end on Docker. See [Test evidence](#test-evidence).
+
+**Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/02a35a5b-1d8b-43ee-9982-6ceef44145e5)
 
 ## Overview
 

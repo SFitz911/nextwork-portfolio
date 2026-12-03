@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-audit-your-home-network-with-claude-code](https://github.com/SFitz911/nextwork-audit-your-home-network-with-claude-code) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/a5e026da-ccaa-4458-b593-21e99b5e61d9) |
 
@@ -15,11 +15,11 @@
 *Build a privacy-conscious CLI that audits your home gateway safely.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs Claude Code, which needs a signed-in Anthropic (Claude) account; physical hardware, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The guide's scanner.js (pinned systeminformation 5.33.19 and @runonflux/nat-upnp 2.2.0) ran unchanged against a lab home network built from two Linux network namespaces. A mock router provides telnet, an admin page, SSDP and a UPnP IGD with 2 mappings, and a fake nmcli reports Wi-Fi details. The safe-target refusal, sanitized report, three hardening changes, a before/after score of 20 → 39 and the secret-mission 30-minute watcher all ran. It's partial because it never touched a real home router, Claude Code was replaced by a local model (its explanation was reviewed and errors noted), Node 24 was used instead of the pinned 26.13.0, and Linux exposed a Wi-Fi classifier gap.
 
 ## Overview
 
-Build a privacy-conscious CLI that audits your home gateway safely. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+A home router audit is only useful if it's safe to run and safe to share. This build keeps the scanner locked to the private default gateway, saves only redacted evidence, and proves a router change with a before/after score. It runs against a mock router in isolated network namespaces, so nothing real gets probed.
 
 **The guide's goals:**
 
@@ -30,12 +30,16 @@ Build a privacy-conscious CLI that audits your home gateway safely. This repo do
 
 ## Skills & tools
 
-Network auditing, UPnP, Wi-Fi security, Claude Code
+Node.js, systeminformation, UPnP / SSDP, Linux network namespaces, Privacy-preserving reporting, Change detection
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `package.json`, `CLAUDE.md` (the guide's exact safety rules) and `scanner.js` (the guide's final full code, unchanged).
+- `lab/lab.sh`: `up` creates namespaces `nwrouter` (192.168.50.1) and `nwclient` (192.168.50.23, default gateway .1) joined by a veth pair; `run` executes inside the client namespace with `lab/fakebin` first on PATH; `restart` and `down` too. `lab/mock_router.py` reads `lab/router_state.json` and listens on TCP 80, TCP 23 (when telnet is on), SSDP and a UPnP IGD on :5000 that answers only GetGenericPortMappingEntry; any other action gets fault 401. `lab/fakebin/nmcli` invents an SSID, BSSIDs and 5 neighbour APs.
+- `docs/01-before-scan.txt`: score 20/100, coverage 80%, telnet HIGH, UPnP 2 mappings, `wpa-psk` HIGH, 3 APs on the channel. `docs/02-boundary-tests.txt`: a namespace whose gateway is the public 203.0.113.1 stops before probing, `--target 8.8.8.8` is ignored, and `--dns bogus` is rejected. `docs/upnp-actions-seen-by-router.txt` shows the router only ever received GetGenericPortMappingEntry.
+- `tools/explain_local.py` → `docs/03-explanation-local-model.md` (qwen2.5:3b, given only sanitized-report.json and the guide's boundary prompt) and `docs/03b-explanation-review.md` (it asked for no identifiers; 3 errors noted).
+- `docs/04-hardening-and-comparison.md` + `docs/04-after-scan.txt`: telnet off, WPA2/WPA3, channel Auto. The scanner's own comparison gives **20 → 39 (+19)**. UPnP was kept because its mappings are expected. It also documents the Linux security-string gap (`wpa-psk` is classed weak, `sae` is classed review).
+- Secret mission: `watch.js` → `docs/05-watch-mode-run.txt`. It prints a baseline, stays silent while nothing changes, then raises one ALERT that lists only the changed checks (ports, wifi; score 20 → 39) after the lab router changed mid-run.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +51,45 @@ Network auditing, UPnP, Wi-Fi security, Claude Code
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+npm install
+lab/lab.sh up                                   # needs sudo; creates the two namespaces + mock router
+lab/lab.sh run node scanner.js --dns unknown    # before
+cp lab/router_state.after.json lab/router_state.json && lab/lab.sh restart
+lab/lab.sh run node scanner.js --dns unknown    # after: prints Before/after
+WATCH_INTERVAL_MS=6000 WATCH_MAX_RUNS=5 lab/lab.sh run node watch.js --dns unknown
+lab/lab.sh down
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-audit-your-home-network-with-claude-code/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-audit-your-home-network-with-claude-code/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/a5e026da-ccaa-4458-b593-21e99b5e61d9>
+```bash
+python3 -c "import json,re,glob;b=json.load(open('docs/before-sanitized-report.json'));a=json.load(open('docs/after-sanitized-report.json'));assert b['score']['provisional']==20 and a['score']['provisional']==39 and a['comparison']['delta']==19;t=open('docs/02-boundary-tests.txt').read();assert t.count('exit=1')==2 and 'Audit stopped safely' in t;assert open('docs/upnp-actions-seen-by-router.txt').read().split()[1:]==['GetGenericPortMappingEntry'];w=open('docs/05-watch-mode-run.txt').read();assert 'Baseline' in w and w.count('ALERT')==1;bad=re.compile(r'LabHome|Neighbour|02:11:22|02:aa:|192\.168\.50\.(1|23|40|41)\b|MediaServer|GameConsole');assert not any(bad.search(open(f).read()) for f in glob.glob('docs/*.json')+glob.glob('docs/*scan.txt')+['sanitized-report.json','previous-sanitized-report.json']);print('HOMENET OK')"
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Set Up Claude Code and Node.js
-
-- [ ] Prepare the Node.js runtime.
-- [ ] Sign in to Claude Code.
-- [ ] Create the protected project workspace.
-- [ ] Press Cmd+Space on macOS or the Windows key on Windows.
-- [ ] Type Terminal on macOS or Windows PowerShell on Windows.
-- [ ] Press Enter.
-- [ ] Check the installed Node.js version by running this command:
-- [ ] Visit the official Node.js download page .
-
-### Step 2: Build the Safe Gateway Probe
-
-- [ ] Lock the scanner to the private gateway detected by the operating system.
-- [ ] Add connect-only checks for four local TCP ports.
-- [ ] Run the probe to test what its local evidence can support.
-- [ ] Return to the Claude Code session for the isp-visibility-checker workspace from earlier.
-- [ ] Ask Claude Code to create scanner.js inside the isp-visibility-checker folder using the safety-boundary portion of the full-code reference below.
-- [ ] Require the result from networkGatewayDefault() to be the scanner's only target.
-- [ ] Require isPrivateGateway() to accept only valid private IPv4 gateway addresses.
-- [ ] Require redactIPv4() to replace the final address segment with x.
-
-### Step 3: Add Network Evidence
-
-- [ ] Collect Wi-Fi security evidence without exposing household identifiers.
-- [ ] List UPnP mappings through read-only methods.
-- [ ] Produce a five-category audit with bounded DNS evidence.
-- [ ] Switch back to the Claude Code session for the isp-visibility-checker workspace.
-- [ ] Ask Claude to update scanner.js with the Wi-Fi evidence helpers from the project specification.
-- [ ] Require collectWifi() to call wifiConnections().
-- [ ] Require collectWifi() to call wifiNetworks().
-- [ ] Require classifySecurity(value) to classify the reported security mode as strong, weak, review, or unknown.
-
-### Step 4: Sanitize and Score Findings
-
-- [ ] Centralize redaction before any report reaches the terminal or disk.
-- [ ] Calculate a provisional score from the evidence the scanner could verify.
-- [ ] Save sanitized current and previous reports for comparison.
-- [ ] The detected gateway becomes <private-gateway>.
-- [ ] A private address such as 192.168.1.25 becomes 192.168.1.x.
-- [ ] A raw mapping description becomes a label such as <mapping-1>.
-- [ ] SSIDs, BSSIDs, MAC addresses, device names, and complete private addresses stay outside the report object.
-- [ ] Switch back to the Claude Code session for isp-visibility-checker.
-
-### Step 5: Explain, Harden, and Rescan
-
-- [ ] Explain the sanitized findings within the project's privacy boundary.
-- [ ] Harden up to three confirmed findings with a router backup ready.
-- [ ] Produce a sanitized before-and-after comparison with a fresh scan.
-- [ ] Switch back to the terminal session already positioned inside isp-visibility-checker.
-- [ ] Start a Claude Code session that uses the existing project safety rules by running this command:
-- [ ] Give Claude the report boundary by pasting this prompt:
-- [ ] Submit the prompt in Claude Code.
-- [ ] Review Claude's explanation for the meaning of each finding.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+The lab network, SSIDs, BSSIDs and mappings are invented; no real network or router was scanned. scanner.js is the guide's code byte-for-byte. watch.js is my own code, since the guide gives none for the secret mission. lab.sh needs sudo for `ip netns`.
 
 ## What isn't done, and why
 
-It needs physical hardware that isn't attached to my build machine (a headless Linux server). It audits my own home gateway and Wi-Fi, which aren't reachable from the build server.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+No real home router and no Wi-Fi hardware. The router is a namespace mock and Wi-Fi comes from a fake nmcli, so the three 'router changes' are lab state edits. Claude Code wasn't used: the explanation came from local qwen2.5:3b, and its errors are listed. Node 24.22.1 instead of the pinned 26.13.0 (npm EBADENGINE warning only). On Linux the guide's Wi-Fi classifier mislabels NetworkManager key-mgmt values (`sae` = WPA3 shows as 'review'); I documented this and didn't patch it.
 
 ---
 
 Original project: <https://nextwork.ai/projects/a5e026da-ccaa-4458-b593-21e99b5e61d9> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-audit-your-home-network-with-claude-code/blob/main/docs/verification.txt):
+
+```text
+$ python3 -c "import json,re,glob;b=json.load(open('docs/before-sanitized-report.json'));a=json.load(open('docs/after-sanitized-report.json'));assert b['score']['provisional']==20 and a['score']['provisional']==39 and a['comparison']['delta']==19;t=open('docs/02-boundary-tests.txt').read();assert t.count('exit=1')==2 and 'Audit stopped safely' in t;assert open('docs/upnp-actions-seen-by-router.txt').read().split()[1:]==['GetGenericPortMappingEntry'];w=open('docs/05-watch-mode-run.txt').read();assert 'Baseline' in w and w.count('ALERT')==1;bad=re.compile(r'LabHome|Neighbour|02:11:22|02:aa:|192\.168\.50\.(1|23|40|41)\b|MediaServer|GameConsole');assert not any(bad.search(open(f).read()) for f in glob.glob('docs/*.json')+glob.glob('docs/*scan.txt')+['sanitized-report.json','previous-sanitized-report.json']);print('HOMENET OK')"
+
+HOMENET OK
+
+[exit code 0]
+```
+

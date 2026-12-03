@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-set-up-an-aws-account](https://github.com/SFitz911/nextwork-set-up-an-aws-account) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/90e42921-e1f4-5c44-8a1f-394b21d79093) |
+| **Proof** | [my NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/90e42921-e1f4-5c44-8a1f-394b21d79093) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -16,6 +17,8 @@
 
 **Category:** Learning › Cloud & AWS Networking  
 **Status:** ✅ Completed. Created a real, dedicated AWS learning account on the Basic (free) support plan with Free Tier usage alerts on. It has an admin IAM user for daily work (not root) and a $50/month budget with email alerts at $5, $20 and $40 actual spend plus a $50 forecast. Root MFA (the secret mission) is left for the account owner to turn on with their own device.
+
+**Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/90e42921-e1f4-5c44-8a1f-394b21d79093)
 
 ## Overview
 

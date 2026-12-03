@@ -12,48 +12,31 @@
 
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Design a 3D-Printable Bridge with AI](https://nextwork.ai/projects/8d7f8497-594a-41ac-bcdc-56433c04d7e5) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
-*Use Claude and CAD tools to design and slice a modular truss bridge.*
-
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partially completed. The full constraint loop ran with real CAD and slicing tools on Linux, using the guide's brief, `concept.scad` and five-bay `bridge.scad`. OpenSCAD 2021.01 exports every part. The 609.6 mm one-piece concept fails the 180 mm build volume: the slicer reports all objects outside the print volume and produces no G-code. The 10 panels, 10 crossbeams and the fit coupon fit on six plates. I sliced them with PrusaSlicer 2.9 under an A1-mini-like PLA 0.20 mm profile: 257.8 g, 6.68 h, so build volume, mass and time all PASS, and the 100 lb load stays explicitly unverified. Secret mission: the 0.28 mm preset saves 10.6% time with all limits still passing. Bambu Studio and Claude Code aren't available here, so their roles are substituted.
+**Status:** 🟡 Partially completed. I ran the whole constraint loop with real CAD and slicing tools on Linux, using my own brief, reasoning and OpenSCAD design: a five-panel-per-side truss with dovetail panel joints and half-lap floor and top beams. The 609.6 mm one-piece concept fails the 180 mm build volume, and the slicer produces no G-code for it. The 10 panels, 10 beams and a fit coupon fit on six plates. Sliced with PrusaSlicer under an A1-mini-like PLA 0.20 mm profile, they come to 254.5 g and 6.53 h, so build volume, mass and time all PASS. The 100 lb load stays unverified. Secret mission: a 0.28 mm preset saved only 8.8% of print time against a 10% target, so it FAILS (honest result). Partial because Bambu Studio and Claude Code aren't available here, and nothing was printed.
 
 ## Overview
 
-A bridge can look sturdy on screen and still be impossible to print. This project starts from a written brief (609.6 mm span, 180³ mm build volume, <500 g PLA, <18 h), shows the one-piece concept failing the plate, splits it into five flat-printing truss bays, and lets slicer evidence decide. The 100-pound load is labelled as an untested target throughout.
-
-**The guide's goals:**
-
-- A one-piece bridge concept that makes the 609.6 mm span visibly too large for the target printer plate.
-- A modular bridge assembly you can preview as five connected bays and export as flat-printing panels, crossbeams, and a fit-clearance coupon.
-- A pass/fail constraint report covering part fit, total filament mass, and estimated print time while keeping the 100-pound target explicitly unverified.
-- Secret Mission: Compare a coarser slicing preset and measure whether it cuts estimated print time by at least 10% without breaking the mass or build-volume limits.
+A two-foot bridge from a printer that only fits 180 mm means the real design work is in how it splits. This repo goes from form choice to CAD, a build-volume check, plate layouts and sliced mass and time, and keeps the 100 lb goal clearly marked as untested.
 
 ## Skills & tools
 
-OpenSCAD, Parametric CAD, 3D printing / slicing, PrusaSlicer CLI, Engineering constraints, Python
+OpenSCAD, PrusaSlicer CLI, Design for FDM printing, Truss reasoning, Python (STL and G-code parsing)
 
 ## What I built
 
-- `bridge-brief.md`, `concept.scad`, `bridge.scad`: the guide's brief and reference CAD (part selectors `preview`, `start_panel`, `middle_panel`, `end_panel`, `crossbeam`, `coupon`; 0.3 mm fit clearance; panels exported flat).
-- `tools/export_all.sh` → `stl/`: OpenSCAD 2021.01 CLI exports. `tools/fit_check.py` → `docs/fit-check.txt`: the concept is 609.6 × 80 × 65 mm (FAIL). Every printable part fits (largest is the start panel at 129.9 × 65 × 8 mm).
-- Build-volume failure: `docs/build-volume-failure.png` (the concept against the 180 mm cube) and `docs/build-volume-failure.txt` (slicer: "All objects are outside of the print volume", no G-code).
-- `plates.scad` + `tools/slice_plates.sh`: six plates (start, 3× middle, end panel pairs; 10 crossbeams + coupon) laid out on the 180 × 180 mm bed and sliced with PrusaSlicer 2.9.2's CLI using `slicer/a1mini-pla-0.20.ini`, an approximation of Bambu's A1 mini 0.4 / PLA Basic / 0.20 mm Standard profile. `tools/report.py` also checks every extrusion move stays inside the bed.
-- `docs/constraint-report-0.20.md`: per-plate grams and times, totals of 257.75 g and 6h 41m, build volume PASS, < 500 g PASS, < 18 h PASS, and 100 lb UNVERIFIED. Every limit passed, so the guide's optional parameter revision (member_width / chord_width / truss_height / panel_count) wasn't needed.
-- Secret mission (`tools/compare_presets.py` → `docs/secret-mission-coarser-preset.md`): the same six plate STLs at 0.28 mm take 5.98 h vs 6.68 h, a **10.6% saving (target ≥ 10%) → PASS**. Mass rose 7.2% to 276.3 g, still under 500 g.
-- `docs/form-reasoning.md`: the brief's truss-vs-arch reasoning and failure locations (written by the build agent; a local 3B model's attempt looped and misstated the brief, so I didn't use it). `docs/assembly-preview.png` and `docs/plate1-panels.png` are OpenSCAD renders.
-
-## Steps (following the NextWork guide)
-
-1. Set Up Your Mac Design Lab
-2. Create the One-Piece Bridge Concept
-3. Expose the Build-Volume Failure
-4. Create Printable Bridge Parts
-5. Audit the Manufacturing Constraints
+- `design-brief.md` and `docs/form-reasoning.md`: the problem in my words, why I chose a truss over an arch, the load path I assumed, and where I expect failure (midspan bottom-chord dovetails first).
+- `concept.scad`: the one-piece 609.6 × 80 × 65 mm concept. `bridge.scad`: the modular design, with part selectors `preview`, `start_panel`, `middle_panel`, `end_panel`, `crossbeam` and `coupon`. Panels print flat, the dovetails have 0.3 mm clearance, and one beam part serves both floor and top (flipped).
+- `tools/export_all.sh` → `stl/`. `tools/fit_check.py` → `docs/fit-check.txt`: the concept FAILS 180³ mm, and every printable part PASSES (largest 129.9 × 65 × 8 mm).
+- `docs/build-volume-failure.txt` / `.png`: the slicer reports "All objects are outside of the print volume" and writes no G-code.
+- `plates.scad` + `tools/slice_plates.sh`: six plates (start, 3× middle and end panel pairs, then 10 beams + coupon) sliced with PrusaSlicer's CLI and `slicer/a1mini-pla-0.20.ini`, an approximation of the A1 mini's 0.20 mm PLA profile. `tools/report.py` → `docs/constraint-report-0.20.md`: 254.49 g and 6h 31m, all limits PASS, 100 lb UNVERIFIED.
+- Secret mission, `tools/compare_presets.py` → `docs/secret-mission-coarser-preset.md` (+ `docs/constraint-report-0.28.md`): with geometry unchanged, 0.28 mm takes 5.95 h vs 6.53 h. That's an 8.8% saving against a 10% target, so **FAIL**. Mass rises 8.5% to 276.0 g.
+- `docs/assembly-preview.png`, `docs/plate1-panels.png`: OpenSCAD renders.
 
 ## How to run
 
 ```bash
-bash tools/export_all.sh                                   # OpenSCAD → stl/
+bash tools/export_all.sh
 python3 tools/fit_check.py stl/*.stl
 bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini slices/baseline-0.20
 bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini slices/coarse-0.28 --layer-height 0.28
@@ -68,9 +51,13 @@ I ran the verification command on 2026-12-02. The full output is in [`docs/verif
 rm -rf plates && bash tools/export_all.sh >/dev/null && python3 tools/fit_check.py stl/start_panel.stl stl/middle_panel.stl stl/end_panel.stl stl/crossbeam.stl stl/fit_coupon.stl && bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini /tmp/bridge-verify-020 | tail -5 && bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini /tmp/bridge-verify-028 --layer-height 0.28 >/dev/null && python3 tools/compare_presets.py /tmp/bridge-verify-020 /tmp/bridge-verify-028 | tail -2 && rm -rf plates stl/preview.stl /tmp/bridge-verify-0*
 ```
 
+## Notes
+
+The secret mission result is a real FAIL for this design: the 0.28 mm preset alone doesn't reach the 10% time saving. I didn't change other settings to force a pass, because the mission keeps everything except the preset fixed.
+
 ## What isn't done, and why
 
-The guide runs on a Mac: Claude Code writes the reasoning and CAD, Bambu Studio 2.9.1 slices for the Bambu Lab A1 mini, and its plate screenshot is the evidence. Here the CAD is the guide's reference code and the build agent wrote the reasoning, because local models can't drive Claude Code through the build. Slicing uses PrusaSlicer 2.9.2's CLI with a hand-built A1-mini-like profile (180³ mm bed, 0.4 mm nozzle, PLA, 0.20 mm, Bambu-like speeds and accelerations). Absolute grams and hours will differ from Bambu Studio's estimates, though the margins (258 g vs 500 g, 6.7 h vs 18 h) are wide. Nothing was printed or load-tested.
+No Bambu Studio or A1 mini: slicing uses PrusaSlicer 2.9 with a hand-built A1-mini-like profile, so absolute grams and hours will differ, though the margins are wide (254 g vs 500 g, 6.5 h vs 18 h). Claude Code wasn't used, so the reasoning and CAD are mine. Nothing was printed or load-tested.
 
 ---
 
@@ -84,19 +71,19 @@ From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-design-a-3d-
 $ rm -rf plates && bash tools/export_all.sh >/dev/null && python3 tools/fit_check.py stl/start_panel.stl stl/middle_panel.stl stl/end_panel.stl stl/crossbeam.stl stl/fit_coupon.stl && bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini /tmp/bridge-verify-020 | tail -5 && bash tools/slice_plates.sh slicer/a1mini-pla-0.20.ini /tmp/bridge-verify-028 --layer-height 0.28 >/dev/null && python3 tools/compare_presets.py /tmp/bridge-verify-020 /tmp/bridge-verify-028 | tail -2 && rm -rf plates stl/preview.stl /tmp/bridge-verify-0*
 
 part                 X mm     Y mm     Z mm  volume cm3  fits 180^3 as exported
-start_panel         129.9     65.0      8.0       35.44  PASS
-middle_panel        129.4     65.0      8.0       34.89  PASS
-end_panel           121.4     65.0      8.0       34.37  PASS
+start_panel         129.9     65.0      8.0       36.37  PASS
+middle_panel        129.9     65.0      8.0       35.62  PASS
+end_panel           121.9     65.0      8.0       34.98  PASS
 crossbeam            10.0     80.0     10.0        7.18  PASS
-fit_coupon           60.0     20.0      6.0        4.78  PASS
+fit_coupon           60.0     20.0      6.0        4.76  PASS
 printable parts all fit: PASS
 
 - build volume: **PASS**
 - mass < 500 g: **PASS**
 - time < 18 h: **PASS**
 - 100-pound centered load: **UNVERIFIED target** (slicing proves manufacturability only; physical, supervised load testing is required before any capacity claim).
-Time saving: 10.6% (target >= 10%). Mass change: +7.2%.
-Secret mission verdict: **PASS**. Geometry unchanged: the same six plate STLs were sliced; only layer height changed.
+Time saving: 8.8% (target >= 10%). Mass change: +8.5%.
+Secret mission verdict: **FAIL**. Geometry unchanged: the same six plate STLs were sliced; only layer height changed.
 
 [exit code 0]
 ```

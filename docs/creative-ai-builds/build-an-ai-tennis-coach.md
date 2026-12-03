@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 📝 Documented only |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-build-an-ai-tennis-coach](https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/f822c2ab-b535-4293-9fe7-fa982f46ed4f) |
 
@@ -15,11 +15,11 @@
 *Measure tennis strokes from phone video and create an AI coaching report.*
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 📝 Documented only. This project needs my personal data; Claude Code, which needs a signed-in Anthropic (Claude) account, which I can't use or create from this setup.
+**Status:** 🟡 Partially completed. The guide's pose pipeline (pinned mediapipe 1.2.2 + opencv 5.0.0.93, its overlay.py and coach.py unchanged) ran locally on freely licensed Wikimedia Commons footage, because nobody filmed their own strokes. The numbered overlay videos and per-stroke CSVs are real. The player-vs-pro comparison is reported as invalid: the only CC pro clip isn't side-on and has 3 usable rows. No cue was invented, and no practice retest was done. The local model's coaching draft failed review, so the report was written by hand. The secret mission was not done (no 10-rep footage).
 
 ## Overview
 
-Measure tennis strokes from phone video and create an AI coaching report. This repo documents the project and the plan to complete it. Nothing here claims to have been run.
+Phone video can't show racket speed or ball contact, but body landmarks can give repeatable proxies. This build runs the guide's analyzer on a CC-licensed coaching video, and shows how far those numbers can be trusted when the footage has cuts, close-ups and unknown slow motion.
 
 **The guide's goals:**
 
@@ -30,12 +30,17 @@ Measure tennis strokes from phone video and create an AI coaching report. This r
 
 ## Skills & tools
 
-Pose estimation, Video analysis, Coaching reports
+MediaPipe Pose Landmarker, OpenCV, uv, Signal peak detection, Data screening, Evidence-based reporting
 
 ## What I built
 
-- `PLAN.md`: the guide's steps as a checklist.
-- This README: what the project covers, what it needs, and why it isn't done yet.
+- `requirements.txt` (guide pins), `models/` (pose_landmarker_heavy, downloaded by the guide's curl; not committed: see run), `overlay.py` and `coach.py` from the guide, unchanged.
+- `outputs/pose_check.mp4`: the guide's five-second skeleton check.
+- `outputs/player_before_{forehand,backhand}_annotated.mp4` + `_metrics.csv` + `_summary.md`: 18 and 19 numbered strokes found by wrist-speed peaks. Contact sheets are in `docs/*_sheet.png`. Tracking holds on the wide shots and drops on the close-ups.
+- `outputs/pro_rally_*`: the professional reference attempt (6 rows, 3 usable).
+- `tools/screen_rows.py` → `outputs/*_screened.csv`, `outputs/screened_medians.md`: flags camera-cut and tracking artifacts (shoulder turn above 180°, or contact more than 4 shoulder-widths from the hip). This is my addition.
+- `tools/local_coach.py` → `docs/local-model-report-attempt.md` (qwen2.5:3b on local Ollama, given coaching_prompt.md) and `docs/report-review.md` (5 errors found). The hand-written `outputs/coaching_report.md` concludes that no valid comparison and no cue are supported.
+- `FOOTAGE.md`: sources and licences. `docs/retest-prompts.md`: the guide's retest prompts, not run.
 
 ## Steps (following the NextWork guide)
 
@@ -47,81 +52,45 @@ Pose estimation, Video analysis, Coaching reports
 
 ## How to run
 
-Nothing to run yet. Work through `PLAN.md` once the requirements above are available.
+```bash
+uv venv --python 3.12 && uv pip install -r requirements.txt
+mkdir -p models && curl -L https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task -o models/pose_landmarker.task
+uv run python overlay.py videos/baseline_forehand.mp4 --output outputs/pose_check.mp4 --seconds 5
+uv run python coach.py videos/baseline_forehand.mp4 --label player_before_forehand --arm right --facing right
+uv run python coach.py videos/baseline_backhand.mp4 --label player_before_backhand --arm right --facing right
+uv run python coach.py videos/pro_rally.mp4 --label pro_rally --arm right --facing right --expected-strokes 8
+python tools/screen_rows.py player_before_forehand player_before_backhand pro_rally
+```
 
-## Detailed plan
+## Verification
 
-_Same content as [`PLAN.md`](https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach/blob/main/PLAN.md), inlined so this README is the complete documentation._
+I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach/blob/main/docs/verification.txt).
 
-Guide: <https://nextwork.ai/projects/f822c2ab-b535-4293-9fe7-fa982f46ed4f>
+```bash
+python3 -c "import csv;f=list(csv.DictReader(open('outputs/player_before_forehand_screened.csv')));b=list(csv.DictReader(open('outputs/player_before_backhand_screened.csv')));assert len(f)==18 and len(b)==19;assert sum(r['artifact']=='no' for r in f)==14;import os;assert all(os.path.getsize('outputs/'+x)>50000 for x in ['pose_check.mp4','player_before_forehand_annotated.mp4','player_before_backhand_annotated.mp4']);t=open('outputs/coaching_report.md').read();assert 'No cue is supported' in t and '101.4' in t;print('TENNIS OK')"
+```
 
-This is the step list from the NextWork guide, as a checklist to work through once the requirements in the README are in place.
+## Notes
 
-### Step 1: Set Up the Local Pose Lab
-
-- [ ] Prepare uv version 0.13.7 for the project.
-- [ ] Scaffold the local workspace with Claude Code.
-- [ ] Build the environment for local pose processing.
-- [ ] Check your installed uv version by running this command:
-- [ ] Install uv version 0.13.7 by running this command:
-- [ ] Close the current Terminal window after the installer finishes.
-- [ ] Press Cmd+Space to open Spotlight.
-- [ ] Type Terminal into Spotlight.
-
-### Step 2: Film the Baseline and Reveal the Skeleton
-
-- [ ] Set up a stable side-on camera view that keeps your complete body visible.
-- [ ] Record separate baseline clips for your forehand and backhand.
-- [ ] Generate a five-second skeleton overlay to check landmark tracking.
-- [ ] Use a phone that you own or have permission to borrow.
-- [ ] Choose a court or safe open practice space with room for complete strokes.
-- [ ] Secure the phone on a tripod or fence clamp.
-- [ ] Use a stable courtside surface if neither support is available.
-- [ ] Position the camera side-on to your hitting direction.
-
-### Step 3: Turn Repeated Strokes into Numbers
-
-- [ ] Create the repeated-movement analyzer plus its coaching instructions.
-- [ ] Analyze the forehand baseline plus the backhand baseline.
-- [ ] Check stroke alignment plus the exported measurements.
-- [ ] Switch back to the Claude Code session in ai-tennis-coach.
-- [ ] Ask Claude Code to create coach.py from the complete project code.
-- [ ] Ask Claude Code to create coaching_prompt.md from the complete project code.
-- [ ] Inspect the project file list in Claude Code.
-- [ ] The capture functions turn every reliable video frame into normalized plus world-coordinate pose records.
-
-### Step 4: Compare with a Pro and Choose One Cue
-
-- [ ] Add authorized professional forehand and backhand reference clips.
-- [ ] Analyze both references with settings that match the baseline recordings.
-- [ ] Generate a coaching report with one body-based priority cue.
-- [ ] Press Cmd+Space to open macOS search.
-- [ ] Type Finder and press Enter.
-- [ ] Locate an authorized side-on professional forehand clip with the full body visible.
-- [ ] Copy the forehand clip into the ai-tennis-coach/videos folder.
-- [ ] Rename the forehand clip to videos/pro_forehand.mp4.
-
-### Step 5: Practise, Refilm, and Measure the Change
-
-- [ ] Practise only the selected cue for five focused minutes.
-- [ ] Capture five retest repetitions from the unchanged camera position.
-- [ ] Turn the retest measurements into a before-and-after verdict.
-- [ ] Return to the priority cue in outputs/coaching_report.md.
-- [ ] Identify the target proxy connected to that cue.
-- [ ] Keep the camera support in its baseline position.
-- [ ] Practise only the selected cue for five focused minutes.
-- [ ] Stop immediately if the movement causes pain.
-
-### Step 6: Secret mission
-
-- [ ] Follow this step in the guide.
+Footage: EVD-tenis-003.ogv (User:Evdcoldeportes, CC BY-SA 2.5 CO) and 'Maria Sharapova on Amelia Island.ogv' (javajoba / Jack Kennard, CC BY 2.0), both from Wikimedia Commons. They were cut and re-encoded as shown in FOOTAGE.md, and the derived videos are under the same licences. The 30 MB pose model isn't committed; the run block downloads it.
 
 ## What isn't done, and why
 
-It works on my own personal data and accounts, which I keep out of a public learning portfolio. It analyzes phone video of my own tennis strokes.
-
-`PLAN.md` turns the guide into a step-by-step checklist, so the project can be finished later in the right environment.
+No footage of the learner. A coaching-school demonstrator stands in for the player, and the clips include cuts and possibly slow motion. There's no side-on pro reference, so the player-vs-pro comparison and the one-cue output are reported as unsupported. No practice retest was done (the before-and-after goal is unmet). Claude Code was replaced by a local model whose report failed review, so the report was written by the build agent. The secret mission (10 reps of another movement) wasn't done: the freely licensed golf, squat and free-throw clips have only 1–2 reps.
 
 ---
 
 Original project: <https://nextwork.ai/projects/f822c2ab-b535-4293-9fe7-fa982f46ed4f> · Part of my NextWork Learning portfolio ([hub](https://github.com/SFitz911/nextwork-portfolio)).
+
+## Verification output
+
+From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-an-ai-tennis-coach/blob/main/docs/verification.txt):
+
+```text
+$ python3 -c "import csv;f=list(csv.DictReader(open('outputs/player_before_forehand_screened.csv')));b=list(csv.DictReader(open('outputs/player_before_backhand_screened.csv')));assert len(f)==18 and len(b)==19;assert sum(r['artifact']=='no' for r in f)==14;import os;assert all(os.path.getsize('outputs/'+x)>50000 for x in ['pose_check.mp4','player_before_forehand_annotated.mp4','player_before_backhand_annotated.mp4']);t=open('outputs/coaching_report.md').read();assert 'No cue is supported' in t and '101.4' in t;print('TENNIS OK')"
+
+TENNIS OK
+
+[exit code 0]
+```
+

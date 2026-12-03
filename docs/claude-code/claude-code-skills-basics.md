@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-claude-code-skills-basics](https://github.com/SFitz911/nextwork-claude-code-skills-basics) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/5bae2568-dd25-5e78-80f4-66a02afac9ca) |
+| **Proof** | [my NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5bae2568-dd25-5e78-80f4-66a02afac9ca) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -16,6 +17,8 @@
 
 **Category:** Learning › Claude Code  
 **Status:** ✅ Completed. Both skills (`smart-commit`, `changelog`), their helper scripts, the commit → changelog pipeline, and the PostToolUse format hook (secret mission) are built and tested. In a live Claude Code session, typing `/smart-commit` loaded the skill, made a Conventional Commit, then chained into the changelog skill and committed CHANGELOG.md.
+
+**Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5bae2568-dd25-5e78-80f4-66a02afac9ca)
 
 ## Overview
 

@@ -6,6 +6,7 @@
 | **Status** | 📝 Documented only |
 | **Repo** | [nextwork-ship-a-landing-page-with-v0-and-vercel](https://github.com/SFitz911/nextwork-ship-a-landing-page-with-v0-and-vercel) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/065fd851-4e5d-5bd2-828b-d653483d86a9) |
+| **Proof** | [my NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/065fd851-4e5d-5bd2-828b-d653483d86a9) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -16,6 +17,8 @@
 
 **Category:** Learning › Design & Frontend  
 **Status:** 📝 Documented only. This project needs v0.dev and Vercel accounts, which I can't use or create from this setup.
+
+**Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/065fd851-4e5d-5bd2-828b-d653483d86a9)
 
 ## Overview
 

@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-first-steps-in-ai-solutions-engineering](https://github.com/SFitz911/nextwork-first-steps-in-ai-solutions-engineering) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/354625dc-f56c-4fd5-a225-b577c8b19422) |
+| **Proof** | [my NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/354625dc-f56c-4fd5-a225-b577c8b19422) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -16,6 +17,8 @@
 
 **Category:** Learning › AI Solutions Engineering  
 **Status:** ✅ Completed. The C4 diagram (Mermaid), the FastAPI `/ask` path through the orchestrator to the provider, the architecture contract test, GitHub Actions CI, and the secret-mission `/ask-architecture` endpoint are all built, and the verification answers through a real model (local Ollama standing in for Gemini).
+
+**Proof:** [my write-up of this project on NextWork](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/354625dc-f56c-4fd5-a225-b577c8b19422)
 
 ## Overview
 
