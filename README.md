@@ -15,9 +15,9 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 
 | Status | Count | Meaning |
 |---|---|---|
-| ✅ Completed | 54 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 69 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
-| 📝 Documented only | 8 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
+| ✅ Completed | 57 | Built and verified end to end with the guide's tools, or the same tools running locally |
+| 🟡 Partially completed | 71 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| 📝 Documented only | 3 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
 
@@ -48,23 +48,23 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Set Up Hermes Agent for Free | ✅ Completed | [nextwork-set-up-hermes-agent-for-free](https://github.com/SFitz911/nextwork-set-up-hermes-agent-for-free) | [guide](https://nextwork.ai/projects/f1f2d67d-98f8-44a3-966f-45d6515d43c5) | — |
 | Create a Docker Container using Cursor | ✅ Completed | [nextwork-create-a-docker-container-using-cursor](https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor) | [guide](https://nextwork.ai/projects/4b773c49-8a82-5db1-8464-78eaa8077b10) | — |
 | Give Hermes Agent Powers with MCP | 🟡 Partially completed | [nextwork-give-hermes-agent-powers-with-mcp](https://github.com/SFitz911/nextwork-give-hermes-agent-powers-with-mcp) | [guide](https://nextwork.ai/projects/b9f91075-1dd0-4812-a826-8968cd2bdd02) | — |
-| Design to Code: Paper + Claude Code via MCP | 📝 Documented only | [nextwork-design-to-code-paper-plus-claude-code-via-mcp](https://github.com/SFitz911/nextwork-design-to-code-paper-plus-claude-code-via-mcp) | [guide](https://nextwork.ai/projects/c824d8fa-c5fe-58d7-96b0-6b955d6274e2) | — |
+| Design to Code: Paper + Claude Code via MCP | 🟡 Partially completed | [nextwork-design-to-code-paper-plus-claude-code-via-mcp](https://github.com/SFitz911/nextwork-design-to-code-paper-plus-claude-code-via-mcp) | [guide](https://nextwork.ai/projects/c824d8fa-c5fe-58d7-96b0-6b955d6274e2) | — |
 
 <a id="claude-code"></a>
 ### Claude Code
 
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
+| Build a Claude Video Research Agent | ✅ Completed | [nextwork-build-a-claude-video-research-agent](https://github.com/SFitz911/nextwork-build-a-claude-video-research-agent) | [guide](https://nextwork.ai/projects/bbf42282-43a2-4bf9-a10c-44d9fc6c48ad) | — |
+| Get Started with Claude Code | ✅ Completed | [nextwork-get-started-with-claude-code](https://github.com/SFitz911/nextwork-get-started-with-claude-code) | [guide](https://nextwork.ai/projects/f27c129d-947a-48d0-a4c6-8f2f461bc433) | — |
 | Claude Code Skills Basics | ✅ Completed | [nextwork-claude-code-skills-basics](https://github.com/SFitz911/nextwork-claude-code-skills-basics) | [guide](https://nextwork.ai/projects/5bae2568-dd25-5e78-80f4-66a02afac9ca) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5bae2568-dd25-5e78-80f4-66a02afac9ca) · [PDF](https://github.com/SFitz911/nextwork-claude-code-skills-basics/blob/main/proof/claude-code-skills-basics.pdf) |
 | Set Up Claude Code's Status Line | ✅ Completed | [nextwork-set-up-claude-codes-status-line](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line) | [guide](https://nextwork.ai/projects/1b123e21-a5f0-5730-a342-17d9b54d1a83) | — |
 | Improve AI Answers with /grill-me | ✅ Completed | [nextwork-improve-ai-answers-with-grill-me](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me) | [guide](https://nextwork.ai/projects/01245ecc-5a80-4387-a558-e58deb819405) | — |
 | Explore Claude.ai, Code, and Cowork | 🟡 Partially completed | [nextwork-explore-claude-ai-code-and-cowork](https://github.com/SFitz911/nextwork-explore-claude-ai-code-and-cowork) | [guide](https://nextwork.ai/projects/e7423efe-5ed7-5773-8e0c-5f8f7fb4e5cc) | — |
 | Claude Code with Git Worktrees | 🟡 Partially completed | [nextwork-claude-code-with-git-worktrees](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) | [guide](https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) | — |
 | Build a Jev Model Router for Claude Code | 🟡 Partially completed | [nextwork-build-a-jev-model-router-for-claude-code](https://github.com/SFitz911/nextwork-build-a-jev-model-router-for-claude-code) | [guide](https://nextwork.ai/projects/e315e12d-76d8-4a62-b4a7-19bdcf42878c) | — |
-| Build a Claude Video Research Agent | 📝 Documented only | [nextwork-build-a-claude-video-research-agent](https://github.com/SFitz911/nextwork-build-a-claude-video-research-agent) | [guide](https://nextwork.ai/projects/bbf42282-43a2-4bf9-a10c-44d9fc6c48ad) | — |
-| Get Started with Claude Code | 📝 Documented only | [nextwork-get-started-with-claude-code](https://github.com/SFitz911/nextwork-get-started-with-claude-code) | [guide](https://nextwork.ai/projects/f27c129d-947a-48d0-a4c6-8f2f461bc433) | — |
-| Build an AI Second Brain with Claude Code | 📝 Documented only | [nextwork-build-an-ai-second-brain-with-claude-code](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code) | [guide](https://nextwork.ai/projects/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) · [PDF](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code/blob/main/proof/build-an-ai-second-brain-with-claude-code.pdf) |
-| Automate Your AI Second Brain | 📝 Documented only | [nextwork-automate-your-ai-second-brain](https://github.com/SFitz911/nextwork-automate-your-ai-second-brain) | [guide](https://nextwork.ai/projects/ca88d155-c925-508c-88eb-ef48455c1a98) | — |
+| Build an AI Second Brain with Claude Code | 🟡 Partially completed | [nextwork-build-an-ai-second-brain-with-claude-code](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code) | [guide](https://nextwork.ai/projects/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) · [PDF](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code/blob/main/proof/build-an-ai-second-brain-with-claude-code.pdf) |
+| Automate Your AI Second Brain | 🟡 Partially completed | [nextwork-automate-your-ai-second-brain](https://github.com/SFitz911/nextwork-automate-your-ai-second-brain) | [guide](https://nextwork.ai/projects/ca88d155-c925-508c-88eb-ef48455c1a98) | — |
 
 <a id="claude-productivity"></a>
 ### Claude for Work & Life
@@ -244,6 +244,7 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Build a Rail-Crossing Safety Sandbox | ✅ Completed | [nextwork-build-a-rail-crossing-safety-sandbox](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox) | [guide](https://nextwork.ai/projects/512ec31c-f113-4a33-ac8b-0fbce928bdae) | — |
 | Build a Vehicle Telemetry Decoder | ✅ Completed | [nextwork-build-a-vehicle-telemetry-decoder](https://github.com/SFitz911/nextwork-build-a-vehicle-telemetry-decoder) | [guide](https://nextwork.ai/projects/17aca6a8-803e-43bb-9e3f-b1ca0b779f29) | — |
 | Build a Claude Code Game Mod | ✅ Completed | [nextwork-build-a-claude-code-game-mod](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod) | [guide](https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe953f) | — |
+| Simulate a G-code Bookmark | ✅ Completed | [nextwork-simulate-a-g-code-bookmark](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) | [guide](https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56dc20d) | — |
 | Find a Phone with Claude and Bluetooth | 🟡 Partially completed | [nextwork-find-a-phone-with-claude-and-bluetooth](https://github.com/SFitz911/nextwork-find-a-phone-with-claude-and-bluetooth) | [guide](https://nextwork.ai/projects/ab537dfe-bcde-4c54-8796-b29f0e7ae967) | — |
 | Build a Robot That Feels a Lock | 🟡 Partially completed | [nextwork-build-a-robot-that-feels-a-lock](https://github.com/SFitz911/nextwork-build-a-robot-that-feels-a-lock) | [guide](https://nextwork.ai/projects/96d96b53-ced0-4139-a432-a6749da2f716) | — |
 | Design a 3D-Printable Bridge with AI | 🟡 Partially completed | [nextwork-design-a-3d-printable-bridge-with-ai](https://github.com/SFitz911/nextwork-design-a-3d-printable-bridge-with-ai) | [guide](https://nextwork.ai/projects/8d7f8497-594a-41ac-bcdc-56433c04d7e5) | — |
@@ -260,7 +261,6 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Build an MHS-Inspired Light Lab | 🟡 Partially completed | [nextwork-build-an-mhs-inspired-light-lab](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) | [guide](https://nextwork.ai/projects/6d60bf15-437e-43fc-9997-6fe849b082c0) | — |
 | Recover iPhone Photos with Claude Code | 🟡 Partially completed | [nextwork-recover-iphone-photos-with-claude-code](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code) | [guide](https://nextwork.ai/projects/970ea045-830e-4311-8f7b-af23ff830fd9) | — |
 | Create CNC Cut Files with Claude | 🟡 Partially completed | [nextwork-create-cnc-cut-files-with-claude](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude) | [guide](https://nextwork.ai/projects/7e626517-fd2a-4dee-8eeb-e4d4ce40604e) | — |
-| Simulate a G-code Bookmark | 🟡 Partially completed | [nextwork-simulate-a-g-code-bookmark](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) | [guide](https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56dc20d) | — |
 | Explore an Allergy Antibody in 3D | 🟡 Partially completed | [nextwork-explore-an-allergy-antibody-in-3d](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d) | [guide](https://nextwork.ai/projects/aaaf288e-f500-4e59-91d8-23d711e3cc2c) | — |
 | Play Music on Alexa with Claude Code | 🟡 Partially completed | [nextwork-play-music-on-alexa-with-claude-code](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) | [guide](https://nextwork.ai/projects/a97c5e17-9ddd-4877-9010-d3139742389a) | — |
 | Build a Private Home Assistant Brain | 🟡 Partially completed | [nextwork-build-a-private-home-assistant-brain](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) | [guide](https://nextwork.ai/projects/dea8cc08-8c80-440b-a343-8891b215ec77) | — |

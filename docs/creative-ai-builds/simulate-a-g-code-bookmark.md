@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Creative & Real-World AI Builds |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-simulate-a-g-code-bookmark](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56dc20d) |
 
@@ -13,50 +13,49 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Simulate a G-code Bookmark](https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56dc20d) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Creative & Real-World AI Builds  
-**Status:** 🟡 Partial
+**Status:** ✅ Completed
 
 ## Overview
 
-I generate a bookmark-shaped print (two base layers plus a layer of five aligned star motifs) as G-code. The analyzer reports layers, travel vs extrusion, filament, time, and findings for PLA in an open chamber. A single-file browser viewer draws travel in gray and extrusion in color, and replays the toolhead move by move.
+G-code is just a list of moves, so a simulator can be small: the same parser logic lives in Python for the report and in JavaScript for the drawing. Travel moves (G0) draw in grey, extrusion moves (G1 with E) in colour, and the analyzer attaches numbers to every warning. I checked Claude Code's work by running its tests with real pytest and driving the page in a headless browser instead of trusting its summary.
 
 ## Summary
 
-I wrote the G-code generator, analyzer, and browser replay viewer myself, and all 4 tests pass. The guide has Claude Code write and analyze them, and I didn't use Claude Code.
+I had the real Claude Code CLI build the whole thing from one prompt: a generator for a 40 x 120 mm, three-layer bookmark (two base layers, then five star motifs on the centre line), an analyzer that reports layers, travel versus extrusion, filament, print time and open-chamber PLA findings, a single-file viewer with replay, and 34 tests. `python generate.py 4` adds a fourth layer that raises only the centre star. I ran the real pytest run and a headless-Chrome check of the viewer myself, because Claude Code's sandbox couldn't.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
-G-code, 3D printing, Python, Canvas visualization, pytest
+Claude Code (headless), G-code, 3D printing, Python, pytest, Canvas visualization
 
 ## What I built
 
-- `generate.py`: Marlin-style G-code with perimeter, zig-zag infill, and five star motifs (`python generate.py 4` adds the secret-mission 4th layer, which raises only the center motif).
-- `analyze.py`: per-layer travel/extrusion, filament length, time estimate, and finding cards.
-- `viewer.html`: load a `.gcode` file, filter by layer, and press Replay to watch the virtual toolhead.
-- `docs/viewer.png`: a headless-Chrome screenshot of the viewer.
-- `test_gcode.py`: 4 tests.
+- `generate.py`: Marlin-style G-code for the bookmark, with PLA start and end code, fan off on layer 1, G0 travels and G1 extrusions. `python generate.py 4 out.gcode` raises only the centre star.
+- `analyze.py`: layers, travel versus extrusion, filament, time and a per-layer table, plus findings with severity and numbers (text, or `--json`).
+- `viewer.html`: file picker, layer filter, Replay button, and finding cards over the drawing; it parses the G-code in the page. `docs/viewer.png` is a screenshot of a replay.
+- `tests/`: 34 pytest tests for the generator, analyzer and 4-layer rule. `viewcheck.py` opens the viewer in headless Chrome and checks the drawing, the layer filter, replay and cards.
+- `prompts/` and `docs/session-log.md`: my one prompt and the readable log of the session, including what Claude Code said it couldn't verify.
 
 ## How to run
 
 ```bash
-pip install pytest
-python generate.py 3 bookmark.gcode && python analyze.py bookmark.gcode
-xdg-open viewer.html   # then choose bookmark.gcode
-pytest -q
+python3 generate.py 4 out.gcode && python3 analyze.py out.gcode
+python3 -m pytest -q
+open viewer.html   # choose out.gcode
 ```
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark/blob/main/docs/verification.txt).
 
 ```bash
-python3 generate.py 3 bookmark.gcode && python3 analyze.py bookmark.gcode && python3 generate.py 4 bookmark-4layer.gcode && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider && python3 -c "import json;open('/tmp/gv.html','w').write(open('viewer.html').read().replace('<script>','<script>window.GCODE='+json.dumps(open('bookmark.gcode').read())+';',1))" && mkdir -p docs && node /workspace/nextwork-portfolio/tools-node/shot.mjs file:///tmp/gv.html docs/viewer.png
+python3 generate.py 4 /tmp/gv4.gcode && python3 analyze.py /tmp/gv4.gcode | grep -q 'Layers:            4' && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider | grep -q '34 passed' && python3 viewcheck.py $PWD/viewer.html /tmp/gv4.gcode /tmp/gv4.png | grep -q 'VIEWER OK' && echo GCODE OK
 ```
 
-## What isn't done, and why
+## Notes
 
-The guide's learning goal is driving Claude Code (a signed-in Anthropic account) to create and analyze the file. I wrote the generator, analyzer, and viewer by hand, so the outputs match the guide but the Claude Code workflow isn't practised here. The G-code is for simulation and isn't tuned for a real printer.
+Claude Code couldn't install pytest or run the page's JavaScript in its sandbox, so it ran the tests with a throwaway runner and said so; I ran the real pytest and the browser check afterwards. It also added one thing I hadn't asked for: layers under 12 seconds are slowed so the top layer can cool. The findings logic exists in both analyze.py and viewer.html, so a threshold has to be changed in both.
 
 ---
 
@@ -67,31 +66,10 @@ Original project: <https://nextwork.ai/projects/2f426b4f-76e6-484e-bbd7-ad65b56d
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark/blob/main/docs/verification.txt):
 
 ```text
-$ python3 generate.py 3 bookmark.gcode && python3 analyze.py bookmark.gcode && python3 generate.py 4 bookmark-4layer.gcode && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider && python3 -c "import json;open('/tmp/gv.html','w').write(open('viewer.html').read().replace('<script>','<script>window.GCODE='+json.dumps(open('bookmark.gcode').read())+';',1))" && mkdir -p docs && node /workspace/nextwork-portfolio/tools-node/shot.mjs file:///tmp/gv.html docs/viewer.png
+$ python3 generate.py 4 /tmp/gv4.gcode && python3 analyze.py /tmp/gv4.gcode | grep -q 'Layers:            4' && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider | grep -q '34 passed' && python3 viewcheck.py $PWD/viewer.html /tmp/gv4.gcode /tmp/gv4.png | grep -q 'VIEWER OK' && echo GCODE OK
 
-wrote bookmark.gcode (3 layers)
-{
-  "layers": 3,
-  "extrude_mm": 8630.5,
-  "travel_mm": 377.3,
-  "filament_mm": 287.1,
-  "est_minutes": 4.9,
-  "max_z": 0.6,
-  "findings": [
-    {
-      "level": "ok",
-      "text": "PLA in an open chamber is the right pairing (no enclosure needed)."
-    },
-    {
-      "level": "warn",
-      "text": "Hotend 0 C is outside the usual PLA range 190-220 C."
-    }
-  ]
-}
-wrote bookmark-4layer.gcode (4 layers)
-....                                                                     [100%]
-4 passed in 0.01s
-saved docs/viewer.png
+wrote /tmp/gv4.gcode: 4 layers
+GCODE OK
 
 [exit code 0]
 ```

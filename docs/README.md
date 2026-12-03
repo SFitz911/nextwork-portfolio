@@ -9,22 +9,22 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Set Up Hermes Agent for Free | ✅ Completed | [docs](ai-agents-mcp/set-up-hermes-agent-for-free.md) | [repo](https://github.com/SFitz911/nextwork-set-up-hermes-agent-for-free) |
 | Give Hermes Agent Powers with MCP | 🟡 Partially completed | [docs](ai-agents-mcp/give-hermes-agent-powers-with-mcp.md) | [repo](https://github.com/SFitz911/nextwork-give-hermes-agent-powers-with-mcp) |
 | Create a Docker Container using Cursor | ✅ Completed | [docs](ai-agents-mcp/create-a-docker-container-using-cursor.md) | [repo](https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor) |
-| Design to Code: Paper + Claude Code via MCP | 📝 Documented only | [docs](ai-agents-mcp/design-to-code-paper-plus-claude-code-via-mcp.md) | [repo](https://github.com/SFitz911/nextwork-design-to-code-paper-plus-claude-code-via-mcp) |
+| Design to Code: Paper + Claude Code via MCP | 🟡 Partially completed | [docs](ai-agents-mcp/design-to-code-paper-plus-claude-code-via-mcp.md) | [repo](https://github.com/SFitz911/nextwork-design-to-code-paper-plus-claude-code-via-mcp) |
 
 ## Claude Code
 
 | Project | Status | Docs | Repo |
 |---|---|---|---|
-| Build a Claude Video Research Agent | 📝 Documented only | [docs](claude-code/build-a-claude-video-research-agent.md) | [repo](https://github.com/SFitz911/nextwork-build-a-claude-video-research-agent) |
-| Get Started with Claude Code | 📝 Documented only | [docs](claude-code/get-started-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-get-started-with-claude-code) |
+| Build a Claude Video Research Agent | ✅ Completed | [docs](claude-code/build-a-claude-video-research-agent.md) | [repo](https://github.com/SFitz911/nextwork-build-a-claude-video-research-agent) |
+| Get Started with Claude Code | ✅ Completed | [docs](claude-code/get-started-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-get-started-with-claude-code) |
 | Explore Claude.ai, Code, and Cowork | 🟡 Partially completed | [docs](claude-code/explore-claude-ai-code-and-cowork.md) | [repo](https://github.com/SFitz911/nextwork-explore-claude-ai-code-and-cowork) |
 | Claude Code Skills Basics | ✅ Completed | [docs](claude-code/claude-code-skills-basics.md) | [repo](https://github.com/SFitz911/nextwork-claude-code-skills-basics) |
 | Set Up Claude Code's Status Line | ✅ Completed | [docs](claude-code/set-up-claude-codes-status-line.md) | [repo](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line) |
 | Claude Code with Git Worktrees | 🟡 Partially completed | [docs](claude-code/claude-code-with-git-worktrees.md) | [repo](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) |
 | Build a Jev Model Router for Claude Code | 🟡 Partially completed | [docs](claude-code/build-a-jev-model-router-for-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-a-jev-model-router-for-claude-code) |
 | Improve AI Answers with /grill-me | ✅ Completed | [docs](claude-code/improve-ai-answers-with-grill-me.md) | [repo](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me) |
-| Build an AI Second Brain with Claude Code | 📝 Documented only | [docs](claude-code/build-an-ai-second-brain-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code) |
-| Automate Your AI Second Brain | 📝 Documented only | [docs](claude-code/automate-your-ai-second-brain.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-ai-second-brain) |
+| Build an AI Second Brain with Claude Code | 🟡 Partially completed | [docs](claude-code/build-an-ai-second-brain-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code) |
+| Automate Your AI Second Brain | 🟡 Partially completed | [docs](claude-code/automate-your-ai-second-brain.md) | [repo](https://github.com/SFitz911/nextwork-automate-your-ai-second-brain) |
 
 ## Claude for Work & Life
 
@@ -207,7 +207,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Build an MHS-Inspired Light Lab | 🟡 Partially completed | [docs](creative-ai-builds/build-an-mhs-inspired-light-lab.md) | [repo](https://github.com/SFitz911/nextwork-build-an-mhs-inspired-light-lab) |
 | Recover iPhone Photos with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/recover-iphone-photos-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-recover-iphone-photos-with-claude-code) |
 | Create CNC Cut Files with Claude | 🟡 Partially completed | [docs](creative-ai-builds/create-cnc-cut-files-with-claude.md) | [repo](https://github.com/SFitz911/nextwork-create-cnc-cut-files-with-claude) |
-| Simulate a G-code Bookmark | 🟡 Partially completed | [docs](creative-ai-builds/simulate-a-g-code-bookmark.md) | [repo](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) |
+| Simulate a G-code Bookmark | ✅ Completed | [docs](creative-ai-builds/simulate-a-g-code-bookmark.md) | [repo](https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark) |
 | Explore an Allergy Antibody in 3D | 🟡 Partially completed | [docs](creative-ai-builds/explore-an-allergy-antibody-in-3d.md) | [repo](https://github.com/SFitz911/nextwork-explore-an-allergy-antibody-in-3d) |
 | Play Music on Alexa with Claude Code | 🟡 Partially completed | [docs](creative-ai-builds/play-music-on-alexa-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-play-music-on-alexa-with-claude-code) |
 | Build a Private Home Assistant Brain | 🟡 Partially completed | [docs](creative-ai-builds/build-a-private-home-assistant-brain.md) | [repo](https://github.com/SFitz911/nextwork-build-a-private-home-assistant-brain) |
