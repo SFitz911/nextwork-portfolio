@@ -164,7 +164,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Project | Status | Docs | Repo |
 |---|---|---|---|
 | Aurora Database with EC2 | ✅ Completed | [docs](cloud-aws-data-serverless/aurora-database-with-ec2.md) | [repo](https://github.com/SFitz911/nextwork-aurora-database-with-ec2) |
-| Connect a Web App with Aurora | ✅ Completed | [docs](cloud-aws-data-serverless/connect-a-web-app-with-aurora.md) | [repo](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora) |
+| Connect a Web App with Aurora | 🟡 Partially completed | [docs](cloud-aws-data-serverless/connect-a-web-app-with-aurora.md) | [repo](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora) |
 | Load Data into DynamoDB | ✅ Completed | [docs](cloud-aws-data-serverless/load-data-into-dynamodb.md) | [repo](https://github.com/SFitz911/nextwork-load-data-into-dynamodb) |
 | Query Data with DynamoDB | ✅ Completed | [docs](cloud-aws-data-serverless/query-data-with-dynamodb.md) | [repo](https://github.com/SFitz911/nextwork-query-data-with-dynamodb) |
 | Website Delivery with CloudFront | 🟡 Partially completed | [docs](cloud-aws-data-serverless/website-delivery-with-cloudfront.md) | [repo](https://github.com/SFitz911/nextwork-website-delivery-with-cloudfront) |

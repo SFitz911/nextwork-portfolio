@@ -13,15 +13,15 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Route AI Requests with LiteLLM](https://nextwork.ai/projects/cbaf6dfa-47e0-4c46-9e9f-2bd53103eaee) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › AI Solutions Engineering  
-**Status:** 🟡 Partial
+**Status:** 🟡 Partially completed
 
 ## Overview
 
-Sending every prompt to the same mid-priced model wastes money on easy requests. An AI gateway sits between apps and models. It hands out scoped virtual keys, routes each request to a model tier by complexity, and records spend, so a hard budget can stop runaway costs. The guide deploys this on Cloud Run with Vertex AI Gemini and the Jev classifier. This build runs the same LiteLLM features locally.
+An AI gateway sits between apps and models. It hands out scoped virtual keys, can route each request to a cheap or a strong model depending on how hard it looks, and records spend so a budget can stop runaway costs. I ran LiteLLM's version of all three locally and measured whether routing actually picked the right model.
 
 ## Summary
 
-The LiteLLM gateway runs locally in Docker with Postgres behind it, and the Admin UI and DB health checks pass. The two Gemini aliases are mapped to local Ollama models with notional Gemini-like prices. I ran the guide's benchmark.py for the fixed-model baseline and two complexity routers, compared routing, latency and spend from the gateway's own logs, proved the secret mission's budget guardrail (third request rejected with budget_exceeded), then tore everything down. Google Cloud (Cloud Run, Cloud SQL, Vertex AI Gemini, Secret Manager) and the TypeSafe Jev classifier need accounts I can't create, so they're replaced locally.
+A LiteLLM gateway runs locally in Docker with Postgres. My config prices two local Ollama models as `small` and `big` and adds two complexity routers (rule-based and model-based). My benchmark sent six prompts through each setup with a $1 virtual key. Fixed: everything on big. Rules router: fastest and cheapest, but it sent two hard prompts to small. Model router: right on the hard prompts, but it sent easy ones to big and paid a classifier fee on every request. Each setup right-sized 4 of 6. The budget guardrail (secret mission) refused call 8 with budget_exceeded. All torn down. Partial because Google Cloud, Vertex AI Gemini and the hosted Jev classifier need accounts I can't create.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-route-ai-requests-with-litellm/blob/main/docs/verification.txt).
 
@@ -31,33 +31,37 @@ LiteLLM, AI gateways, Docker, PostgreSQL, Model routing, Cost controls
 
 ## What I built
 
-- `config.yaml`: the guide's aliases `gemini-flash-lite` → `ollama_chat/qwen2.5:0.5b` and `gemini-flash` → `ollama_chat/qwen2.5:1.5b`, priced at $0.10/$0.40 and $0.30/$2.50 per 1M tokens so spend and budgets behave as they would in the cloud. There are two routers in place of `jev-router`: `heuristic-router` (LiteLLM's built-in rule-based scorer) and `llm-router` (`classifier_type: llm`, with the small local model as classifier, which is the closest match to Jev because a model picks the tier and its cost is billed). Both keep the guide's tiers and `return_raw_model_name: true`.
-- `up.sh` / `down.sh`: stand-ins for the guide's Terraform apply/destroy. They run Postgres 16 and the LiteLLM proxy on host networking. The master key and DB password are generated into `~/.nw-litellm/` outside the repo (the guide keeps them in Secret Manager). `Dockerfile` follows the guide's image layout with the config baked in.
-- `benchmark.py`: the guide's script unchanged except for the MODELS map (`routed` → heuristic-router, plus `routed-llm`). It ran with a $1 `benchmark-key` virtual key (`docs/run-*.txt`, `docs/benchmark-*.csv`).
-- `compare.py` → `docs/comparison.md`: the "Compare Routing, Latency, and Spend" step. It matches CSV rows by case and computes the latency difference. Routing decisions (tier, cause, signals) and per-request spend come from `/spend/logs`, the API behind the Admin UI's Logs and Usage pages. The classifier calls show up as separate spend records, as the TypeSafe calls do in the guide.
-- Results: baseline 4/4 on gemini-flash (avg 3.6 s). The heuristic router sent all four to the lite model (SIMPLE ×3, MEDIUM for "step by step"): faster (avg 2.4 s, every case quicker) and cheaper, but it under-tiered the COMPLEX/REASONING prompts. The LLM router classified all four as COMPLEX (the 0.5B classifier over-tiers) and added about $0.000033 of classifier cost per request (`x-litellm-classifier-cost` header). That's an honest picture of how much routing quality depends on the classifier.
-- `secret_mission.py` → `docs/secret-mission.txt`: creates a `guardrail-key` with a $0.0008 max budget, spends it on two gemini-flash calls ($0.000413 each), and the third call is refused with `budget_exceeded` ("Current cost: 0.000826, Max budget: 0.0008"). The gateway blocks on its live spend counter before the DB copy catches up. The key is deleted afterwards.
-- `docs/cleanup.txt`: the stack torn down (the guide's Clean Up step).
+- `config.yaml` (mine): `small` = qwen2.5:0.5b and `big` = qwen2.5:1.5b with made-up per-token prices. `rules-router` (heuristic) and `model-router` (`small` classifies first) both use tiers SIMPLE→small and MEDIUM/COMPLEX/REASONING→big, and fall back to big.
+- `up.sh` / `down.sh`: Postgres 16 and the LiteLLM proxy in Docker on host networking. The master key and DB password are generated into `~/.nw-litellm/`, outside the repo. `Dockerfile` bakes my config into the stock image.
+- `benchmark.py` (mine): six prompts of my own (two easy, two medium, two hard), each labelled with the model I think it deserves. It sends them under one model name and records who answered, latency, response cost and classifier cost (`docs/bench-*.csv`, `docs/run-*.txt`).
+- `compare.py` → `docs/comparison.md`: the three runs side by side, plus the gateway's own `/spend/logs` rows for bench-key, which show the tier, cause (`llm_classifier`), signals and spend, with the classifier calls as separate records.
+- Results (3 Dec): fixed took 61 s and $0.00190. Rules took 29 s and $0.00117, but it sent `dns` and `payments` to small. The model router took 52 s and spent $0.00188 on answers plus $0.00031 on classifier calls; it sent the two easy prompts to big. None beat 4/6, so routing quality comes down to the classifier.
+- `secret_mission.py` → `docs/secret-mission.txt`: a `capped-key` limited to `big` with a $0.0008 budget. Calls 1–7 passed (spend is recorded a little late), and call 8 got HTTP 422 `budget_exceeded` at $0.000969. The key was deleted afterwards.
+- `docs/cleanup.txt`: both containers removed.
 
 ## How to run
 
 ```bash
 ollama pull qwen2.5:0.5b && ollama pull qwen2.5:1.5b
 OLLAMA_API_BASE=http://127.0.0.1:11434 ./up.sh
-set -a; . ~/.nw-litellm/.env.local; set +a; export LITELLM_BASE_URL=http://127.0.0.1:4000
-# create benchmark-key (Admin UI → Virtual Keys, or POST /key/generate with max_budget 1), export LITELLM_API_KEY
-python3 benchmark.py baseline && python3 benchmark.py routed && python3 benchmark.py routed-llm
-python3 compare.py && python3 secret_mission.py
+set -a; . ~/.nw-litellm/.env.local; set +a; export LITELLM_BASE_URL=http://127.0.0.1:$(cat ~/.nw-litellm/.port 2>/dev/null || echo 4000)
+# make a virtual key: POST /key/generate {"key_alias": "bench-key", "max_budget": 1}, then export LITELLM_API_KEY
+python3 benchmark.py fixed && python3 benchmark.py rules && python3 benchmark.py model
+python3 compare.py > docs/comparison.md && python3 secret_mission.py
 ./down.sh
 ```
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-route-ai-requests-with-litellm/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-route-ai-requests-with-litellm/blob/main/docs/verification.txt).
 
 ```bash
-/workspace/nextwork-portfolio/.venv/bin/python -m py_compile benchmark.py compare.py secret_mission.py && /workspace/nextwork-portfolio/.venv/bin/python -c "import yaml;c=yaml.safe_load(open('config.yaml'));n=[m['model_name'] for m in c['model_list']];assert {'gemini-flash','gemini-flash-lite','heuristic-router','llm-router'}<=set(n),n" && bash -n up.sh && for m in baseline routed routed-llm; do test $(wc -l < docs/benchmark-$m.csv) -eq 5; done && grep -q budget_exceeded docs/secret-mission.txt && grep -q llm_classifier docs/comparison.md && echo LITELLM OK
+/workspace/nextwork-portfolio/.venv/bin/python -m py_compile benchmark.py compare.py secret_mission.py && /workspace/nextwork-portfolio/.venv/bin/python -c "import yaml;c=yaml.safe_load(open('config.yaml'));n={m['model_name'] for m in c['model_list']};assert n=={'small','big','rules-router','model-router'},n" && bash -n up.sh && for m in fixed rules model; do test $(wc -l < docs/bench-$m.csv) -eq 7; done && grep -q budget_exceeded docs/secret-mission.txt && grep -q llm_classifier docs/comparison.md && echo LITELLM OK
 ```
+
+## Notes
+
+Rewritten 3 Dec 2026: the earlier version kept the guide's benchmark script, prompts, aliases and image layout. Everything here is now mine, and the whole run (benchmarks, comparison, guardrail, teardown) was redone from scratch.
 
 ## What isn't done, and why
 
@@ -72,7 +76,7 @@ Original project: <https://nextwork.ai/projects/cbaf6dfa-47e0-4c46-9e9f-2bd53103
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-route-ai-requests-with-litellm/blob/main/docs/verification.txt):
 
 ```text
-$ /workspace/nextwork-portfolio/.venv/bin/python -m py_compile benchmark.py compare.py secret_mission.py && /workspace/nextwork-portfolio/.venv/bin/python -c "import yaml;c=yaml.safe_load(open('config.yaml'));n=[m['model_name'] for m in c['model_list']];assert {'gemini-flash','gemini-flash-lite','heuristic-router','llm-router'}<=set(n),n" && bash -n up.sh && for m in baseline routed routed-llm; do test $(wc -l < docs/benchmark-$m.csv) -eq 5; done && grep -q budget_exceeded docs/secret-mission.txt && grep -q llm_classifier docs/comparison.md && echo LITELLM OK
+$ /workspace/nextwork-portfolio/.venv/bin/python -m py_compile benchmark.py compare.py secret_mission.py && /workspace/nextwork-portfolio/.venv/bin/python -c "import yaml;c=yaml.safe_load(open('config.yaml'));n={m['model_name'] for m in c['model_list']};assert n=={'small','big','rules-router','model-router'},n" && bash -n up.sh && for m in fixed rules model; do test $(wc -l < docs/bench-$m.csv) -eq 7; done && grep -q budget_exceeded docs/secret-mission.txt && grep -q llm_classifier docs/comparison.md && echo LITELLM OK
 
 LITELLM OK
 

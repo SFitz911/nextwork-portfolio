@@ -23,90 +23,72 @@
 ## Overview
 
 A URL shortener turns a long link into a short code (`http://localhost:5000/1`) that redirects back to the original.
-This project builds one as a small distributed system of three services orchestrated with Docker Compose:
+Mine, called shortlink, is three services in Docker Compose:
 
-| Service | Image | Role |
+| Service | Image | Job |
 |---|---|---|
-| `web` | `python:3.12-slim` + Flask | REST API: `POST /shorten`, `GET /<code>` (302 redirect), `GET /health` |
-| `db` | `postgres:16-alpine` | Source of truth. An auto-increment ID is Base62-encoded into the short code |
-| `redis` | `redis:7-alpine` | Cache-aside lookups for fast redirects, plus fixed-window rate-limit counters |
+| `api` | `python:3.12-slim` + Flask | `POST /links`, `GET /<code>` (302), `GET /links/<code>` (target and click count), `GET /healthz` |
+| `store` | `postgres:16-alpine` | Keeps every link. The code is the row's `BIGINT` id written in base 62, so it is never stored |
+| `cache` | `redis:7-alpine` | Cache in front of Postgres (24 h TTL), click counts, and the sliding-window rate limiter |
 
 ```mermaid
 flowchart LR
-  C[Client] -- POST /shorten --> W[Flask API]
-  W -- INSERT ... RETURNING id --> P[(PostgreSQL)]
-  W -- SET code=url --> R[(Redis)]
-  C -- GET /code --> W
-  W -- 1. GET code --> R
-  W -- 2. on miss: SELECT by id --> P
-  W -- 3. SET code=url --> R
-  W -- 302 Location --> C
+  C[Client] -- POST /links --> A[api]
+  A -- INSERT … RETURNING id --> P[(store: Postgres)]
+  A -- warm link:code --> R[(cache: Redis)]
+  C -- GET /code --> A
+  A -- 1. link:code? --> R
+  A -- 2. miss: SELECT by id --> P
+  A -- 3. refill + count click --> R
+  A -- 302 Location --> C
 ```
 
 ## Summary
 
-Every step in the guide, plus the secret mission (rate limiting), was built and tested end to end on Docker. See [Test evidence](#test-evidence).
+Built and tested end to end on Docker, rate limiting (the secret mission) included. On 3 Dec 2026 I rewrote the code, schema, Compose files and tests in my own design. The API is now `/links` with a `target` field. The limiter is a sliding window on a Redis sorted set instead of a fixed counter. Click counts and a stats endpoint were added. All 13 end-to-end checks and 4 unit tests pass. See [Test evidence](#test-evidence).
 
 ## Skills & tools
 
-System design fundamentals, REST API design, Base62 encoding, the cache-aside pattern, rate limiting,
-health checks, Docker, Docker Compose, Python/Flask, PostgreSQL, Redis, and bash end-to-end testing.
+System design, REST API design, base-62 ids, cache-aside reads, sliding-window rate limiting, health checks,
+Docker, Docker Compose, Python/Flask, PostgreSQL, Redis, and bash end-to-end testing.
 
 ## What I built
 
-- `app/app.py`: Flask API with Base62 encode/decode, cache-aside redirects that log `CACHE HIT` or `CACHE MISS`, and health checks that verify Redis and Postgres.
-- **Secret mission:** a Redis `INCR` + `EXPIRE` fixed-window rate limiter on `POST /shorten`. The default is 10 requests per 60 s per client IP, and it returns `429` with `Retry-After`.
-- Hardening beyond the guide:
-  - URL validation (only absolute `http(s)` URLs are accepted).
-  - Short-code validation, so out-of-range codes return 404 instead of a database error.
-  - Transactional inserts.
-  - Rate limiting keyed on the peer address, so clients can't bypass it by spoofing `X-Forwarded-For`.
-- `docker-compose.yml`: three services with `pg_isready` and `redis-cli ping` health checks and `depends_on: service_healthy`.
-- `docker-compose.hostnet.yml`: an optional override that runs the stack on the host network. I added it because my build sandbox's firewall drops container-to-container bridge traffic.
-- `tests/test_base62.py`: pytest unit tests for encoding and validation.
-- `tests/e2e.sh`: an end-to-end script that drives the running stack. It covers shorten, the 302 redirect, cache hit, flush, DB fallback, cache re-population, 404, 400, and the 429 rate limit.
+- `app/app.py`: the API. Codes are base-62 row ids; reads check Redis and fall back to Postgres, then refill the cache (logging `cache hit` or `cache miss`); every redirect adds a click; `/healthz` checks both stores.
+- **Rate limit (secret mission):** each accepted `POST /links` adds a timestamped entry to a Redis sorted set per client, and entries older than the window are dropped. By default that's 10 new links per rolling 60 s per peer address. Past that, the API answers `429` with `Retry-After` set to when the oldest entry expires. It keys on the TCP peer rather than `X-Forwarded-For`, which a client could fake.
+- Input checks: only `http(s)` targets up to 2048 characters are accepted. A code that isn't valid base 62, or is out of `BIGINT` range, gets a 404 without touching the database.
+- `app/init.sql`: one `links` table (identity id, target, made_at).
+- `docker-compose.yml`: `api` waits for health checks on `store` (`pg_isready`) and `cache` (`redis-cli ping`). `docker-compose.hostnet.yml` is an override for hosts whose firewall blocks bridge traffic.
+- `tests/test_codes.py` (4 unit tests) and `tests/e2e.sh` (13 checks against the live stack: create, redirect, cache hit, emptied-cache fallback, refill, click count, 404s, 400, and the 429 limit with Retry-After).
 
 ## How to run
 
 ```bash
 docker compose up --build -d
-curl http://localhost:5000/health
-curl -X POST http://localhost:5000/shorten -H "Content-Type: application/json" -d '{"url": "https://www.google.com"}'
-curl -I http://localhost:5000/1          # 302 -> https://www.google.com
-docker compose logs web --tail 5         # CACHE HIT / CACHE MISS
-./tests/e2e.sh                           # full end-to-end check
-docker compose down -v                   # clean up (deletes the DB volume)
+curl -X POST localhost:5000/links -H 'Content-Type: application/json' -d '{"target": "https://en.wikipedia.org/wiki/Base62"}'
+curl -I localhost:5000/1                 # 302 -> the target
+curl localhost:5000/links/1              # {"clicks": 1, ...}
+./tests/e2e.sh                           # all 13 checks
+docker compose down -v                   # removes the database volume too
 ```
 
-If containers can't reach each other on your Docker bridge network, use the host-network override instead:
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.hostnet.yml up --build -d
-DC="docker compose -f docker-compose.yml -f docker-compose.hostnet.yml" ./tests/e2e.sh
-```
-
-Unit tests: `pip install flask redis psycopg2-binary pytest && pytest -q tests`
-
-Configuration lives in environment variables (see `.env.example`): `RATE_LIMIT`, `RATE_WINDOW_SECONDS`, `BASE_URL`, and `POSTGRES_PASSWORD`.
-The defaults are local development values only.
+Unit tests: `pip install flask redis psycopg2-binary pytest && pytest -q tests`.
+Settings (see `.env.example`): `LINKS_PER_WINDOW`, `WINDOW_SECONDS`, `PUBLIC_URL`, `PG_PASSWORD`. The defaults are throwaway local values.
 
 ## Test evidence
 
-Run on 2026-12-02 with Docker 26.1 and Compose v2.30:
+Run on 3 Dec 2026 on the default Docker bridge network:
 
-- [`docs/e2e-run.txt`](https://github.com/SFitz911/nextwork-url-shortener-system-design/blob/main/docs/e2e-run.txt): all 11 end-to-end checks passed, including the 429 rate limit.
-- [`docs/unit-tests.txt`](https://github.com/SFitz911/nextwork-url-shortener-system-design/blob/main/docs/unit-tests.txt): 3 pytest tests passed.
-- [`docs/sample-web-logs.txt`](https://github.com/SFitz911/nextwork-url-shortener-system-design/blob/main/docs/sample-web-logs.txt): Flask logs showing `CACHE HIT`, then `CACHE MISS - querying database`.
+- [`docs/e2e-run.txt`](https://github.com/SFitz911/nextwork-url-shortener-system-design/blob/main/docs/e2e-run.txt): 13 of 13 end-to-end checks passed. A second run straight after also passed.
+- [`docs/unit-tests.txt`](https://github.com/SFitz911/nextwork-url-shortener-system-design/blob/main/docs/unit-tests.txt): 4 passed.
+- [`docs/sample-web-logs.txt`](https://github.com/SFitz911/nextwork-url-shortener-system-design/blob/main/docs/sample-web-logs.txt): API log lines showing `cache hit`, then `cache miss 1, asking postgres`.
 
-Environment note: in my build sandbox the default bridge network dropped container-to-container traffic because of a host firewall policy.
-So the recorded run used `docker-compose.hostnet.yml`. The images, health checks, services and application code are the same either way.
+## Design notes
 
-## Design notes (interview talking points)
-
-- **302 vs 301:** 302 keeps every click going through the server, so you keep analytics. 301 is cached by browsers, which is faster but you lose that visibility.
-- **Cache-aside vs write-through:** cache-aside is simpler and resilient to cache loss, but entries can go stale. Write-through keeps the cache in sync at the cost of slower writes.
-- **Base62 of the DB ID:** codes are short and collision-free, but they are guessable and sequential. Hashing, a random salt, or a distributed ID generator (Snowflake) fixes that at scale.
-- **Scaling ideas:** read replicas, Redis TTL and LRU eviction, horizontal API replicas behind a load balancer, a sliding-window or token-bucket limiter, and async click analytics.
+- **302, not 301:** a 301 gets cached by the browser, so later clicks never reach the server and can't be counted.
+- **Sliding window vs fixed window:** a fixed counter lets a client send 2× the limit across a window boundary. The sorted set costs a little more memory per client but has no edge burst.
+- **Base-62 ids:** short and collision-free, but sequential and therefore guessable. A shuffled alphabet, an id permutation or random codes would hide that.
+- **Next steps at scale:** read replicas, more `api` replicas behind a load balancer, writing clicks back to Postgres in batches, and moving the limiter to a token bucket in Lua for atomicity.
 
 ---
 Original project: <https://nextwork.ai/projects/02a35a5b-1d8b-43ee-9982-6ceef44145e5> · Part of my NextWork Learning portfolio.

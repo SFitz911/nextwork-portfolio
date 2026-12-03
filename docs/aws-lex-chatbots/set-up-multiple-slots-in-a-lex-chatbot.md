@@ -46,13 +46,15 @@ terraform init && terraform validate   # real Lex V2 resources (apply needs an A
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-multiple-slots-in-a-lex-chatbot/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-set-up-multiple-slots-in-a-lex-chatbot/blob/main/docs/verification.txt).
 
 ```bash
 PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider tests && printf 'Hello\nCheck my account balance\n1990-04-21\nsavings\n' | /workspace/nextwork-portfolio/.venv/bin/python chat.py && TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache terraform init -backend=false -input=false >/dev/null && terraform validate -no-color; rc=$?; rm -rf .terraform .terraform.lock.hcl .build; exit $rc
 ```
 
 ## Real AWS deployment (2026-12-02)
+
+> Note: `docs/aws-real-run.txt` is the log of the original real-AWS run, so its fallback reply is the bot's wording at that time. The bot definition has since been reworded in my own words.
 
 I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-set-up-multiple-slots-in-a-lex-chatbot` so I could prove nothing was left behind.
 
@@ -110,7 +112,7 @@ you> no
 bot> The transfer has been cancelled.   [intent=TransferFunds state=Failed]
 --- new session
 you> what is the weather on Mars
-bot> Sorry, I am having trouble understanding. Can you describe what you'd like to do in a few words? I can help you find your account balance, transfer funds and make a payment.   [intent=FallbackIntent state=Fulfilled]
+bot> [fallback reply in the bot's original wording at the time; see docs/aws-real-run.txt]   [intent=FallbackIntent state=Fulfilled]
 ```
 
 ### Teardown
@@ -148,16 +150,14 @@ $ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:c
 13 passed in 0.02s
 BankerBot (type 'quit' to exit)
 you> Hello
-bot> Hi! I'm BB, the Banking Bot. How can I help you today?
+bot> Hello! BankerBot here. Ask me about your account balance or a transfer.
 you> Check my account balance
 bot> For verification purposes, what is your date of birth?
 you> 1990-04-21
 bot> What type of account would you like to check?
 you> savings
-bot> Thank you. The balance on your Savings account is $3,868.26 dollars.
+bot> Thank you. The balance on your Savings account is $1,133.66 dollars.
 Success! The configuration is valid.
-
-
 [exit code 0]
 ```
 

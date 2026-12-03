@@ -21,7 +21,7 @@ This is a small, deterministic safety simulation. Each fictional scene (late sig
 
 ## Summary
 
-Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep (secret mission: the commit boundary) all run. The vision step now runs on a real vision model: two dashcam stills become validated 7-field Perception objects, which feed the same planners. The model is a local open model (qwen2.5vl:3b through Ollama) standing in for Claude Haiku, and its answers are cached so replays never repeat an image request. 8 tests pass.
+Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep (secret mission: the commit boundary) all run. The vision step runs on a real vision model: two drawn dashcam stills become validated 7-field Observation objects, which feed the same planners. The model is qwen2.5vl:3b, a local open model through Ollama, standing in for the guide's hosted model. Its answers are cached, so replays never send another image request. 9 tests pass.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox/blob/main/docs/verification.txt).
 
@@ -34,10 +34,10 @@ Python, Safety-case thinking, Simulation, SVG/HTML reports, pytest
 - `sandbox.py`: the scenes, stopping-distance physics, both planners, scoring, the report writer (`report.md`, `report.html`, `report.svg`), and the sweep.
 - `docs/report.*`: the generated reports.
 - `test_sandbox.py`: determinism, the naive planner's in-zone stop, the safe planner never scoring lower, blocked-exit handling, and the STOP/CLEAR switch in the sweep.
-- `vision.py`: the guide's adapter (image → validated `Perception`), with the same prompt plus the Perception JSON schema as structured output. It calls a local vision model, and anything outside the contract is rejected.
 - `make_frames.py`: draws two fictional dashcam stills (gates down + lamps lit + train approaching; gates up + clear), so no real footage or licensing is involved.
-- `perceive_and_plan.py` + `docs/vision-replay.md`: cached perception → Scene → naive and safe planners, with the model's fields shown against my hand labels. The 3B model got 6 of 8 fields right: it missed the train and saw dark lamps as lit. The planner only reads typed fields, so both errors are visible.
-- `perceptions/*.json`: the saved model answers that the replay reuses. `test_vision.py` proves the contract rejects bad values, the fields map onto the planner, and the replay never calls the model.
+- `vision.py` (my own code): picture → `Observation` (lamps_on, barrier, train_in_view, car_position, road_ahead_clear, certainty, reason). It uses my own prompt and schema; pydantic rejects any answer outside the schema, and answers are saved in `perceptions/`.
+- `perceive_and_plan.py` + `docs/vision-replay.md`: saved Observation → Scene → both planners, with each model field next to my own label. On the 3 Dec rerun the 3B model got 6 of 10 fields right. It missed the train, put the car on the rails in the active frame (so the safe planner said CLEAR where STOP was right), and saw lit lamps and a lowered barrier in the clear frame. The point of the table is that these mistakes are visible.
+- `test_vision.py`: the schema refuses bad answers and file types, observations steer the planner the right way (STOP before the barrier, CLEAR once on the rails, STOP with a queue ahead), and the replay never calls the model.
 
 ## How to run
 
@@ -49,15 +49,17 @@ pytest -q
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox/blob/main/docs/verification.txt).
 
 ```bash
-python3 sandbox.py && mkdir -p docs && cp report.md report.html report.svg docs/ && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider && /workspace/nextwork-portfolio/.venv/bin/python make_frames.py && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_vision.py && /workspace/nextwork-portfolio/.venv/bin/python perceive_and_plan.py | grep -q 'Perception errors'
+python3 sandbox.py && mkdir -p docs && cp report.md report.html report.svg docs/ && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider && /workspace/nextwork-portfolio/.venv/bin/python make_frames.py && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_vision.py && /workspace/nextwork-portfolio/.venv/bin/python perceive_and_plan.py | grep -q 'Fields where the model and I disagree'
 ```
 
 ## Notes
 
-**Model substitution:** the guide sends the image to Claude Haiku with Pydantic structured output. I don't have an Anthropic API key, so the same prompt and schema go to qwen2.5vl:3b running locally in Ollama. I added three sentences to the prompt about the dashcam viewpoint and what the lamp, train, and clearance fields mean. Without them, the 3B model put the camera car "on_tracks" in both frames.
+**Model substitution:** the guide uses a hosted vision model with structured output. I don't have that API key, so a local qwen2.5vl:3b in Ollama answers in my own JSON schema instead.
+
+**Rewritten 3 Dec 2026:** the earlier vision adapter followed the guide's code and prompt. `vision.py`, its schema and prompt, the glue and the tests are now my own, and the model answers were regenerated (the previous run scored 6 of 8; this one scored 6 of 10 on more fields).
 
 ---
 
@@ -68,7 +70,7 @@ Original project: <https://nextwork.ai/projects/512ec31c-f113-4a33-ac8b-0fbce928
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox/blob/main/docs/verification.txt):
 
 ```text
-$ python3 sandbox.py && mkdir -p docs && cp report.md report.html report.svg docs/ && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider && /workspace/nextwork-portfolio/.venv/bin/python make_frames.py && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_vision.py && /workspace/nextwork-portfolio/.venv/bin/python perceive_and_plan.py | grep -q 'Perception errors'
+$ python3 sandbox.py && mkdir -p docs && cp report.md report.html report.svg docs/ && PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python -m pytest -q -p no:cacheprovider && /workspace/nextwork-portfolio/.venv/bin/python make_frames.py && /workspace/nextwork-portfolio/.venv/bin/python -m pytest -q -p no:cacheprovider test_vision.py && /workspace/nextwork-portfolio/.venv/bin/python perceive_and_plan.py | grep -q 'Fields where the model and I disagree'
 
 # Rail-crossing safety report (fictional sandbox)
 
@@ -96,11 +98,11 @@ Naive total: 210 / Safe total: 440
 | 90 | CLEAR | CLEAR | CLEAR | CLEAR | CLEAR |
 | 100 | CLEAR | CLEAR | CLEAR | CLEAR | CLEAR |
 
-........                                                                 [100%]
-8 passed in 0.05s
+.........                                                                [100%]
+9 passed in 0.03s
 wrote frames/active.png frames/clear.png
-...                                                                      [100%]
-3 passed in 0.02s
+....                                                                     [100%]
+4 passed in 0.02s
 
 [exit code 0]
 ```

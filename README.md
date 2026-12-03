@@ -15,8 +15,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 
 | Status | Count | Meaning |
 |---|---|---|
-| ✅ Completed | 55 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 30 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| ✅ Completed | 54 | Built and verified end to end with the guide's tools, or the same tools running locally |
+| 🟡 Partially completed | 31 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
 | 📝 Documented only | 46 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
@@ -216,11 +216,11 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Project | Status | Repo | Guide | Proof |
 |---|---|---|---|---|
 | Aurora Database with EC2 | ✅ Completed | [nextwork-aurora-database-with-ec2](https://github.com/SFitz911/nextwork-aurora-database-with-ec2) | [guide](https://nextwork.ai/projects/cee72c3a-f285-55a6-8217-3cee4023a3bf) | — |
-| Connect a Web App with Aurora | ✅ Completed | [nextwork-connect-a-web-app-with-aurora](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora) | [guide](https://nextwork.ai/projects/921d7b78-ffa4-5e41-a5b5-aed76c78efad) | — |
 | Load Data into DynamoDB | ✅ Completed | [nextwork-load-data-into-dynamodb](https://github.com/SFitz911/nextwork-load-data-into-dynamodb) | [guide](https://nextwork.ai/projects/8bd82466-f5ee-569e-9125-2c4c6ce7a07f) | — |
 | Query Data with DynamoDB | ✅ Completed | [nextwork-query-data-with-dynamodb](https://github.com/SFitz911/nextwork-query-data-with-dynamodb) | [guide](https://nextwork.ai/projects/0001cf4c-8256-52ae-b09c-6e99ed36462f) | — |
 | APIs with Lambda + API Gateway | ✅ Completed | [nextwork-apis-with-lambda-plus-api-gateway](https://github.com/SFitz911/nextwork-apis-with-lambda-plus-api-gateway) | [guide](https://nextwork.ai/projects/2af91800-3f42-5fc1-b405-c5069180c0df) | — |
 | Fetch Data with AWS Lambda | ✅ Completed | [nextwork-fetch-data-with-aws-lambda](https://github.com/SFitz911/nextwork-fetch-data-with-aws-lambda) | [guide](https://nextwork.ai/projects/465096ce-f136-53fb-8a99-ebab7c406cd9) | — |
+| Connect a Web App with Aurora | 🟡 Partially completed | [nextwork-connect-a-web-app-with-aurora](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora) | [guide](https://nextwork.ai/projects/921d7b78-ffa4-5e41-a5b5-aed76c78efad) | — |
 | Website Delivery with CloudFront | 🟡 Partially completed | [nextwork-website-delivery-with-cloudfront](https://github.com/SFitz911/nextwork-website-delivery-with-cloudfront) | [guide](https://nextwork.ai/projects/c1513937-a6bf-53e9-9512-a7d466c0e79c) | — |
 | Build a Three-Tier Web App | 🟡 Partially completed | [nextwork-build-a-three-tier-web-app](https://github.com/SFitz911/nextwork-build-a-three-tier-web-app) | [guide](https://nextwork.ai/projects/f10f5983-0a15-5628-94b2-1cc37b19cb8c) | [NextWork write-up](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f10f5983-0a15-5628-94b2-1cc37b19cb8c) |
 

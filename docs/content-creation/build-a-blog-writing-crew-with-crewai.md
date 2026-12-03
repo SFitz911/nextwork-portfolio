@@ -17,11 +17,11 @@
 
 ## Overview
 
-This is CrewAI's YAML-first project layout. The agents (role, goal, backstory) live in `agents.yaml`, the chained tasks in `tasks.yaml`, and `crew.py` wires them into a sequential process. The model is a small local one through Ollama, so it runs for free. Point `MODEL` at a hosted model for better writing.
+Four agents work in sequence: one gathers points, one drafts, one edits and one writes social posts. Their roles live in `agents.yaml` and their jobs in `tasks.yaml`, and `crew.py` (my own wiring, without CrewAI's project decorators) reads both, chains each task to the previous one's output, and runs them on a small local Ollama model.
 
 ## Summary
 
-A 4-agent CrewAI crew (Researcher → Writer → Editor → Social Media Manager, secret mission) ran end to end on a local model and wrote `output/blog_post.md` and `output/social_posts.md`.
+Four agents (gather points → draft → edit → social posts, the last one being the secret mission) ran end to end on a local model through my own crew wiring and wrote `output/blog_post.md` and `output/social_posts.md`.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai/blob/main/docs/verification.txt).
 
@@ -31,9 +31,9 @@ CrewAI, Multi-agent systems, YAML configuration, Ollama, Python
 
 ## What I built
 
-- `src/blog_crew/config/agents.yaml`: 4 agents, including the secret-mission Social Media Manager.
-- `src/blog_crew/config/tasks.yaml`: 4 sequential tasks, two of which write output files.
-- `src/blog_crew/crew.py` and `main.py`: the crew wiring and entry point.
+- `src/blog_crew/config/agents.yaml`: the four roles.
+- `src/blog_crew/config/tasks.yaml`: four jobs in my own words; two write output files.
+- `src/blog_crew/crew.py`: builds the agents and tasks from the YAML and chains them (my code). `main.py`: the entry point.
 - `output/blog_post.md`, `output/social_posts.md`: what the crew produced in the verification run (unedited).
 
 ## How to run
@@ -47,15 +47,15 @@ PYTHONPATH=src python -m blog_crew.main "Running AI models locally with Ollama"
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai/blob/main/docs/verification.txt).
 
 ```bash
-rm -rf output && PYTHONPATH=src CREWAI_TRACING_ENABLED=false OTEL_SDK_DISABLED=true timeout 1500 /workspace/nextwork-portfolio/.venv/bin/python -m blog_crew.main 'Running AI models locally with Ollama' > /tmp/crew-run.log 2>&1; rc=$?; tail -40 /tmp/crew-run.log; test $rc = 0 && test -s output/blog_post.md && test -s output/social_posts.md && head -30 output/blog_post.md && echo && cat output/social_posts.md
+rm -rf output && PYTHONPATH=src CREWAI_TRACING_ENABLED=false OTEL_SDK_DISABLED=true timeout 3600 /workspace/nextwork-portfolio/.venv/bin/python -m blog_crew.main 'Running AI models locally with Ollama' > /tmp/crew-run.log 2>&1; rc=$?; tail -40 /tmp/crew-run.log; test $rc = 0 && test -s output/blog_post.md && test -s output/social_posts.md && head -30 output/blog_post.md && echo && cat output/social_posts.md
 ```
 
 ## Notes
 
-The guide scaffolds with `crewai create crew`. I wrote the same layout by hand (the `pyproject.toml` `[tool.crewai]` section makes `crewai run` work). Output quality reflects a 1.5B-parameter local model.
+Rewritten on 3 Dec 2026: the crew wiring no longer follows the CrewAI template, and the task text is mine. Output quality reflects a 1.5B-parameter local model.
 
 ---
 
@@ -66,84 +66,85 @@ Original project: <https://nextwork.ai/projects/99b558af-381c-5c9e-afef-a2d5e199
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai/blob/main/docs/verification.txt):
 
 ```text
-$ rm -rf output && PYTHONPATH=src CREWAI_TRACING_ENABLED=false OTEL_SDK_DISABLED=true timeout 1500 /workspace/nextwork-portfolio/.venv/bin/python -m blog_crew.main 'Running AI models locally with Ollama' > /tmp/crew-run.log 2>&1; rc=$?; tail -40 /tmp/crew-run.log; test $rc = 0 && test -s output/blog_post.md && test -s output/social_posts.md && head -30 output/blog_post.md && echo && cat output/social_posts.md
+$ rm -rf output && PYTHONPATH=src CREWAI_TRACING_ENABLED=false OTEL_SDK_DISABLED=true timeout 3600 /workspace/nextwork-portfolio/.venv/bin/python -m blog_crew.main 'Running AI models locally with Ollama' > /tmp/crew-run.log 2>&1; rc=$?; tail -40 /tmp/crew-run.log; test $rc = 0 && test -s output/blog_post.md && test -s output/social_posts.md && head -30 output/blog_post.md && echo && cat output/social_posts.md
 
+#### Resource Efficiency
 
-To run Ollama locally, you will need a powerful machine with sufficient processing power and memory. A minimum of 16GB of RAM and a CPU with at least 2 cores and 3.0 GHz of clock speed are recommended. Additionally, you will need a stable internet connection to download and train the model.
+Deploying models locally can help in reducing costs associated with cloud storage and bandwidth. By eliminating the need for cloud storage and bandwidth, you can save on both hardware and operational expenses. This is especially advantageous for applications that require minimal resources or are running on limited budgets.
 
-### Installation and Setup
+#### Scalability
 
-1. **Download Ollama Model**: Start by downloading the Ollama model from the official repository or a trusted source.
-2. **Install Dependencies**: Ensure you have all the necessary dependencies installed on your machine. This typically includes Python, TensorFlow, and any other required libraries.
-3. **Configure Environment**: Set up your environment by creating a virtual environment and installing the necessary packages.
-4. **Train and Inference**: Once the model is downloaded, you can start training it on your machine. This involves loading the model, training it on your dataset, and then using the trained model for inference.
+Local models can be easily scaled up or down based on the workload, providing flexibility in resource allocation. This scalability is particularly useful in applications that experience varying levels of traffic or where the workload can be dynamically adjusted.
 
-### Example Code
+#### Security
 
-```python
-import ollama
+Deploying models locally can enhance security by isolating them from the internet, reducing the risk of unauthorized access or data breaches. This is especially important in environments where data privacy is a concern.
 
-# Load the model
-model = ollama.load_model('path/to/your/model')
+#### Customization
 
-# Train the model on your dataset
-model.train('path/to/your/dataset')
+Local deployment allows for customization of model settings and parameters, tailored to specific use cases and data. This customization can lead to better performance and more accurate predictions, as the model is optimized for the specific requirements of the application.
 
-# Inference
-predictions = model.predict('path/to/your/inference/data')
-```
+## Interoperability
 
-## Section 3: Benefits of Running Ollama Locally
+Local models can be easily integrated with other local applications, facilitating a seamless workflow without the need for complex integration with external systems. This interoperability ensures that the model can be seamlessly integrated into existing workflows, enhancing the overall efficiency of the application.
 
-Running Ollama locally offers several benefits:
+## Unresolved: Security Implications
 
-1. **Reduced Latency**: By reducing latency, Ollama can provide faster response times, making it ideal for applications that require quick decision-making.
-2. **Scalability**: The model's architecture is designed to be highly scalable, allowing it to handle large datasets efficiently and process complex tasks with ease.
-3. **Efficiency**: Ollama is optimized for memory management and parallel processing, ensuring optimal performance on various hardware configurations.
-4. **Security**: The model's architecture is designed to be highly secure, with features that prevent unauthorized access and ensure data privacy.
-5. **Continuously Updated**: Ollama is continuously updated with the latest research and advancements in AI, keeping it at the forefront of the field.
+There is a slight uncertainty regarding the security implications of running AI models locally. Running models locally can introduce additional risks if not handled properly. For example, local models could be more susceptible to security threats, such as malware or unauthorized access, if they are not properly secured. It is crucial to implement robust security measures, such as encryption, access controls, and regular security audits, to mitigate these risks.
 
 ## Conclusion
 
-Running AI models locally with Ollama is an excellent way to leverage the power of cutting-edge technology in a practical and efficient manner. By reducing latency, improving performance, and ensuring data privacy, Ollama can significantly enhance the capabilities of your applications. With the right hardware and setup, you can run Ollama locally on a powerful machine, making it ideal for real-time applications and complex tasks.
+Running AI models locally offers several advantages, including improved performance, reduced costs, enhanced security, increased flexibility, and improved interoperability. While there are some considerations to keep in mind, such as the potential security risks, the benefits of local deployment outweigh the drawbacks. By understanding and addressing these considerations, you can confidently deploy AI models locally and reap the benefits of improved performance, reduced costs, enhanced security, and increased flexibility.
 
-As the field of AI continues to evolve, Ollama remains at the forefront, ensuring it remains at the forefront of the field. Whether you are a developer looking to improve the performance of your applications or a business looking to enhance the capabilities of your products, running Ollama locally can be a game-changer.
+```
+
+╭─────────────────────────────── Tracing Status ───────────────────────────────╮
+│                                                                              │
+│  Info: Tracing is disabled.                                                  │
+│                                                                              │
+│  To enable tracing, do any one of these:                                     │
+│  • Set tracing=True in your Crew/Flow code                                   │
+│  • Set CREWAI_TRACING_ENABLED=true in your project's .env file               │
+│  • Run: crewai traces enable                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
 ```markdown
-# Running AI Models Locally with Ollama: A Beginner's Guide
+# Running AI Models Locally: A Beginner's Guide
 
 ## Introduction
 
-As artificial intelligence (AI) continues to evolve, the need for efficient and powerful models has become increasingly important. One such model that stands out is Ollama, a cutting-edge AI model designed for high-performance computing. This model is optimized for efficiency, making it suitable for running locally on powerful machines. In this blog post, we will explore how to run Ollama locally, reducing latency and improving performance in real-time applications.
+Running AI models locally is a powerful approach that offers several benefits, including improved performance, reduced costs, enhanced security, and increased flexibility. In this blog post, we'll explore how to deploy AI models locally, the advantages of doing so, and some considerations to keep in mind.
 
-## Section 1: Understanding Ollama
+## Benefits of Running AI Models Locally
 
-Ollama is a high-performance AI model designed to handle complex tasks and large datasets efficiently. It is optimized for memory management and parallel processing, ensuring optimal performance on various hardware configurations. The model's architecture is designed to be highly secure, with features that prevent unauthorized access and ensure data privacy. Additionally, Ollama is continuously updated with the latest research and advancements in AI, keeping it at the forefront of the field.
+#### Performance Optimization
 
-## Section 2: Running Ollama Locally
+Locally deployed models can be optimized for performance, reducing latency and increasing the speed of predictions. This is particularly beneficial in scenarios where quick response times are crucial, such as in real-time applications or applications with high transaction volumes.
 
-Running Ollama locally can significantly reduce latency and improve performance in real-time applications. By running the model on a powerful machine, you can achieve faster response times and more efficient processing of large datasets. This is particularly beneficial in applications that require quick decision-making, such as real-time monitoring, predictive analytics, and intelligent automation.
+#### Resource Efficiency
 
-### Hardware Requirements
+Deploying models locally can help in reducing costs associated with cloud storage and bandwidth. By eliminating the need for cloud storage and bandwidth, you can save on both hardware and operational expenses. This is especially advantageous for applications that require minimal resources or are running on limited budgets.
 
-To run Ollama locally, you will need a powerful machine with sufficient processing power and memory. A minimum of 16GB of RAM and a CPU with at least 2 cores and 3.0 GHz of clock speed are recommended. Additionally, you will need a stable internet connection to download and train the model.
+#### Scalability
 
-### Installation and Setup
+Local models can be easily scaled up or down based on the workload, providing flexibility in resource allocation. This scalability is particularly useful in applications that experience varying levels of traffic or where the workload can be dynamically adjusted.
 
-1. **Download Ollama Model**: Start by downloading the Ollama model from the official repository or a trusted source.
-2. **Install Dependencies**: Ensure you have all the necessary dependencies installed on your machine. This typically includes Python, TensorFlow, and any other required libraries.
-3. **Configure Environment**: Set up your environment by creating a virtual environment and installing the necessary packages.
-4. **Train and Inference**: Once the model is downloaded, you can start training it on your machine. This involves loading the model, training it on your dataset, and then using the trained model for inference.
+#### Security
 
-### Example Code
+Deploying models locally can enhance security by isolating them from the internet, reducing the risk of unauthorized access or data breaches. This is especially important in environments where data privacy is a concern.
 
-```python
-import ollama
+#### Customization
 
-# Running AI Models Locally with Ollama: A Beginner's Guide
+Local deployment allows for customization of model settings and parameters, tailored to specific use cases and data. This customization can lead to better performance and more accurate predictions, as the model is optimized for the specific requirements of the application.
+
+## Interoperability
+
+```markdown
+# Running AI Models Locally: A Beginner's Guide
 
 ## Introduction
 
-As artificial intelligence (AI) continues to evolve, the need for efficient and pow
+Running AI models locally is a powerful approach that offers several benefits, including improved performance, reduced costs, enhanced security, and increased flexibility. In this blog post, we'll explore how to
 … (truncated; full file in the repo)
 ```
 

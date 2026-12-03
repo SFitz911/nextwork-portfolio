@@ -4,8 +4,8 @@
   "generated": "2026-12-03",
   "counts": {
     "total": 131,
-    "completed": 55,
-    "partial": 30,
+    "completed": 54,
+    "partial": 31,
     "documented": 46
   },
   "categories": [
@@ -434,7 +434,7 @@
           "category": "ai-solutions-engineering",
           "category_name": "AI Solutions Engineering",
           "status": "partial",
-          "status_note": "The LiteLLM gateway runs locally in Docker with Postgres behind it, and the Admin UI and DB health checks pass. The two Gemini aliases are mapped to local Ollama models with notional Gemini-like prices. I ran the guide's benchmark.py for the fixed-model baseline and two complexity routers, compared routing, latency and spend from the gateway's own logs, proved the secret mission's budget guardrail (third request rejected with budget_exceeded), then tore everything down. Google Cloud (Cloud Run, Cloud SQL, Vertex AI Gemini, Secret Manager) and the TypeSafe Jev classifier need accounts I can't create, so they're replaced locally.",
+          "status_note": "A LiteLLM gateway runs locally in Docker with Postgres. My config prices two local Ollama models as `small` and `big` and adds two complexity routers (rule-based and model-based). My benchmark sent six prompts through each setup with a $1 virtual key. Fixed: everything on big. Rules router: fastest and cheapest, but it sent two hard prompts to small. Model router: right on the hard prompts, but it sent easy ones to big and paid a classifier fee on every request. Each setup right-sized 4 of 6. The budget guardrail (secret mission) refused call 8 with budget_exceeded. All torn down. Partial because Google Cloud, Vertex AI Gemini and the hosted Jev classifier need accounts I can't create.",
           "repo": "nextwork-route-ai-requests-with-litellm",
           "repo_url": "https://github.com/SFitz911/nextwork-route-ai-requests-with-litellm",
           "proof_url": null
@@ -872,7 +872,7 @@
           "category": "content-creation",
           "category_name": "Content Creation",
           "status": "completed",
-          "status_note": "A 4-agent CrewAI crew (Researcher → Writer → Editor → Social Media Manager, secret mission) ran end to end on a local model and wrote `output/blog_post.md` and `output/social_posts.md`.",
+          "status_note": "Four agents (gather points → draft → edit → social posts, the last one being the secret mission) ran end to end on a local model through my own crew wiring and wrote `output/blog_post.md` and `output/social_posts.md`.",
           "repo": "nextwork-build-a-blog-writing-crew-with-crewai",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai",
           "proof_url": null
@@ -1010,7 +1010,7 @@
           "category": "system-design-kubernetes",
           "category_name": "System Design & Kubernetes",
           "status": "completed",
-          "status_note": "I built the 3-node cluster and ran every experiment on Docker: CP-mode partition, AP-mode split-brain, and the secret mission (timestamp last-write-wins merge when the partition heals). The scripted experiment passed.",
+          "status_note": "Three replicas of my own key-value node (standard-library Python) ran in Docker on one bridge network, and the experiment script checked every step. With all nodes connected, a CP write reached all three. With node3 cut off, CP refused the write (503) and no node kept it. After switching to AP, cutting off node3 and then node1 gave split-brain: node1 said 'one' and node3 said 'three'. The secret mission's heal step (each node pulls from its peers and the newest write wins) brought all three to 'three'.",
           "repo": "nextwork-break-a-distributed-system-on-purpose",
           "repo_url": "https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose",
           "proof_url": null
@@ -1213,8 +1213,8 @@
           "url": "https://nextwork.ai/projects/921d7b78-ffa4-5e41-a5b5-aed76c78efad",
           "category": "cloud-aws-data-serverless",
           "category_name": "Cloud & AWS Data & Serverless",
-          "status": "completed",
-          "status_note": "On real AWS I turned the EC2 instance into the guide's Apache + PHP web server, pointed SamplePage.php at the Aurora MySQL writer endpoint, and submitted the form. Rows were stored in and rendered from Aurora, and a SQL-injection attempt was stored as plain text because the page uses prepared statements. Everything was torn down with no final snapshot.",
+          "status": "partial",
+          "status_note": "Ran on real AWS on 2 Dec 2026 (EC2 Apache + PHP → Aurora MySQL, form rows stored and shown, injection stored as text, all torn down). On 3 Dec the page was rewritten in my own code and verified locally against MySQL 8 (7/7 checks). The new page hasn't been run on AWS, so this is partial.",
           "repo": "nextwork-connect-a-web-app-with-aurora",
           "repo_url": "https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora",
           "proof_url": null
@@ -1382,7 +1382,7 @@
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
           "status": "completed",
-          "status_note": "Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep (secret mission: the commit boundary) all run. The vision step now runs on a real vision model: two dashcam stills become validated 7-field Perception objects, which feed the same planners. The model is a local open model (qwen2.5vl:3b through Ollama) standing in for Claude Haiku, and its answers are cached so replays never repeat an image request. 8 tests pass.",
+          "status_note": "Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep (secret mission: the commit boundary) all run. The vision step runs on a real vision model: two drawn dashcam stills become validated 7-field Observation objects, which feed the same planners. The model is qwen2.5vl:3b, a local open model through Ollama, standing in for the guide's hosted model. Its answers are cached, so replays never send another image request. 9 tests pass.",
           "repo": "nextwork-build-a-rail-crossing-safety-sandbox",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox",
           "proof_url": null
@@ -1514,7 +1514,7 @@
           "category": "creative-ai-builds",
           "category_name": "Creative & Real-World AI Builds",
           "status": "completed",
-          "status_note": "The while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` renders and opens the typing sprint (\"Claude is working\"). When it ends, `turn.complete` opens the done page (banner shown, input disabled). The best score persists in localStorage across a full browser restart. Secret mission: the mod is packaged as a zip, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image shows the game beside the active turn.",
+          "status_note": "My while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` writes and opens my word-rounds game (\"Agent turn running\"). When the turn ends, `turn.complete` opens the finished page, with the banner shown and the input locked. The best round survives a full browser restart (localStorage). Secret mission: the mod is zipped, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image puts the game beside the turn's hook log.",
           "repo": "nextwork-build-a-claude-code-game-mod",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod",
           "proof_url": null

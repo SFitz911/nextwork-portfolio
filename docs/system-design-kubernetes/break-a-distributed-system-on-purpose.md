@@ -17,49 +17,45 @@
 
 ## Overview
 
-A 3-node in-memory key-value store. Each node is a Flask container that replicates writes to its peers. Disconnecting a node from the Docker network simulates a partition and forces the CAP trade-off. In **CP** mode, writes are rejected unless every peer acknowledges them. In **AP** mode, writes always succeed and the nodes diverge (split-brain). For the secret mission, every value carries a timestamp, and a `/sync` anti-entropy endpoint merges diverged nodes with last-write-wins.
+Partitions aren't hypothetical. Here I cut a node off a Docker network and watch the two choices play out: refuse the write and stay consistent, or accept it and split. Then I heal the split by comparing write times.
 
 ## Summary
 
-I built the 3-node cluster and ran every experiment on Docker: CP-mode partition, AP-mode split-brain, and the secret mission (timestamp last-write-wins merge when the partition heals). The scripted experiment passed.
+Three replicas of my own key-value node (standard-library Python) ran in Docker on one bridge network, and the experiment script checked every step. With all nodes connected, a CP write reached all three. With node3 cut off, CP refused the write (503) and no node kept it. After switching to AP, cutting off node3 and then node1 gave split-brain: node1 said 'one' and node3 said 'three'. The secret mission's heal step (each node pulls from its peers and the newest write wins) brought all three to 'three'.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
-Distributed systems, CAP theorem, Replication, Network partitions, Split-brain, Conflict resolution (LWW), Docker networks, Docker Compose, Python, Flask
+CAP theorem, Replication, Network partitions, Docker Compose, Python http.server, Conflict resolution
 
 ## What I built
 
-- `app.py`: a node with `GET/PUT /data/<key>`, `POST /replicate`, `GET/POST /mode` (CP/AP switch at runtime) and `POST /sync` (anti-entropy pull from peers, merged by timestamp).
-- `docker-compose.yml`: three nodes on a named `capnet` bridge network, ports 5001-5003.
-- `experiment.sh`: an automated run of the whole guide. It covers normal replication, partitioning node3, a rejected write in CP mode, a split-brain write in AP mode, then healing and resolving the conflict.
+- `node.py`: GET/PUT `/kv/<key>`, GET/POST `/policy` (CP or AP at runtime), `/peer-write`, `/dump` and `/heal`. In CP mode it checks every peer first, so a refused write leaves no copy anywhere. My first version did leave one, and the experiment now checks for that.
+- `Dockerfile` (no dependencies) and `docker-compose.yml`: three nodes on `capnet`, ports 5001–5003.
+- `experiment.sh`: connected CP write → partitioned CP refusal (checked on two nodes) → AP split-brain from both sides → heal and converge, with an expected value after every step.
 
 ## How to run
 
 ```bash
+./experiment.sh            # builds, runs every step, tears down
+# by hand:
 docker compose up --build -d
-curl -X PUT localhost:5001/data/color -H 'Content-Type: application/json' -d '{"value":"blue"}'
-curl localhost:5003/data/color                # replicated
-docker network disconnect capnet node3        # partition!
-curl -X PUT localhost:5001/data/city -H 'Content-Type: application/json' -d '{"value":"Tokyo"}'   # CP: 503
-for p in 5001 5002 5003; do curl -X POST localhost:$p/mode -H 'Content-Type: application/json' -d '{"mode":"AP"}'; done
-./experiment.sh                               # whole experiment, scripted
-docker compose down
+curl -X PUT localhost:5001/kv/fruit -H 'Content-Type: application/json' -d '{"value":"apple"}'
+docker network disconnect capnet node3
 ```
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose/blob/main/docs/verification.txt).
 
 ```bash
-DC='sudo docker compose' DOCKER='sudo docker' ./experiment.sh
+./experiment.sh
 ```
 
 ## Notes
 
-- **CP** behaves like PostgreSQL with synchronous replicas: correct but unavailable during a partition. **AP** behaves like Cassandra or DynamoDB: always writable, eventually consistent.
-- Last-write-wins depends on synchronized clocks. Clock skew can silently drop writes, which is why real systems use vector clocks, CRDTs, or hybrid logical clocks.
+Rewritten on 3 Dec 2026: the earlier Flask version followed the guide's code. This one is mine end to end, and the API names changed with it.
 
 ---
 
@@ -70,32 +66,30 @@ Original project: <https://nextwork.ai/projects/56330f0f-e0c6-474e-bda9-d625ff41
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose/blob/main/docs/verification.txt):
 
 ```text
-$ DC='sudo docker compose' DOCKER='sudo docker' ./experiment.sh
+$ ./experiment.sh
 
-== Step 2: normal operation (CP, no partition)
-PASS: write color via node1 (200)
-PASS: node on :5001 sees color (blue)
-PASS: node on :5002 sees color (blue)
-PASS: node on :5003 sees color (blue)
-== Step 3: partition node3 in CP mode
-PASS: CP write rejected during partition (503)
-{"error":"Cannot reach node3:5000","reason":"Write rejected to maintain consistency (CP mode)"}
-
-PASS: node1 did not apply rejected write (<missing>)
-== Step 4: AP mode -> split-brain
-PASS: AP write on node1 accepted while node3 is partitioned (200)
-{"failed":["node3:5000"],"mode":"AP","node":"node1","replicated_to":["node2:5000"],"status":"ok"}
-
-PASS: AP write on node3 accepted while node1 is partitioned (200)
-{"failed":["node1:5000"],"mode":"AP","node":"node3","replicated_to":["node2:5000"],"status":"ok"}
-
-PASS: split-brain: node1 says (node1-was-here)
-PASS: split-brain: node3 says (node3-was-here)
-== Secret mission: heal partition + timestamp conflict resolution
-PASS: after sync, :5001 converged to newest write (node3-was-here)
-PASS: after sync, :5002 converged to newest write (node3-was-here)
-PASS: after sync, :5003 converged to newest write (node3-was-here)
-ALL CAP EXPERIMENT CHECKS PASSED
+-- 1. all connected, CP
+ok   write fruit=apple on node1: 200
+ok   node :5001 reads fruit: apple
+ok   node :5002 reads fruit: apple
+ok   node :5003 reads fruit: apple
+-- 2. node3 cut off, CP refuses
+ok   write town=Lima on node1: 503
+{"node": "node1", "policy": "CP", "refused": "town", "unreachable": ["node3:5000"]}
+ok   node1 kept nothing for town: (none)
+ok   node2 kept nothing for town either: (none)
+-- 3. switch to AP and split the cluster two ways
+ok   AP write owner=one on node1 (node3 cut off): 200
+{"node": "node1", "policy": "AP", "stored": "owner", "copied_to": ["node2:5000"], "not_copied_to": ["node3:5000"]}
+ok   AP write owner=three on node3 (node1 cut off): 200
+{"node": "node3", "policy": "AP", "stored": "owner", "copied_to": ["node2:5000"], "not_copied_to": ["node1:5000"]}
+ok   node1 still says: one
+ok   node3 says: three
+-- 4. heal: every node pulls from its peers, newest write wins
+ok   node :5001 after heal: three
+ok   node :5002 after heal: three
+ok   node :5003 after heal: three
+EVERY CAP CHECK PASSED
 
 [exit code 0]
 ```

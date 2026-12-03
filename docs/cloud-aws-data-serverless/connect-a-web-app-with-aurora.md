@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Cloud & AWS Data & Serverless |
-| **Status** | ✅ Completed |
+| **Status** | 🟡 Partially completed |
 | **Repo** | [nextwork-connect-a-web-app-with-aurora](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/921d7b78-ffa4-5e41-a5b5-aed76c78efad) |
 
@@ -13,15 +13,15 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Connect a Web App with Aurora](https://nextwork.ai/projects/921d7b78-ffa4-5e41-a5b5-aed76c78efad) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Cloud & AWS Data & Serverless  
-**Status:** ✅ Completed
+**Status:** 🟡 Partially completed
 
 ## Overview
 
-This builds a web app on EC2 (Apache + PHP) that writes form input into an Aurora MySQL database and displays it. I kept the guide's `SamplePage.php` flow and improved two things. The DB credentials come from environment variables instead of a hard-coded file, and inserts use **prepared statements**, so the classic Bobby-Tables injection is stored as harmless text.
+A small PHP web app on EC2 (Apache) that saves form input to an Aurora MySQL database and lists it. Mine is a team directory: name and city, stored with PDO prepared statements and escaped when shown. Connection settings come from the environment, not a hard-coded file.
 
 ## Summary
 
-On real AWS I turned the EC2 instance into the guide's Apache + PHP web server, pointed SamplePage.php at the Aurora MySQL writer endpoint, and submitted the form. Rows were stored in and rendered from Aurora, and a SQL-injection attempt was stored as plain text because the page uses prepared statements. Everything was torn down with no final snapshot.
+On 2 Dec 2026 I ran this on real AWS: EC2 as the Apache + PHP server, Aurora MySQL behind it, the form submitted, rows stored and shown, and an injection attempt stored as harmless text. Everything was torn down. On 3 Dec I replaced that page, which followed the guide's sample code, with my own (`web/html/index.php`) and checked it end to end against MySQL 8 in Docker (7 of 7 checks). The Terraform still passes on the local AWS mock. The new page hasn't been run on AWS, because that would mean spending again, so this is marked partial. The real-AWS log below is from the earlier page.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora/blob/main/docs/verification.txt).
 
@@ -31,29 +31,32 @@ AWS, Terraform, Infrastructure as Code, moto (AWS mock), PHP, Apache, MySQL, Ama
 
 ## What I built
 
-- `web/html/SamplePage.php`: employee form plus table (VerifyEmployeesTable, AddEmployee, TableExists).
+- `web/html/index.php` (my own): a team directory with a `people` table created on first use, PDO prepared statements, output escaping, input length checks, redirect after post, and database errors logged rather than shown.
 - `web/inc/dbinfo.inc`: reads DB settings from the environment.
-- `docker-compose.yml` and `web/Dockerfile`: php:8.3-apache with mysqli, plus MySQL 8.
-- `web-e2e.sh`: submits the form, attempts an injection, and checks rows in the DB.
+- `docker-compose.yml` and `web/Dockerfile`: php:8.3-apache with pdo_mysql, plus MySQL 8.
+- `web-e2e.sh`: 7 checks covering add, redirect, an injection attempt, a refused empty field, the rendered list, the count, and the row count in MySQL itself.
+- `real-extra.sh`: the on-instance deploy and test for AWS, updated for the new page (not rerun on AWS).
 - `main.tf`: Aurora cluster, writer, EC2, and SGs (as in the previous project).
 
 ## How to run
 
 ```bash
-docker compose up --build -d && open http://localhost:8088/SamplePage.php   # local app
+docker compose up --build -d && open http://localhost:8088/                  # local app
 ./web-e2e.sh                                                                # automated test
 ```
 AWS infrastructure (mock): `pip install -r requirements-dev.txt && ./local-test.sh`
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03, after the rewrite. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-connect-a-web-app-with-aurora/blob/main/docs/verification.txt).
 
 ```bash
 PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh && ./web-e2e.sh
 ```
 
 ## Real AWS deployment (2026-12-02)
+
+> Note: this run and `docs/aws-real-run.txt` used my earlier page (`SamplePage.php`, based on the guide's sample). The page has since been rewritten in my own code and tested locally only.
 
 I deployed this project to a real, dedicated AWS learning account (us-east-1, kept separate from everything else I run), checked it, captured the output, and tore it all down right after. Every resource carried the tag `Project=nextwork-connect-a-web-app-with-aurora` so I could prove nothing was left behind.
 
@@ -107,23 +110,25 @@ From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-connect-a-we
 
 ```text
 $ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh && ./web-e2e.sh
-
 Success! The configuration is valid.
 
 Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
 cluster_id = "nextwork-aurora"
-db_sg = "sg-b1eb96ae3c254d4b7"
-ec2_sg = "sg-0147f361a47559a91"
-writer_endpoint = "nextwork-aurora.cluster-uzubw92geyfw.us-east-1.rds.amazonaws.com"
+db_sg = "sg-5278a5d87983121a5"
+ec2_sg = "sg-1de58fc258c8bf1c3"
+writer_endpoint = "nextwork-aurora.cluster-bgvbva5hch8x.us-east-1.rds.amazonaws.com"
 PASS: Aurora MySQL cluster created
 PASS: cluster has a writer instance
 PASS: DB SG admits 3306 only from the EC2 SG
 ALL 3 CHECKS PASSED
-<tr><td>1</td><td>Ada Lovelace</td><td>London</td></tr>
-<tr><td>2</td><td>Robert&#039;); DROP TABLE EMPLOYEES;--</td><td>Bobby Tables Lane</td></tr>
-PASS: form submission stored in MySQL and rendered
-PASS: SQL-injection attempt stored as plain text (prepared statements), table intact
-PASS: 2 rows in the EMPLOYEES table (verified directly in the DB)
+ok    adding Grace Hopper answers 303 (redirect after post)
+ok    an injection attempt is accepted as an ordinary name
+ok    an empty city is refused with a message
+ok    Grace Hopper is listed
+ok    the injection text is shown escaped, not run
+ok    the page counts 2 people
+ok    MySQL itself holds exactly 2 rows
+WEB E2E PASSED
 
 [exit code 0]
 ```

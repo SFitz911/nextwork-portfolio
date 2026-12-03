@@ -17,11 +17,11 @@
 
 ## Overview
 
-Waiting on an agent is dead time. This mod uses Claude Code's Mods API (`turn.start` / `turn.complete`, with `$.fs`, `$.process`, and `$.env` only, and no Node imports) to open a small typing sprint while Claude works, then flip it to a "Claude is done" page. A personal best is saved in localStorage.
+Waiting on an agent is dead time. This mod uses Claude Code's Mods API (`turn.start` / `turn.complete`, with only `$.env`, `$.fs`, `$.process` and `$.ui`) to open a small word-typing game while the agent works, then switch it to a finished page. Rounds last 45 seconds and the best round is kept in the browser.
 
 ## Summary
 
-The while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` renders and opens the typing sprint ("Claude is working"). When it ends, `turn.complete` opens the done page (banner shown, input disabled). The best score persists in localStorage across a full browser restart. Secret mission: the mod is packaged as a zip, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image shows the game beside the active turn.
+My while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` writes and opens my word-rounds game ("Agent turn running"). When the turn ends, `turn.complete` opens the finished page, with the banner shown and the input locked. The best round survives a full browser restart (localStorage). Secret mission: the mod is zipped, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image puts the game beside the turn's hook log.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/docs/verification.txt).
 
@@ -31,11 +31,11 @@ Claude Code Mods API, Plugin packaging, JavaScript, localStorage, Browser testin
 
 ## What I built
 
-- `while-you-wait/`: `.claude-plugin/plugin.json`, `hooks/hooks.json` (module hook), `hooks/register.js` (turn.start → working page, turn.complete → done page, main turns only), and `game/index.html` (typing sprint with a `__CLAUDE_STATUS__` token and a localStorage best score).
-- `docs/claude-code-session.md` + `docs/browser-open-log.txt`: a live Claude Code 2.1.335 session with the plugin loaded (`--plugin-dir`). The hook opened `index.html` at turn start and `done.html` at turn end.
-- `docs/game-working.png` / `docs/game-done.png`: what the browser showed for each state.
-- `tests/game.test.mjs`: Playwright on the rendered pages checks scoring, the pink wrong-character state, the best score surviving a browser relaunch, and the done-state lock.
-- Secret mission: `package.sh` validates and zips the mod. `friend_test.sh` unpacks it for a brand-new user (empty HOME and Claude Code config) and runs one turn (`docs/friend-test.txt`: both pages opened). `docs/proof-game-beside-turn.png` shows the game next to the active turn.
+- `while-you-wait/` (my own code): `hooks/turns.js` (named turn.start and turn.complete handlers, main turns only; a failing opener shows a toast and never blocks the turn), `hooks/hooks.json`, `.claude-plugin/plugin.json`, a short plugin README, and `game/index.html`. The game shows one word at a time, counts it the moment it matches, flags a wrong letter with `aria-invalid`, runs 45-second rounds, saves the best round to localStorage straight away, and has a `__TURN_STATE__` token that the hook fills in.
+- `docs/claude-code-session.md` + `docs/browser-open-log.txt`: a live Claude Code 2.1.335 turn (3 Dec, 01:27 CT) with the plugin loaded via `--plugin-dir`. The hook opened `index.html` at turn start and `done.html` six seconds later at turn end. The stand-in model's one-line reply was unhelpful, which doesn't matter to the mod.
+- `docs/game-working.png` / `docs/game-done.png`: what the opener captured for each state.
+- `tests/game.test.mjs` (Playwright, 8 checks): words count, best round is set, a wrong letter is flagged and clears when corrected, best round survives a browser relaunch, and the finished page locks the input.
+- Secret mission: `package.sh` validates and zips the mod. `friend_test.sh` unpacks it for a brand-new user and runs one turn (`docs/friend-test.txt`: both pages opened). `docs/proof-game-beside-turn.png` is composed from the turn's hook log and the screenshot taken at turn start, not a single screen capture.
 
 ## How to run
 
@@ -44,19 +44,21 @@ claude plugin validate ./while-you-wait
 claude --plugin-dir ./while-you-wait          # the game opens on each main turn
 bash package.sh                                  # secret mission: while-you-wait.zip
 ```
-On Linux, set `WYW_OPENER=xdg-open` (the guide's default is macOS `open`, which opens Safari).
+On Linux, set `WYW_OPENER=xdg-open` (the default is macOS `open`).
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/docs/verification.txt).
 
 ```bash
-/workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude plugin validate ./while-you-wait | tail -1 && CLAUDE=/workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude bash package.sh >/dev/null && test -s while-you-wait.zip && grep -q 'FRIEND TEST OK' docs/friend-test.txt && grep -c opened docs/browser-open-log.txt && WD=$(mktemp -d) && mkdir -p $WD/w && for s in working done; do sed "s/__CLAUDE_STATUS__/$s/" while-you-wait/game/index.html > $WD/w/$( [ $s = working ] && echo index || echo done ).html; done && node tests/game.test.mjs $WD/w
+/workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude plugin validate ./while-you-wait | tail -1 && CLAUDE=/workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude bash package.sh >/dev/null && test -s while-you-wait.zip && grep -q 'FRIEND TEST OK' docs/friend-test.txt && grep -c opened docs/browser-open-log.txt && WD=$(mktemp -d) && mkdir -p $WD/w && for s in running done; do sed "s/__TURN_STATE__/$s/" while-you-wait/game/index.html > $WD/w/$( [ $s = running ] && echo index || echo done ).html; done && node tests/game.test.mjs $WD/w
 ```
 
 ## Notes
 
-**Model substitution:** the guide uses Claude Code with a Claude subscription. I don't have a Claude account, so I ran the real Claude Code CLI (v2.1.335) headlessly and pointed it at a substitute model, either a local Ollama model or a free OpenRouter model, through the Anthropic-compatible API (`ANTHROPIC_BASE_URL`). Claude Code's skills, hooks, settings, and tools behave the same; only the model answering is different.  **Platform substitution:** the guide runs on macOS 15 with Ghostty and Safari. My box is headless Linux, so the opener is configurable (`WYW_OPENER`). The live runs used a stand-in that logs the page and screenshots it with headless Chrome (`tools/screenshot-browser.sh`). The game and hook code follow the guide's full-code reference rather than being generated live. I skipped the optional Intermission tour (installing jarrodwatts/intermission from its marketplace). The proof image is composed from the live session's open log and the screenshot taken at that moment, not a single screen capture.
+**Model substitution:** the guide uses Claude Code with a Claude subscription. I don't have a Claude account, so I ran the real Claude Code CLI (v2.1.335) headlessly and pointed it at a substitute model, either a local Ollama model or a free OpenRouter model, through the Anthropic-compatible API (`ANTHROPIC_BASE_URL`). Claude Code's skills, hooks, settings, and tools behave the same; only the model answering is different.  **Platform substitution:** the target setup is macOS with Safari. My box is headless Linux, so the opener is configurable (`WYW_OPENER`), and the live runs used a stand-in that logs the page and screenshots it with headless Chrome (`tools/screenshot-browser.sh`). I skipped the optional Intermission tour.
+
+**Rewritten 3 Dec 2026:** the earlier game and hook followed the guide's reference code. The game, hooks, manifest and tests are now my own, and the live session, friend test and screenshots were redone.
 
 ---
 
@@ -67,16 +69,18 @@ Original project: <https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/docs/verification.txt):
 
 ```text
-$ /workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude plugin validate ./while-you-wait | tail -1 && CLAUDE=/workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude bash package.sh >/dev/null && test -s while-you-wait.zip && grep -q 'FRIEND TEST OK' docs/friend-test.txt && grep -c opened docs/browser-open-log.txt && WD=$(mktemp -d) && mkdir -p $WD/w && for s in working done; do sed "s/__CLAUDE_STATUS__/$s/" while-you-wait/game/index.html > $WD/w/$( [ $s = working ] && echo index || echo done ).html; done && node tests/game.test.mjs $WD/w
+$ /workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude plugin validate ./while-you-wait | tail -1 && CLAUDE=/workspace/nextwork-portfolio/tools-node/cc/node_modules/.bin/claude bash package.sh >/dev/null && test -s while-you-wait.zip && grep -q 'FRIEND TEST OK' docs/friend-test.txt && grep -c opened docs/browser-open-log.txt && WD=$(mktemp -d) && mkdir -p $WD/w && for s in running done; do sed "s/__TURN_STATE__/$s/" while-you-wait/game/index.html > $WD/w/$( [ $s = running ] && echo index || echo done ).html; done && node tests/game.test.mjs $WD/w
 
 ✔ Validation passed
 2
-ok working page shows Claude is working
-ok two finished phrases score 2 and set best 2
-ok a wrong character turns the field pink
-best after relaunch: 2 stored: 2
-ok best score survives closing and relaunching the browser (localStorage)
-ok done page: banner shown, input disabled
+ok   running page says the turn is running
+ok   three typed words count 3
+ok   and set the best round to 3
+ok   a wrong letter marks the field invalid
+ok   deleting back to a correct prefix clears it
+ok   best round is still 3 after closing and reopening the browser
+ok   done page says the turn finished
+ok   done page shows the banner and locks the input
 GAME OK
 
 [exit code 0]
