@@ -1,5 +1,9 @@
 # NextWork Portfolio: Learning
 
+## 👉 [**Browse the full documentation site**](https://sfitz911.github.io/nextwork-portfolio/)
+
+Every project's documentation in one searchable, categorized site: https://sfitz911.github.io/nextwork-portfolio/ (markdown copies live in [`docs/`](docs/README.md)).
+
 > **These are NextWork learning projects:** practice builds that follow the guides at [nextwork.ai](https://nextwork.ai/).
 > They are completely separate from my real projects. None of them forks, imports, or depends on any other repo of mine.
 

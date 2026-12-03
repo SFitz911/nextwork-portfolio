@@ -1,0 +1,196 @@
+site_name: NextWork Learning Portfolio
+site_url: https://sfitz911.github.io/nextwork-portfolio/
+repo_url: https://github.com/SFitz911/nextwork-portfolio
+site_description: NextWork learning projects (practice work, separate from production), organized by skill area.
+theme:
+  name: material
+  features: [navigation.tabs, navigation.sections, navigation.top, navigation.indexes, search.suggest, search.highlight, content.code.copy, toc.follow]
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - scheme: slate
+      primary: indigo
+      toggle: {icon: material/weather-sunny, name: Light mode}
+plugins: [search]
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc: {permalink: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist: {custom_checkbox: true}
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+exclude_docs: README.md
+nav:
+  - Home: index.md
+  - "AI Agents & MCP":
+    - Overview: ai-agents-mcp/index.md
+    - "Set Up Hermes Agent for Free": ai-agents-mcp/set-up-hermes-agent-for-free.md
+    - "Give Hermes Agent Powers with MCP": ai-agents-mcp/give-hermes-agent-powers-with-mcp.md
+    - "Create a Docker Container using Cursor": ai-agents-mcp/create-a-docker-container-using-cursor.md
+    - "Design to Code: Paper + Claude Code via MCP": ai-agents-mcp/design-to-code-paper-plus-claude-code-via-mcp.md
+  - "Claude Code":
+    - Overview: claude-code/index.md
+    - "Build a Claude Video Research Agent": claude-code/build-a-claude-video-research-agent.md
+    - "Get Started with Claude Code": claude-code/get-started-with-claude-code.md
+    - "Explore Claude.ai, Code, and Cowork": claude-code/explore-claude-ai-code-and-cowork.md
+    - "Claude Code Skills Basics": claude-code/claude-code-skills-basics.md
+    - "Set Up Claude Code's Status Line": claude-code/set-up-claude-codes-status-line.md
+    - "Claude Code with Git Worktrees": claude-code/claude-code-with-git-worktrees.md
+    - "Build a Jev Model Router for Claude Code": claude-code/build-a-jev-model-router-for-claude-code.md
+    - "Improve AI Answers with /grill-me": claude-code/improve-ai-answers-with-grill-me.md
+    - "Build an AI Second Brain with Claude Code": claude-code/build-an-ai-second-brain-with-claude-code.md
+    - "Automate Your AI Second Brain": claude-code/automate-your-ai-second-brain.md
+  - "Claude for Work & Life":
+    - Overview: claude-productivity/index.md
+    - "Automating Google Workspace with Claude": claude-productivity/automating-google-workspace-with-claude.md
+    - "Build a Workspace Agent with Claude": claude-productivity/build-a-workspace-agent-with-claude.md
+    - "Automate Your Email Briefing with Claude": claude-productivity/automate-your-email-briefing-with-claude.md
+    - "Build an AI Meeting Prep Assistant": claude-productivity/build-an-ai-meeting-prep-assistant.md
+    - "Build a Dashboard with Claude Artifacts": claude-productivity/build-a-dashboard-with-claude-artifacts.md
+    - "Intro to Linear Agents + Claude": claude-productivity/intro-to-linear-agents-plus-claude.md
+    - "Getting Started with Claude AI": claude-productivity/getting-started-with-claude-ai.md
+    - "Tailor Your Resume with Claude Dispatch": claude-productivity/tailor-your-resume-with-claude-dispatch.md
+    - "Build a Fitness Coach with Claude": claude-productivity/build-a-fitness-coach-with-claude.md
+    - "Build a Calorie Tracker with Claude": claude-productivity/build-a-calorie-tracker-with-claude.md
+  - "AI Solutions Engineering":
+    - Overview: ai-solutions-engineering/index.md
+    - "First Steps in AI Solutions Engineering": ai-solutions-engineering/first-steps-in-ai-solutions-engineering.md
+    - "Engineer Reliable AI Solutions": ai-solutions-engineering/engineer-reliable-ai-solutions.md
+    - "Triage Incidents with LangGraph": ai-solutions-engineering/triage-incidents-with-langgraph.md
+    - "Build a Resumable LangGraph Workflow": ai-solutions-engineering/build-a-resumable-langgraph-workflow.md
+    - "Connect the Triage Workflow to Linear": ai-solutions-engineering/connect-the-triage-workflow-to-linear.md
+    - "Build an AI Triage Control Room": ai-solutions-engineering/build-an-ai-triage-control-room.md
+    - "Deploy Linear Triage to Cloud Run": ai-solutions-engineering/deploy-linear-triage-to-cloud-run.md
+    - "Observe Agent Workflows with Langfuse": ai-solutions-engineering/observe-agent-workflows-with-langfuse.md
+    - "Use Linear and GitHub to Ship AI Fixes": ai-solutions-engineering/use-linear-and-github-to-ship-ai-fixes.md
+    - "Route AI Requests with LiteLLM": ai-solutions-engineering/route-ai-requests-with-litellm.md
+    - "Build a Custom Agent Harness": ai-solutions-engineering/build-a-custom-agent-harness.md
+    - "Run a Stateful Agent on Agent Substrate": ai-solutions-engineering/run-a-stateful-agent-on-agent-substrate.md
+    - "Build a Jev-Gated Inbox Autopilot": ai-solutions-engineering/build-a-jev-gated-inbox-autopilot.md
+  - "Local LLMs (Ollama)":
+    - Overview: local-llms-ollama/index.md
+    - "Run Ollama On Your Own Machine": local-llms-ollama/run-ollama-on-your-own-machine.md
+    - "Build a RAG API with FastAPI": local-llms-ollama/build-a-rag-api-with-fastapi.md
+  - "Prompt Engineering":
+    - Overview: prompt-engineering/index.md
+    - "ChatGPT Prompting Hack": prompt-engineering/chatgpt-prompting-hack.md
+    - "Prompt Engineering for Research": prompt-engineering/prompt-engineering-for-research.md
+    - "Prompt Engineer a Lesson Plan": prompt-engineering/prompt-engineer-a-lesson-plan.md
+    - "Prompt Engineering for Healthcare": prompt-engineering/prompt-engineering-for-healthcare.md
+  - "AI Security":
+    - Overview: ai-security/index.md
+    - "Do this before downloading any MCP or Skill": ai-security/do-this-before-downloading-any-mcp-or-skill.md
+    - "Set Up Claude Code Guardrails": ai-security/set-up-claude-code-guardrails.md
+    - "Claude Guardrail: NVIDIA SkillSpector": ai-security/claude-guardrail-nvidia-skillspector.md
+    - "AI Security Scanner for Python": ai-security/ai-security-scanner-for-python.md
+  - "Everyday AI (ChatGPT, Gemini, Grok, n8n)":
+    - Overview: everyday-ai/index.md
+    - "Automate Your Calendar with AI": everyday-ai/automate-your-calendar-with-ai.md
+    - "Getting Started with ChatGPT": everyday-ai/getting-started-with-chatgpt.md
+    - "Automating daily tasks with ChatGPT": everyday-ai/automating-daily-tasks-with-chatgpt.md
+    - "Build a job hunt agent with ChatGPT": everyday-ai/build-a-job-hunt-agent-with-chatgpt.md
+    - "Personalize Your ChatGPT": everyday-ai/personalize-your-chatgpt.md
+    - "Getting Started with Gemini": everyday-ai/getting-started-with-gemini.md
+    - "Build an Event Agent with Gemini": everyday-ai/build-an-event-agent-with-gemini.md
+    - "Study Smarter with Gemini Notebook": everyday-ai/study-smarter-with-gemini-notebook.md
+    - "Build a Smart Google Sheet with Gemini": everyday-ai/build-a-smart-google-sheet-with-gemini.md
+    - "Analyze Google Sheets Data with Gemini": everyday-ai/analyze-google-sheets-data-with-gemini.md
+    - "Gemini AI Email Assistant": everyday-ai/gemini-ai-email-assistant.md
+    - "Getting Started with Grok": everyday-ai/getting-started-with-grok.md
+    - "Build a business idea agent with Grok": everyday-ai/build-a-business-idea-agent-with-grok.md
+    - "Find Student Discounts with AI": everyday-ai/find-student-discounts-with-ai.md
+    - "Find Internships with AI": everyday-ai/find-internships-with-ai.md
+  - "Content Creation":
+    - Overview: content-creation/index.md
+    - "Automating Brand Marketing with Gemini": content-creation/automating-brand-marketing-with-gemini.md
+    - "Automating AI updates on X with Grok": content-creation/automating-ai-updates-on-x-with-grok.md
+    - "Build an AI Content Agency with Grok Bot": content-creation/build-an-ai-content-agency-with-grok-bot.md
+    - "Edit Videos with AI": content-creation/edit-videos-with-ai.md
+    - "Edit Videos with Claude Code": content-creation/edit-videos-with-claude-code.md
+    - "Build a Blog Writing Crew with CrewAI": content-creation/build-a-blog-writing-crew-with-crewai.md
+    - "Viral Carousels with Claude x Paper": content-creation/viral-carousels-with-claude-x-paper.md
+    - "Video Editing with Claude x Remotion": content-creation/video-editing-with-claude-x-remotion.md
+  - "Design & Frontend":
+    - Overview: design-frontend/index.md
+    - "Ship a Landing Page with v0 and Vercel": design-frontend/ship-a-landing-page-with-v0-and-vercel.md
+    - "Build a Spotify Clone with Cursor": design-frontend/build-a-spotify-clone-with-cursor.md
+  - "Git & GitHub":
+    - Overview: git-github/index.md
+    - "Learn Git Fundamentals": git-github/learn-git-fundamentals.md
+    - "Git Undo, Recovery, and Debugging": git-github/git-undo-recovery-and-debugging.md
+    - "Git Branching and Rebasing": git-github/git-branching-and-rebasing.md
+    - "Git Pull Requests and Merging": git-github/git-pull-requests-and-merging.md
+  - "System Design & Kubernetes":
+    - Overview: system-design-kubernetes/index.md
+    - "URL Shortener System Design": system-design-kubernetes/url-shortener-system-design.md
+    - "Break a Distributed System on Purpose": system-design-kubernetes/break-a-distributed-system-on-purpose.md
+    - "Launch a Kubernetes Cluster": system-design-kubernetes/launch-a-kubernetes-cluster.md
+    - "Set Up Kubernetes Deployment": system-design-kubernetes/set-up-kubernetes-deployment.md
+    - "Create Kubernetes Manifests": system-design-kubernetes/create-kubernetes-manifests.md
+    - "Deploy Backend with Kubernetes": system-design-kubernetes/deploy-backend-with-kubernetes.md
+  - "Cloud & AWS Networking":
+    - Overview: cloud-aws-networking/index.md
+    - "Build a Virtual Private Cloud": cloud-aws-networking/build-a-virtual-private-cloud.md
+    - "VPC Traffic Flow and Security": cloud-aws-networking/vpc-traffic-flow-and-security.md
+    - "Creating a Private Subnet": cloud-aws-networking/creating-a-private-subnet.md
+    - "Launching VPC Resources": cloud-aws-networking/launching-vpc-resources.md
+    - "Testing VPC Connectivity": cloud-aws-networking/testing-vpc-connectivity.md
+    - "VPC Peering": cloud-aws-networking/vpc-peering.md
+    - "VPC Monitoring with Flow Logs": cloud-aws-networking/vpc-monitoring-with-flow-logs.md
+    - "Access S3 from a VPC": cloud-aws-networking/access-s3-from-a-vpc.md
+    - "VPC Endpoints": cloud-aws-networking/vpc-endpoints.md
+    - "Set Up An AWS Account": cloud-aws-networking/set-up-an-aws-account.md
+  - "Cloud & AWS Data & Serverless":
+    - Overview: cloud-aws-data-serverless/index.md
+    - "Aurora Database with EC2": cloud-aws-data-serverless/aurora-database-with-ec2.md
+    - "Connect a Web App with Aurora": cloud-aws-data-serverless/connect-a-web-app-with-aurora.md
+    - "Load Data into DynamoDB": cloud-aws-data-serverless/load-data-into-dynamodb.md
+    - "Query Data with DynamoDB": cloud-aws-data-serverless/query-data-with-dynamodb.md
+    - "Website Delivery with CloudFront": cloud-aws-data-serverless/website-delivery-with-cloudfront.md
+    - "APIs with Lambda + API Gateway": cloud-aws-data-serverless/apis-with-lambda-plus-api-gateway.md
+    - "Fetch Data with AWS Lambda": cloud-aws-data-serverless/fetch-data-with-aws-lambda.md
+    - "Build a Three-Tier Web App": cloud-aws-data-serverless/build-a-three-tier-web-app.md
+  - "AWS Chatbots (Amazon Lex)":
+    - Overview: aws-lex-chatbots/index.md
+    - "Welcome to the Lex Chatbot series!": aws-lex-chatbots/welcome-to-the-lex-chatbot-series.md
+    - "Build a Chatbot with Amazon Lex": aws-lex-chatbots/build-a-chatbot-with-amazon-lex.md
+    - "Add Custom Slots to a Lex Chatbot": aws-lex-chatbots/add-custom-slots-to-a-lex-chatbot.md
+    - "Connect Amazon Lex with Lambda": aws-lex-chatbots/connect-amazon-lex-with-lambda.md
+    - "Save User Info with a Lex Chatbot": aws-lex-chatbots/save-user-info-with-a-lex-chatbot.md
+    - "Set Up Multiple Slots in a Lex Chatbot": aws-lex-chatbots/set-up-multiple-slots-in-a-lex-chatbot.md
+  - "Creative & Real-World AI Builds":
+    - Overview: creative-ai-builds/index.md
+    - "Build a Rail-Crossing Safety Sandbox": creative-ai-builds/build-a-rail-crossing-safety-sandbox.md
+    - "Build a Mac Toolkit with Vorssaint": creative-ai-builds/build-a-mac-toolkit-with-vorssaint.md
+    - "Build a Vehicle Telemetry Decoder": creative-ai-builds/build-a-vehicle-telemetry-decoder.md
+    - "Find a Phone with Claude and Bluetooth": creative-ai-builds/find-a-phone-with-claude-and-bluetooth.md
+    - "Build a Robot That Feels a Lock": creative-ai-builds/build-a-robot-that-feels-a-lock.md
+    - "Design a 3D-Printable Bridge with AI": creative-ai-builds/design-a-3d-printable-bridge-with-ai.md
+    - "Audit Family Photo Privacy": creative-ai-builds/audit-family-photo-privacy.md
+    - "Fix Slow Wi-Fi with Claude Code": creative-ai-builds/fix-slow-wi-fi-with-claude-code.md
+    - "Audit Your Home Network with Claude Code": creative-ai-builds/audit-your-home-network-with-claude-code.md
+    - "Build a LEGO Robot with Claude Code": creative-ai-builds/build-a-lego-robot-with-claude-code.md
+    - "Build a Private DICOM Explorer": creative-ai-builds/build-a-private-dicom-explorer.md
+    - "Build a Claude Code Game Mod": creative-ai-builds/build-a-claude-code-game-mod.md
+    - "Rebuild a Street Problem in 3D": creative-ai-builds/rebuild-a-street-problem-in-3d.md
+    - "Build an AI Tennis Coach": creative-ai-builds/build-an-ai-tennis-coach.md
+    - "Create a Cancer Care Family Brief": creative-ai-builds/create-a-cancer-care-family-brief.md
+    - "Customize Your TV with Claude Code": creative-ai-builds/customize-your-tv-with-claude-code.md
+    - "Generate Your First Anatomy Figure": creative-ai-builds/generate-your-first-anatomy-figure.md
+    - "Build an MHS-Inspired Light Lab": creative-ai-builds/build-an-mhs-inspired-light-lab.md
+    - "Recover iPhone Photos with Claude Code": creative-ai-builds/recover-iphone-photos-with-claude-code.md
+    - "Create CNC Cut Files with Claude": creative-ai-builds/create-cnc-cut-files-with-claude.md
+    - "Simulate a G-code Bookmark": creative-ai-builds/simulate-a-g-code-bookmark.md
+    - "Explore an Allergy Antibody in 3D": creative-ai-builds/explore-an-allergy-antibody-in-3d.md
+    - "Play Music on Alexa with Claude Code": creative-ai-builds/play-music-on-alexa-with-claude-code.md
+    - "Build a Private Home Assistant Brain": creative-ai-builds/build-a-private-home-assistant-brain.md
+    - "Build a Rocket Money Clone (broke)": creative-ai-builds/build-a-rocket-money-clone-broke.md
