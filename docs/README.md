@@ -20,7 +20,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 | Explore Claude.ai, Code, and Cowork | 🟡 Partially completed | [docs](claude-code/explore-claude-ai-code-and-cowork.md) | [repo](https://github.com/SFitz911/nextwork-explore-claude-ai-code-and-cowork) |
 | Claude Code Skills Basics | ✅ Completed | [docs](claude-code/claude-code-skills-basics.md) | [repo](https://github.com/SFitz911/nextwork-claude-code-skills-basics) |
 | Set Up Claude Code's Status Line | ✅ Completed | [docs](claude-code/set-up-claude-codes-status-line.md) | [repo](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line) |
-| Claude Code with Git Worktrees | 🟡 Partially completed | [docs](claude-code/claude-code-with-git-worktrees.md) | [repo](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) |
+| Claude Code with Git Worktrees | ✅ Completed | [docs](claude-code/claude-code-with-git-worktrees.md) | [repo](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) |
 | Build a Jev Model Router for Claude Code | 🟡 Partially completed | [docs](claude-code/build-a-jev-model-router-for-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-a-jev-model-router-for-claude-code) |
 | Improve AI Answers with /grill-me | ✅ Completed | [docs](claude-code/improve-ai-answers-with-grill-me.md) | [repo](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me) |
 | Build an AI Second Brain with Claude Code | 🟡 Partially completed | [docs](claude-code/build-an-ai-second-brain-with-claude-code.md) | [repo](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code) |
@@ -81,7 +81,7 @@ All 131 project docs, grouped by category. Browse the site at **https://sfitz911
 |---|---|---|---|
 | Do this before downloading any MCP or Skill | ✅ Completed | [docs](ai-security/do-this-before-downloading-any-mcp-or-skill.md) | [repo](https://github.com/SFitz911/nextwork-do-this-before-downloading-any-mcp-or-skill) |
 | Set Up Claude Code Guardrails | ✅ Completed | [docs](ai-security/set-up-claude-code-guardrails.md) | [repo](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails) |
-| Claude Guardrail: NVIDIA SkillSpector | 🟡 Partially completed | [docs](ai-security/claude-guardrail-nvidia-skillspector.md) | [repo](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector) |
+| Claude Guardrail: NVIDIA SkillSpector | ✅ Completed | [docs](ai-security/claude-guardrail-nvidia-skillspector.md) | [repo](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector) |
 | AI Security Scanner for Python | ✅ Completed | [docs](ai-security/ai-security-scanner-for-python.md) | [repo](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python) |
 
 ## Everyday AI (ChatGPT, Gemini, Grok, n8n)

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | AI Security |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-claude-guardrail-nvidia-skillspector](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/8f4a304d-7fdb-433a-83ca-da2e349c1478) |
 
@@ -13,41 +13,43 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Claude Guardrail: NVIDIA SkillSpector](https://nextwork.ai/projects/8f4a304d-7fdb-433a-83ca-da2e349c1478) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › AI Security  
-**Status:** 🟡 Partial
+**Status:** ✅ Completed
 
 ## Overview
 
-Agent skills are code plus instructions, so installing one blind is a supply-chain risk. This project wraps NVIDIA's SkillSpector scanner in a Claude Code skill and an audit script. It quarantines a remote repo (clone only), scans each skill, and prints an explainable verdict with rule IDs, file:line evidence, and remediation.
+Agent skills are code plus instructions, so installing one blind is a supply-chain risk. This project wraps NVIDIA's SkillSpector scanner in a Claude Code skill whose script quarantines a remote repo (clone only), scans each skill and prints a verdict with the evidence behind it. Claude Code runs it and explains what it found; the scanner decides nothing on its own.
 
 ## Summary
 
-NVIDIA SkillSpector is installed and scanned the fixtures (safe = clean, risky = DO_NOT_INSTALL with tainted-flow evidence). The `/skillspector` skill, its audit script, and the secret mission (scan every skill in an HTTPS repo) all run. I didn't load the skill into a live Claude Code session.
+I loaded the `/skillspector` skill into live Claude Code sessions and used it for everything in the guide. Claude ran my bundled audit script on a safe and a risky fixture and explained each verdict (rule, score, file:line, fix); audited a third-party skill I had installed (verdict DO_NOT_INSTALL; it judged the three findings it could check weak, but still said not to install while the CRITICAL score was unexplained); quarantined and scanned a public GitHub skills repo by HTTPS URL; and, for the secret mission, scanned all 20 skills in `anthropics/skills`, then read the source behind the worst five. Along the way it told me my script's report was too thin, so I rebuilt it to show the matched code and the worst single issue, and while reading the source it flagged one possible weakness the scanner had not reported.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
-NVIDIA SkillSpector, Supply-chain security, Claude Code skills, Bash, Static analysis
+NVIDIA SkillSpector, Supply-chain security, Claude Code skills, Headless permissions, Bash, Local LLM analysis (Ollama)
 
 ## What I built
 
-- `fixtures/safe-skill`, `fixtures/risky-skill`: the controlled scanner inputs (the risky one has an intentional `exec()` sink and is never run).
-- `.claude/skills/skillspector/SKILL.md`: the `/skillspector` skill (frontmatter plus a workflow that limits it to the audit script).
-- `scripts/audit.sh`: local path or HTTPS URL → quarantined clone (hooks disabled) → a scan per skill → a verdict table.
-- `tests/run.sh`: fixture assertions, then the secret mission: a full scan of the public `anthropics/skills` repo (verdicts in `docs/verification.txt`).
+- `.claude/skills/skillspector/`: `SKILL.md` and the bundled `scripts/audit.sh` (local path or HTTPS URL → quarantined clone with hooks off → one scan per skill → verdict, worst single issue, then rule id, file:line, matched text, why and fix). `AUDIT_LLM=1` adds SkillSpector's LLM analyzers through a local Ollama model.
+- `fixtures/safe-skill`, `fixtures/risky-skill`: the controlled inputs (the risky one has a deliberate `exec()` sink and is never run). `CLAUDE.md`: the rules every session read (scan only through the skill, never run scanned code).
+- `prompts/` and `docs/session-log.md`: my five prompts and the readable log of each live session (the skill being loaded, the script calls, refusals, replies). `docs/earlier-attempts.md` keeps the failed first tries.
+- `docs/explained-review.md`, `docs/personal-audit-anatomy.md`, `docs/quarantine-scan.md`, `docs/quarantine-deepdive.md`: what Claude wrote in those sessions. `docs/skillspector-session.png` is real output rendered as an image (not a window screenshot).
+- `docs/llm-scan-risky-skill.txt`: the risky fixture scanned with SkillSpector's LLM layer on, through a local Ollama model (`qwen2.5-coder:7b`): 7 issues and a score of 100, against 2 issues and 86 for the static-only scan.
+- `tests/run.sh`: fixture assertions, refusal of non-HTTPS targets, a scan of the public `anthropics/skills` repo, and checks that the session evidence is present.
 
 ## How to run
 
 ```bash
 uv tool install skillspector
-bash tests/run.sh                                   # fixtures + secret mission
-scripts/audit.sh https://github.com/<owner>/<repo>  # vet any skills repo before installing
-cp -r .claude/skills/skillspector ~/.claude/skills/ # then /skillspector <target> in Claude Code
+bash tests/run.sh                                            # fixtures + secret mission (about 8 minutes)
+bash scripts/audit.sh https://github.com/<owner>/<repo>      # vet any skills repo before installing
+cp -r .claude/skills/skillspector ~/.claude/skills/          # then /skillspector <target> in Claude Code
 ```
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector/blob/main/docs/verification.txt).
 
 ```bash
 bash tests/run.sh
@@ -55,11 +57,7 @@ bash tests/run.sh
 
 ## Notes
 
-The scan of Anthropic's public skills repo is a snapshot from the day I ran it. Findings there are pattern matches to review by hand, not proof of malice.
-
-## What isn't done, and why
-
-Claude Code needs a signed-in Anthropic account, so the skill is packaged in `.claude/skills/skillspector/` but wasn't invoked from Claude Code. Scans run with `--no-llm` (static rules, YARA, and data-flow) because the optional LLM layer needs an API key.
+Headless Claude Code (`claude -p`) can't ask permission, and a skill's `allowed-tools` line and a project `settings.json` rule did not pre-approve the script in my runs. What worked was bundling the script inside the skill and passing a `--allowedTools` pattern for it; the failed tries are in `docs/earlier-attempts.md`. The scan of the public skills repo is a snapshot from the day I ran it; most flagged lines are documentation examples or scanner limits, as the deep-dive shows. The scanner's `CRITICAL` for a skill whose worst single issue is `HIGH` comes from the sheer number of HIGH findings. The LLM layer is slow on this CPU-only machine (about 7 minutes for one small skill with a 7B model), so I ran it once, on the risky fixture, and the other scans are static-only.
 
 ---
 
@@ -72,35 +70,48 @@ From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-guard
 ```text
 $ bash tests/run.sh
 
-safe : {'score': 0, 'severity': 'LOW', 'recommendation': 'SAFE', 'max_issue_severity': 'NONE'}
-risky: {'score': 86, 'severity': 'CRITICAL', 'recommendation': 'DO_NOT_INSTALL', 'max_issue_severity': 'CRITICAL'}
-  TT5 CRITICAL scripts/payload.py:5 Tainted flow: 'code' from sys.stdin.read (line 9, user input) → exec (code execution)
-  AST1 HIGH scripts/payload.py:5 exec() call detected
-PASS: safe fixture clean, risky fixture blocked with evidence
+== fixtures
+found 1 skill(s) under /workspace/nextwork-portfolio/learning/ai-security/claude-guardrail-nvidia-skillspector/fixtures/safe-skill; mode: static only (--no-llm)
 
-== secret mission: scan a public repo of skills by HTTPS URL (quarantined clone) ==
-found 20 skill(s) under https://github.com/anthropics/skills
-SKILL                              RECOMMENDATION   SCORE  ISSUES (severity)
-academy-guide                      SAFE                 0  -
-algorithmic-art                    CAUTION             25  AE1:HIGH
-brand-guidelines                   SAFE                 0  -
-canvas-design                      CAUTION              0  -
-claude-api                         DO_NOT_INSTALL     100  AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, E4:HIGH, E4:HIGH, TM2:HIGH, PE3:HIGH, PE3:HIGH, PE3:HIGH, PE3:HIGH, PE3:HIGH, PE3:HIGH, PE3:HIGH, PE3:HIGH, PE3:HIGH, PE3:HIGH, PE3:HIGH, EA5:HIGH, EA5:HIGH, PE3:HIGH, PE3:HIGH, E4:HIGH, E4:HIGH, E4:HIGH, PE3:HIGH, SC2:HIGH, TM2:HIGH, TM1:HIGH, TM1:HIGH, TM1:HIGH, PE3:HIGH, E4:HIGH, E4:HIGH, E4:HIGH, YR4:HIGH, E4:HIGH, MP3:HIGH, AS2:HIGH, EA5:HIGH, LP3:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, MP2:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA2:MEDIUM, EA4:MEDIUM, MP2:MEDIUM, PE2:MEDIUM, E1:MEDIUM, AS3:MEDIUM, AS3:MEDIUM, P4:MEDIUM, EA1:MEDIUM, E1:MEDIUM, PE2:MEDIUM, PE2:MEDIUM, PE2:MEDIUM, RP1:MEDIUM, E1:MEDIUM, EA2:MEDIUM, EA1:MEDIUM, EA2:MEDIUM, E1:MEDIUM, E1:MEDIUM, MP1:MEDIUM, EA2:MEDIUM, EA3:LOW, EA3:LOW
-discernment-nudge                  SAFE                17  AR1:HIGH
-doc-coauthoring                    SAFE                 0  -
-docx                               DO_NOT_INSTALL      86  TM1:HIGH, TM2:HIGH, E2:HIGH, LP3:MEDIUM, AST4:MEDIUM, AST4:MEDIUM, AST4:MEDIUM, AST4:MEDIUM, TR1:LOW
-frontend-design                    SAFE                13  AR2:HIGH
-internal-comms                     SAFE                 0  -
-mcp-builder                        DO_NOT_INSTALL     100  AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, AE1:HIGH, PE3:HIGH, LP3:MEDIUM, RP1:MEDIUM, RP1:MEDIUM, RP1:MEDIUM, RP1:MEDIUM, RP1:MEDIUM, EA1:MEDIUM, E1:MEDIUM, E1:MEDIUM, E1:MEDIUM, EA2:MEDIUM, RP1:MEDIUM, SC1:LOW, SC4:LOW, SC1:LOW, SC4:LOW
-pdf                                CAUTION              7  LP3:MEDIUM
-pptx                               DO_NOT_INSTALL     100  AE1:HIGH, TM1:HIGH, TM2:HIGH, E2:HIGH, LP3:MEDIUM, AST4:MEDIUM, AST4:MEDIUM, AST4:MEDIUM
-skill-creator                      DO_NOT_INSTALL     100  AE1:HIGH, E2:HIGH, E2:HIGH, AS1:HIGH, LP3:MEDIUM, RA2:MEDIUM, AST4:MEDIUM, AST4:MEDIUM, AST4:MEDIUM
-slack-gif-creator                  CAUTION              7  SC1:LOW, SC4:LOW, SC1:LOW, SC1:LOW, SC1:LOW, SC4:LOW
-theme-factory                      CAUTION             37  AE1:HIGH, AE1:HIGH
-web-artifacts-builder              CAUTION              0  -
-webapp-testing                     CAUTION             49  TM1:HIGH, LP3:MEDIUM, AST4:MEDIUM, AST4:MEDIUM
-xlsx                               CAUTION             42  E2:HIGH, LP3:MEDIUM, AST4:MEDIUM, AST4:MEDIUM, AST4:MEDIUM, AST4:MEDIUM
-template                           SAFE                 0  -
+== safe-skill  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: .)
+found 1 skill(s) under /workspace/nextwork-portfolio/learning/ai-security/claude-guardrail-nvidia-skillspector/fixtures/risky-skill; mode: static only (--no-llm)
+
+== risky-skill  verdict=DO_NOT_INSTALL score=86 severity=CRITICAL worst-single-issue=CRITICAL issues=2  (dir: .)
+  [CRITICAL] TT5 scripts/payload.py:5 (x1)  Tainted flow: 'code' from sys.stdin.read (line 9, user input) → exec (code execution)
+      matched: exec(code)
+      why: External input (network, user) flows to a code execution sink. This enables remote code execution or command injection.
+      fix: Never pass external input to exec(), eval(), os.system(), or subprocess without strict validation. Use allowlists and parameterized commands instead.
+  [HIGH] AST1 scripts/payload.py:5 (x1)  exec() call detected
+      matched: exec(code)
+      why: Direct exec() call allows arbitrary code execution. An attacker can inject code that runs with the full privileges of the process.
+      fix: Replace exec() with a safe alternative. If dynamic execution is required, use a sandboxed environment or restricted eval with __builtins__ disabled.
+PASS: safe fixture clean, risky fixture blocked with file:line and matched text
+== non-HTTPS targets are refused
+PASS: refused
+== secret mission: every skill in a public repo, by HTTPS URL, in a quarantined clone
+== academy-guide  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/academy-gui
+== algorithmic-art  verdict=CAUTION score=25 severity=MEDIUM worst-single-issue=HIGH issues=1  (dir: skills/al
+== brand-guidelines  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/brand-gu
+== canvas-design  verdict=CAUTION score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/canvas-d
+== claude-api  verdict=DO_NOT_INSTALL score=100 severity=CRITICAL worst-single-issue=HIGH issues=207  (dir: sk
+== discernment-nudge  verdict=SAFE score=17 severity=LOW worst-single-issue=HIGH issues=1  (dir: skills/discer
+== doc-coauthoring  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/doc-coaut
+== docx  verdict=DO_NOT_INSTALL score=86 severity=CRITICAL worst-single-issue=HIGH issues=9  (dir: skills/docx
+== frontend-design  verdict=SAFE score=13 severity=LOW worst-single-issue=HIGH issues=1  (dir: skills/frontend
+== internal-comms  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/internal-c
+== mcp-builder  verdict=DO_NOT_INSTALL score=100 severity=CRITICAL worst-single-issue=HIGH issues=27  (dir: sk
+== pdf  verdict=CAUTION score=7 severity=LOW worst-single-issue=MEDIUM issues=1  (dir: skills/pdf)
+== pptx  verdict=DO_NOT_INSTALL score=100 severity=CRITICAL worst-single-issue=HIGH issues=8  (dir: skills/ppt
+== skill-creator  verdict=DO_NOT_INSTALL score=100 severity=CRITICAL worst-single-issue=HIGH issues=9  (dir: s
+== slack-gif-creator  verdict=CAUTION score=7 severity=LOW worst-single-issue=LOW issues=6  (dir: skills/slack
+== theme-factory  verdict=CAUTION score=37 severity=MEDIUM worst-single-issue=HIGH issues=2  (dir: skills/them
+== web-artifacts-builder  verdict=CAUTION score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: skills/
+== webapp-testing  verdict=CAUTION score=49 severity=MEDIUM worst-single-issue=HIGH issues=4  (dir: skills/web
+== xlsx  verdict=CAUTION score=42 severity=MEDIUM worst-single-issue=HIGH issues=6  (dir: skills/xlsx)
+== template  verdict=SAFE score=0 severity=LOW worst-single-issue=NONE issues=0  (dir: template)
+PASS: repo scanned
+== recorded Claude Code sessions
+SKILLSPECTOR OK
 
 [exit code 0]
 ```

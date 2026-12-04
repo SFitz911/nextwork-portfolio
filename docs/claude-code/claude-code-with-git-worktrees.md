@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Category** | Claude Code |
-| **Status** | 🟡 Partially completed |
+| **Status** | ✅ Completed |
 | **Repo** | [nextwork-claude-code-with-git-worktrees](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) |
 
@@ -13,49 +13,51 @@
 > 📚 **NextWork learning project.** This is a practice project I built while working through NextWork's [Claude Code with Git Worktrees](https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) guide. It is part of my **Learning** portfolio and is fully separate from my production projects.
 
 **Category:** Learning › Claude Code  
-**Status:** 🟡 Partial
+**Status:** ✅ Completed
 
 ## Overview
 
-Git worktrees give each parallel task its own folder and branch from the same repository, so several AI sessions (or people) can edit simultaneously without stepping on each other. Each feature is merged when ready. This repo holds the final budget tracker and a script that replays the whole worktree workflow from scratch.
+A git worktree gives each AI session its own folder and branch from one repository, so several sessions can edit at once without overwriting each other. The hard part is afterwards: the branches all touched the same files, so merging means real conflicts. I ran each step as a separate headless Claude Code session and kept the transcripts, the branch graph and the worktree list as evidence.
 
 ## Summary
 
-I built the budget tracker through a real git worktree workflow: one base commit, three feature worktrees with commits made in parallel, then all three merged, including resolving a real merge conflict between the summary and export branches, and tested (4 tests). I also wrote the worktree-isolated subagent (secret mission). The parallel work was scripted, not done in `claude -w` sessions (needs a Claude account).
+I ran the whole thing in real Claude Code. Three `claude -w` sessions ran at the same time, each in its own worktree and branch, and each added one feature to a small budget tracker: spending categories, a monthly summary with charts, and CSV export/import with date checks. A fourth session merged the three branches into main and fixed real conflicts. For the secret mission I had Claude write a `feature-builder` subagent with `isolation: worktree`, then a session started two of them at once and they built a `delete` command and per-category spending limits in their own worktrees; a last session merged those too. The result is one tracker with 11 commands and 68 passing tests.
 
 The checks behind this are in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees/blob/main/docs/verification.txt).
 
 ## Skills & tools
 
-Git worktrees, Parallel development, Branching and merging, Python, Claude Code subagents
+Claude Code worktrees (`claude -w`), Parallel sessions, Subagents with `isolation: worktree`, Git merging and conflict resolution, Python unittest
 
 ## What I built
 
-- `budget.py`: the CLI (add, balance, categories, monthly summary, CSV export).
-- `test_budget.py`: 4 tests.
-- `scripts/worktree-session.sh`: replays base → 3 parallel worktrees → merge → cleanup and checks the result equals `budget.py`.
-- `docs/worktree-session.txt`: the recorded run.
-- `.claude/agents/test-writer.md`: the subagent with `isolation: worktree` (secret mission).
+- `budget.py` and `test_budget.py`: the finished tracker (add with categories, list, delete, balance, categories, summary, budget limits, check, chart text/HTML, export, import) and its 68 tests.
+- `prompts/`: the exact prompt for each session. `docs/session-log.md` is the readable log of every session: tool calls, refusals and replies, including the first subagent attempt that failed.
+- `docs/git-graph.txt` and `docs/worktrees.txt`: the final merge graph (three feature merges, then two subagent merges) and the worktree and branch list while the agent worktrees existed. `docs/worktree-evidence.png` is those two outputs rendered as an image (not a window screenshot).
+- `.claude/agents/feature-builder.md`: the subagent with `isolation: worktree`, drafted by Claude Code in `prompts/agent-author.txt`. `CLAUDE.md`: the working rules every session read.
+- `docs/command-reference.md`: the command reference Claude wrote after trying every example. `tests/run.sh`: unit tests plus an end-to-end run in a temporary folder.
 
 ## How to run
 
 ```bash
-python budget.py add 2026-12-02 -12.50 lunch --category food
-python budget.py summary
-bash scripts/worktree-session.sh
+python3 budget.py add 2026-12-02 -12.50 lunch --category food
+python3 budget.py summary
+python3 budget.py chart --html chart.html
+# worktree sessions, from your own repo:
+claude -w feat-name   # a new worktree and branch under .claude/worktrees/
 ```
 
 ## Verification
 
-I ran the verification command on 2026-12-02. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees/blob/main/docs/verification.txt).
+I ran the verification command on 2026-12-03. The full output is in [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees/blob/main/docs/verification.txt).
 
 ```bash
-export PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH; python3 -m pytest -q -p no:cacheprovider test_budget.py && set -o pipefail && mkdir -p docs && bash scripts/worktree-session.sh | tee docs/worktree-session.txt
+bash tests/run.sh
 ```
 
-## What isn't done, and why
+## Notes
 
-In the guide, each worktree is a separate Claude Code session started with `claude -w`. Here, `scripts/worktree-session.sh` makes the same git moves (worktree add, parallel commits on separate branches, merge, worktree remove) with scripted edits standing in for the three sessions. `.claude/agents/test-writer.md` is written but wasn't run.
+The three feature sessions started at 18:28:03 and finished at 18:28:50 (Chicago time), about 45 seconds each, so they really overlapped. The first merge was clean; the next two conflicted in `budget.py` and `test_budget.py` (the `add` signature, the argument parser and the test classes) and Claude kept both sides. Export doesn't write categories, a gap Claude flagged and I left alone. My first attempt to run the two subagents failed: headless sessions can't ask permission, so the subagents' chained shell commands were refused and nothing was committed. That transcript is kept in the log. I fixed it by telling them to use one plain command per call, then reran. Also, `CLAUDE.md` says never to touch main and the merge prompts asked Claude to merge on main, so it pointed out the clash and went ahead.
 
 ---
 
@@ -66,45 +68,12 @@ Original project: <https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a73
 From [`docs/verification.txt`](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees/blob/main/docs/verification.txt):
 
 ```text
-$ export PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH; python3 -m pytest -q -p no:cacheprovider test_budget.py && set -o pipefail && mkdir -p docs && bash scripts/worktree-session.sh | tee docs/worktree-session.txt
+$ bash tests/run.sh
 
-....                                                                     [100%]
-4 passed in 0.02s
-== base commit
-060589d feat: base budget tracker (add, balance)
-== three worktrees, one per parallel session
-<tmp>/budget-tracker  <sha> [main]
-<tmp>/wt-categories   <sha> [feature/categories]
-<tmp>/wt-export       <sha> [feature/export]
-<tmp>/wt-summary      <sha> [feature/summary]
-  session in wt-export committed on feature/export
-  session in wt-categories committed on feature/categories
-  session in wt-summary committed on feature/summary
-== merge back into main
-merged feature/categories (clean)
-Auto-merging budget.py
-merged feature/summary (clean)
-Auto-merging budget.py
-CONFLICT (content): Merge conflict in budget.py
-Automatic merge failed; fix conflicts and then commit the result.
-CONFLICT merging feature/export: budget.py, 3 conflict hunk(s)
-   (summary and export both added code at the same spots; resolution = keep both sides)
-resolved and committed the merge
-== merged result is identical to budget.py in this repo
-....                                                                     [100%]
-4 passed in 0.02s
-== worktrees removed, branches deleted
-<tmp>/budget-tracker  <sha> [main]
-*   Merge branch 'feature/export'
-|\  
-| * feat(export): add export
-* |   Merge branch 'feature/summary'
-|\ \  
-| * | feat(summary): add summary
-| |/  
-* / feat(categories): add categories
-|/  
-* feat: base budget tracker (add, balance)
+Ran 68 tests in 0.055s
+
+OK
+WORKTREES OK
 
 [exit code 0]
 ```

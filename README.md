@@ -15,8 +15,8 @@ All **131** projects from the NextWork homepage learning lists, grouped under **
 
 | Status | Count | Meaning |
 |---|---|---|
-| ✅ Completed | 60 | Built and verified end to end with the guide's tools, or the same tools running locally |
-| 🟡 Partially completed | 69 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
+| ✅ Completed | 62 | Built and verified end to end with the guide's tools, or the same tools running locally |
+| 🟡 Partially completed | 67 | Built and verified, but part of the guide was substituted (e.g. AWS emulated locally with moto, a local model instead of a paid API, no Claude account) or skipped. Each repo says exactly what. |
 | 📝 Documented only | 2 | Needs an account sign-up, specific hardware, or personal data, so the repo holds a study plan and notes, not a build |
 
 Machine-readable index: [`catalog.json`](catalog.json)
@@ -59,9 +59,9 @@ Machine-readable index: [`catalog.json`](catalog.json)
 | Get Started with Claude Code | ✅ Completed | [nextwork-get-started-with-claude-code](https://github.com/SFitz911/nextwork-get-started-with-claude-code) | [guide](https://nextwork.ai/projects/f27c129d-947a-48d0-a4c6-8f2f461bc433) | — |
 | Claude Code Skills Basics | ✅ Completed | [nextwork-claude-code-skills-basics](https://github.com/SFitz911/nextwork-claude-code-skills-basics) | [guide](https://nextwork.ai/projects/5bae2568-dd25-5e78-80f4-66a02afac9ca) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5bae2568-dd25-5e78-80f4-66a02afac9ca) · [PDF](https://github.com/SFitz911/nextwork-claude-code-skills-basics/blob/main/proof/claude-code-skills-basics.pdf) |
 | Set Up Claude Code's Status Line | ✅ Completed | [nextwork-set-up-claude-codes-status-line](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line) | [guide](https://nextwork.ai/projects/1b123e21-a5f0-5730-a342-17d9b54d1a83) | — |
+| Claude Code with Git Worktrees | ✅ Completed | [nextwork-claude-code-with-git-worktrees](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) | [guide](https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) | — |
 | Improve AI Answers with /grill-me | ✅ Completed | [nextwork-improve-ai-answers-with-grill-me](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me) | [guide](https://nextwork.ai/projects/01245ecc-5a80-4387-a558-e58deb819405) | — |
 | Explore Claude.ai, Code, and Cowork | 🟡 Partially completed | [nextwork-explore-claude-ai-code-and-cowork](https://github.com/SFitz911/nextwork-explore-claude-ai-code-and-cowork) | [guide](https://nextwork.ai/projects/e7423efe-5ed7-5773-8e0c-5f8f7fb4e5cc) | — |
-| Claude Code with Git Worktrees | 🟡 Partially completed | [nextwork-claude-code-with-git-worktrees](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) | [guide](https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) | — |
 | Build a Jev Model Router for Claude Code | 🟡 Partially completed | [nextwork-build-a-jev-model-router-for-claude-code](https://github.com/SFitz911/nextwork-build-a-jev-model-router-for-claude-code) | [guide](https://nextwork.ai/projects/e315e12d-76d8-4a62-b4a7-19bdcf42878c) | — |
 | Build an AI Second Brain with Claude Code | 🟡 Partially completed | [nextwork-build-an-ai-second-brain-with-claude-code](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code) | [guide](https://nextwork.ai/projects/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/3c934ac2-caa3-544c-bccb-a3aa89b1a1cc) · [PDF](https://github.com/SFitz911/nextwork-build-an-ai-second-brain-with-claude-code/blob/main/proof/build-an-ai-second-brain-with-claude-code.pdf) |
 | Automate Your AI Second Brain | 🟡 Partially completed | [nextwork-automate-your-ai-second-brain](https://github.com/SFitz911/nextwork-automate-your-ai-second-brain) | [guide](https://nextwork.ai/projects/ca88d155-c925-508c-88eb-ef48455c1a98) | — |
@@ -126,8 +126,8 @@ Machine-readable index: [`catalog.json`](catalog.json)
 |---|---|---|---|---|
 | Do this before downloading any MCP or Skill | ✅ Completed | [nextwork-do-this-before-downloading-any-mcp-or-skill](https://github.com/SFitz911/nextwork-do-this-before-downloading-any-mcp-or-skill) | [guide](https://nextwork.ai/projects/e933f851-f343-4108-adbb-e62482dede58) | — |
 | Set Up Claude Code Guardrails | ✅ Completed | [nextwork-set-up-claude-code-guardrails](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails) | [guide](https://nextwork.ai/projects/f961f28a-8128-510c-9a81-29f5c578b4c9) | — |
+| Claude Guardrail: NVIDIA SkillSpector | ✅ Completed | [nextwork-claude-guardrail-nvidia-skillspector](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector) | [guide](https://nextwork.ai/projects/8f4a304d-7fdb-433a-83ca-da2e349c1478) | — |
 | AI Security Scanner for Python | ✅ Completed | [nextwork-ai-security-scanner-for-python](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python) | [guide](https://nextwork.ai/projects/7303f8f5-e0c4-5469-8727-b19d56edf6f5) | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/7303f8f5-e0c4-5469-8727-b19d56edf6f5) · [PDF](https://github.com/SFitz911/nextwork-ai-security-scanner-for-python/blob/main/proof/ai-security-scanner-for-python.pdf) |
-| Claude Guardrail: NVIDIA SkillSpector | 🟡 Partially completed | [nextwork-claude-guardrail-nvidia-skillspector](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector) | [guide](https://nextwork.ai/projects/8f4a304d-7fdb-433a-83ca-da2e349c1478) | — |
 
 <a id="everyday-ai"></a>
 ### Everyday AI (ChatGPT, Gemini, Grok, n8n)

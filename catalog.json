@@ -4,8 +4,8 @@
   "generated": "2026-12-03",
   "counts": {
     "total": 131,
-    "completed": 60,
-    "partial": 69,
+    "completed": 62,
+    "partial": 67,
     "documented": 2
   },
   "categories": [
@@ -142,8 +142,8 @@
           "url": "https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a733fc6",
           "category": "claude-code",
           "category_name": "Claude Code",
-          "status": "partial",
-          "status_note": "I built the budget tracker through a real git worktree workflow: one base commit, three feature worktrees with commits made in parallel, then all three merged, including resolving a real merge conflict between the summary and export branches, and tested (4 tests). I also wrote the worktree-isolated subagent (secret mission). The parallel work was scripted, not done in `claude -w` sessions (needs a Claude account).",
+          "status": "completed",
+          "status_note": "I ran the whole thing in real Claude Code. Three `claude -w` sessions ran at the same time, each in its own worktree and branch, and each added one feature to a small budget tracker: spending categories, a monthly summary with charts, and CSV export/import with date checks. A fourth session merged the three branches into main and fixed real conflicts. For the secret mission I had Claude write a `feature-builder` subagent with `isolation: worktree`, then a session started two of them at once and they built a `delete` command and per-category spending limits in their own worktrees; a last session merged those too. The result is one tracker with 11 commands and 68 passing tests.",
           "repo": "nextwork-claude-code-with-git-worktrees",
           "repo_url": "https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees",
           "proof_url": null,
@@ -640,8 +640,8 @@
           "url": "https://nextwork.ai/projects/8f4a304d-7fdb-433a-83ca-da2e349c1478",
           "category": "ai-security",
           "category_name": "AI Security",
-          "status": "partial",
-          "status_note": "NVIDIA SkillSpector is installed and scanned the fixtures (safe = clean, risky = DO_NOT_INSTALL with tainted-flow evidence). The `/skillspector` skill, its audit script, and the secret mission (scan every skill in an HTTPS repo) all run. I didn't load the skill into a live Claude Code session.",
+          "status": "completed",
+          "status_note": "I loaded the `/skillspector` skill into live Claude Code sessions and used it for everything in the guide. Claude ran my bundled audit script on a safe and a risky fixture and explained each verdict (rule, score, file:line, fix); audited a third-party skill I had installed (verdict DO_NOT_INSTALL; it judged the three findings it could check weak, but still said not to install while the CRITICAL score was unexplained); quarantined and scanned a public GitHub skills repo by HTTPS URL; and, for the secret mission, scanned all 20 skills in `anthropics/skills`, then read the source behind the worst five. Along the way it told me my script's report was too thin, so I rebuilt it to show the matched code and the worst single issue, and while reading the source it flagged one possible weakness the scanner had not reported.",
           "repo": "nextwork-claude-guardrail-nvidia-skillspector",
           "repo_url": "https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector",
           "proof_url": null,
