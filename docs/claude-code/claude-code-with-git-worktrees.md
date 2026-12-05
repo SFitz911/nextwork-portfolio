@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-claude-code-with-git-worktrees](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) · [PDF](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees/blob/main/proof/claude-code-with-git-worktrees.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Claude Code  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/7b738cc2-e7c9-5626-9562-c1dc9a733fc6) · [PDF](https://github.com/SFitz911/nextwork-claude-code-with-git-worktrees/blob/main/proof/claude-code-with-git-worktrees.pdf)
 
 ## Overview
 

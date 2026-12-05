@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-claude-guardrail-nvidia-skillspector](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/8f4a304d-7fdb-433a-83ca-da2e349c1478) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/8f4a304d-7fdb-433a-83ca-da2e349c1478) · [PDF](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector/blob/main/proof/claude-guardrail-nvidia-skillspector.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › AI Security  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/8f4a304d-7fdb-433a-83ca-da2e349c1478) · [PDF](https://github.com/SFitz911/nextwork-claude-guardrail-nvidia-skillspector/blob/main/proof/claude-guardrail-nvidia-skillspector.pdf)
 
 ## Overview
 
