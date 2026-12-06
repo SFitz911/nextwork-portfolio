@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-set-up-claude-codes-status-line](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/1b123e21-a5f0-5730-a342-17d9b54d1a83) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/1b123e21-a5f0-5730-a342-17d9b54d1a83) · [PDF](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line/blob/main/proof/set-up-claude-codes-status-line.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Claude Code  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/1b123e21-a5f0-5730-a342-17d9b54d1a83) · [PDF](https://github.com/SFitz911/nextwork-set-up-claude-codes-status-line/blob/main/proof/set-up-claude-codes-status-line.pdf)
 
 ## Overview
 

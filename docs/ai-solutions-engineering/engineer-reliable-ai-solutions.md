@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-engineer-reliable-ai-solutions](https://github.com/SFitz911/nextwork-engineer-reliable-ai-solutions) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/8f437714-0223-4f44-8b12-5b717b58a3d8) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/8f437714-0223-4f44-8b12-5b717b58a3d8) · [PDF](https://github.com/SFitz911/nextwork-engineer-reliable-ai-solutions/blob/main/proof/engineer-reliable-ai-solutions.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › AI Solutions Engineering  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/8f437714-0223-4f44-8b12-5b717b58a3d8) · [PDF](https://github.com/SFitz911/nextwork-engineer-reliable-ai-solutions/blob/main/proof/engineer-reliable-ai-solutions.pdf)
 
 ## Overview
 

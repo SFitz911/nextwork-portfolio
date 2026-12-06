@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-improve-ai-answers-with-grill-me](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/01245ecc-5a80-4387-a558-e58deb819405) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/01245ecc-5a80-4387-a558-e58deb819405) · [PDF](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me/blob/main/proof/improve-ai-answers-with-grill-me.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Claude Code  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/01245ecc-5a80-4387-a558-e58deb819405) · [PDF](https://github.com/SFitz911/nextwork-improve-ai-answers-with-grill-me/blob/main/proof/improve-ai-answers-with-grill-me.pdf)
 
 ## Overview
 
