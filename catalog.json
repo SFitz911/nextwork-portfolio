@@ -1,7 +1,7 @@
 {
   "group": "Learning",
   "source": "https://nextwork.ai/ (homepage learnlists, 25 lists, deduplicated)",
-  "generated": "2026-12-04",
+  "generated": "2026-12-06",
   "counts": {
     "total": 131,
     "completed": 62,
@@ -968,8 +968,8 @@
           "status_note": "Claude Code built a real Remotion (React) project that lays motion graphics over a real NASA interview clip and renders the MP4 from code. A title card springs in with a scale and fade, a lower third slides in with an eased interpolation and slides out, and one theme.json controls every colour, font, text and timing. The secret mission is a second composition where, at the 5-second mark, the video slides down to reveal an animated diagram in the top third. 25 unit tests pass, both videos render at 1280x720 and 30 fps, and I re-ran the whole thing from a clean install.",
           "repo": "nextwork-video-editing-with-claude-x-remotion",
           "repo_url": "https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/46c13d3b-662d-4995-982c-845625a17082",
+          "proof_pdf": "proof/video-editing-with-claude-x-remotion.pdf"
         }
       ]
     },

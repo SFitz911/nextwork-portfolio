@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-video-editing-with-claude-x-remotion](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/46c13d3b-662d-4995-982c-845625a17082) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/46c13d3b-662d-4995-982c-845625a17082) · [PDF](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion/blob/main/proof/video-editing-with-claude-x-remotion.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Content Creation  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/46c13d3b-662d-4995-982c-845625a17082) · [PDF](https://github.com/SFitz911/nextwork-video-editing-with-claude-x-remotion/blob/main/proof/video-editing-with-claude-x-remotion.pdf)
 
 ## Overview
 
