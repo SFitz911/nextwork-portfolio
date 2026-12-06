@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-create-a-docker-container-using-cursor](https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/4b773c49-8a82-5db1-8464-78eaa8077b10) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/4b773c49-8a82-5db1-8464-78eaa8077b10) · [PDF](https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor/blob/main/proof/create-a-docker-container-using-cursor.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › AI Agents & MCP  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/4b773c49-8a82-5db1-8464-78eaa8077b10) · [PDF](https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor/blob/main/proof/create-a-docker-container-using-cursor.pdf)
 
 ## Overview
 

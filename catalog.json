@@ -23,8 +23,8 @@
           "status_note": "Hermes Agent, running on a free OpenRouter model, built the Pomodoro app from one prompt. A headless browser test confirms the app works. The secret mission (texting the agent from a phone) isn't done.",
           "repo": "nextwork-set-up-hermes-agent-for-free",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-hermes-agent-for-free",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f1f2d67d-98f8-44a3-966f-45d6515d43c5",
+          "proof_pdf": "proof/set-up-hermes-agent-for-free.pdf"
         },
         {
           "title": "Give Hermes Agent Powers with MCP",
@@ -49,8 +49,8 @@
           "status_note": "Natural-language prompts created and inspected a PostgreSQL container through the Docker MCP server, Adminer shows the database in a browser, and the secret mission (logs by prompt) is done. The MCP client is my own small client driven by a local model, standing in for Cursor's agent.",
           "repo": "nextwork-create-a-docker-container-using-cursor",
           "repo_url": "https://github.com/SFitz911/nextwork-create-a-docker-container-using-cursor",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/4b773c49-8a82-5db1-8464-78eaa8077b10",
+          "proof_pdf": "proof/create-a-docker-container-using-cursor.pdf"
         },
         {
           "title": "Design to Code: Paper + Claude Code via MCP",
@@ -1491,8 +1491,8 @@
           "status_note": "Five deterministic replays, a naive-vs-safe planner report (Markdown, HTML, SVG), and the speed × deceleration sweep (secret mission: the commit boundary) all run. The vision step runs on a real vision model: two drawn dashcam stills become validated 7-field Observation objects, which feed the same planners. The model is qwen2.5vl:3b, a local open model through Ollama, standing in for the guide's hosted model. Its answers are cached, so replays never send another image request. 9 tests pass.",
           "repo": "nextwork-build-a-rail-crossing-safety-sandbox",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/512ec31c-f113-4a33-ac8b-0fbce928bdae",
+          "proof_pdf": "proof/build-a-rail-crossing-safety-sandbox.pdf"
         },
         {
           "title": "Build a Mac Toolkit with Vorssaint",
@@ -1634,8 +1634,8 @@
           "status_note": "My while-you-wait mod is built, validated (`claude plugin validate` passes), and proven in live Claude Code sessions. When a main turn starts, `turn.start` writes and opens my word-rounds game (\"Agent turn running\"). When the turn ends, `turn.complete` opens the finished page, with the banner shown and the input locked. The best round survives a full browser restart (localStorage). Secret mission: the mod is zipped, a fresh user with an empty HOME and Claude Code config ran it from the zip, and a proof image puts the game beside the turn's hook log.",
           "repo": "nextwork-build-a-claude-code-game-mod",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/82958509-1915-41b4-b96b-f90dacfe953f",
+          "proof_pdf": "proof/build-a-claude-code-game-mod.pdf"
         },
         {
           "title": "Rebuild a Street Problem in 3D",
@@ -1751,8 +1751,8 @@
           "status_note": "I had the real Claude Code CLI build the whole thing from one prompt: a generator for a 40 x 120 mm, three-layer bookmark (two base layers, then five star motifs on the centre line), an analyzer that reports layers, travel versus extrusion, filament, print time and open-chamber PLA findings, a single-file viewer with replay, and 34 tests. `python generate.py 4` adds a fourth layer that raises only the centre star. I ran the real pytest run and a headless-Chrome check of the viewer myself, because Claude Code's sandbox couldn't.",
           "repo": "nextwork-simulate-a-g-code-bookmark",
           "repo_url": "https://github.com/SFitz911/nextwork-simulate-a-g-code-bookmark",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/2f426b4f-76e6-484e-bbd7-ad65b56dc20d",
+          "proof_pdf": "proof/simulate-a-g-code-bookmark.pdf"
         },
         {
           "title": "Explore an Allergy Antibody in 3D",

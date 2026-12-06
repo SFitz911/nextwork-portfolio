@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-claude-code-game-mod](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/82958509-1915-41b4-b96b-f90dacfe953f) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/82958509-1915-41b4-b96b-f90dacfe953f) · [PDF](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/proof/build-a-claude-code-game-mod.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Creative & Real-World AI Builds  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/82958509-1915-41b4-b96b-f90dacfe953f) · [PDF](https://github.com/SFitz911/nextwork-build-a-claude-code-game-mod/blob/main/proof/build-a-claude-code-game-mod.pdf)
 
 ## Overview
 

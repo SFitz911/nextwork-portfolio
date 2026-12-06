@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-rail-crossing-safety-sandbox](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/512ec31c-f113-4a33-ac8b-0fbce928bdae) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/512ec31c-f113-4a33-ac8b-0fbce928bdae) · [PDF](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox/blob/main/proof/build-a-rail-crossing-safety-sandbox.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Creative & Real-World AI Builds  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/512ec31c-f113-4a33-ac8b-0fbce928bdae) · [PDF](https://github.com/SFitz911/nextwork-build-a-rail-crossing-safety-sandbox/blob/main/proof/build-a-rail-crossing-safety-sandbox.pdf)
 
 ## Overview
 
