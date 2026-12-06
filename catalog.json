@@ -81,8 +81,8 @@
           "status_note": "Claude Code built a video research agent for me and I tested it on two creators. For each creator it checks YouTube, Instagram, TikTok and Facebook, saves a 30-second clip, a frame and the audio for every source it can reach, writes an English transcript, and builds evidence cards whose quotes a test checks word for word against the transcript. It also wrote a reusable skill and three video ideas for NASA. I then ran the skill on a second creator (Blender) and had it write a combined comparison. Instagram and Facebook were not reachable without logging in, so they are reported as unavailable, not worked around.",
           "repo": "nextwork-build-a-claude-video-research-agent",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-claude-video-research-agent",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/bbf42282-43a2-4bf9-a10c-44d9fc6c48ad",
+          "proof_pdf": "proof/build-a-claude-video-research-agent.pdf"
         },
         {
           "title": "Get Started with Claude Code",
@@ -94,8 +94,8 @@
           "status_note": "I used the real Claude Code CLI, logged in on my account, to do the whole walkthrough on a practice folder. It inventoried 22 messy files and found duplicates by SHA-256, wrote a plan, and moved the files only after my yes; nothing was deleted. I had it write a CLAUDE.md of my working preferences, and a brand-new session honoured them. The preferences also made it refuse to write outside the allowed folders until I widened the rule, which is the safety net working. For the secret mission it built a read-only /audit command and a standard-library audit script (storage by type, biggest files, duplicates and wasted space, files untouched for a year). The practice folder is a synthetic stand-in, not my real Downloads, and one step was mine: headless Claude Code can't write under .claude/, so I copied the command file in myself.",
           "repo": "nextwork-get-started-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-get-started-with-claude-code",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f27c129d-947a-48d0-a4c6-8f2f461bc433",
+          "proof_pdf": "proof/get-started-with-claude-code.pdf"
         },
         {
           "title": "Explore Claude.ai, Code, and Cowork",
@@ -929,8 +929,8 @@
           "status_note": "Claude Code built the whole edit pipeline and ran it on a real NASA interview clip. It measured a style profile from five reference interviews (pace, pauses, loudness, cut rate, frame rate), edited the raw 150-second clip into a 1080x1920 vertical short with dead air and the interviewer's question removed, word-timed captions and loudness set to the profile's -24.3 LUFS target, then applied a taste rule file of my own judgement and rendered a second version with a measured comparison. The secret mission worked: a GitHub Actions workflow in a private repo rendered the short in the cloud and I downloaded it.",
           "repo": "nextwork-edit-videos-with-claude-code",
           "repo_url": "https://github.com/SFitz911/nextwork-edit-videos-with-claude-code",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/500af6ec-a904-4057-9002-1b1351d973de",
+          "proof_pdf": "proof/edit-videos-with-claude-code.pdf"
         },
         {
           "title": "Build a Blog Writing Crew with CrewAI",
