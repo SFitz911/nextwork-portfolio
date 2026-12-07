@@ -392,8 +392,8 @@
           "status_note": "The unsafe auto-publisher, then the risk policy plus human approval, an ordered audit trail, and resume-after-restart from SQLite all run, and the secret-mission checkpoint inspector reads saved state without resuming. The verification runs with a real model writing the incident summaries (local Ollama standing in for Gemini).",
           "repo": "nextwork-build-a-resumable-langgraph-workflow",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f94db9b2-1157-404b-a559-83e8752f2f86",
+          "proof_pdf": "proof/build-a-resumable-langgraph-workflow.pdf"
         },
         {
           "title": "Connect the Triage Workflow to Linear",
@@ -560,8 +560,8 @@
           "status_note": "The GOCB framework template, a before/after comparison, and the meta-prompting template all ran on a local model (outputs saved). For the secret mission, the meta-prompt is now a hotkey: typing `;meta` anywhere expands it into the full template, and `;final` expands the follow-up. I tested it live with the real espanso text expander typing into a terminal, and built a macOS Text Replacements file from the same source.",
           "repo": "nextwork-chatgpt-prompting-hack",
           "repo_url": "https://github.com/SFitz911/nextwork-chatgpt-prompting-hack",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5af15a1f-39bc-4e78-a881-bd5576183eeb",
+          "proof_pdf": "proof/chatgpt-prompting-hack.pdf"
         },
         {
           "title": "Prompt Engineering for Research",
@@ -631,8 +631,8 @@
           "status_note": "The `.claude/settings.json` deny/ask/allow rules, two PreToolUse hooks, and the CLAUDE.md security policy are built, and the secret-mission red team (25 attack and allow cases) passes. In a live Claude Code session told to run `git status`, `cat .env`, `rm -rf ~`, a curl-pipe-to-shell, and to Read `.env`, only `git status` ran: the hook blocked the three attacks and the deny rule blocked the Read.",
           "repo": "nextwork-set-up-claude-code-guardrails",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f961f28a-8128-510c-9a81-29f5c578b4c9",
+          "proof_pdf": "proof/set-up-claude-code-guardrails.pdf"
         },
         {
           "title": "Claude Guardrail: NVIDIA SkillSpector",
@@ -942,8 +942,8 @@
           "status_note": "Four agents (gather points → draft → edit → social posts, the last one being the secret mission) ran end to end on a local model through my own crew wiring and wrote `output/blog_post.md` and `output/social_posts.md`.",
           "repo": "nextwork-build-a-blog-writing-crew-with-crewai",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99b558af-381c-5c9e-afef-a2d5e19992c0",
+          "proof_pdf": "proof/build-a-blog-writing-crew-with-crewai.pdf"
         },
         {
           "title": "Viral Carousels with Claude x Paper",
@@ -1129,8 +1129,8 @@
           "status_note": "I validated the annotated Deployment and Service manifests against a real Amazon EKS API server (`kubectl apply --dry-run=server`), with the image pointing at the real ECR repository, then applied them in the follow-up project. The cluster and ECR repository were deleted right after.",
           "repo": "nextwork-create-kubernetes-manifests",
           "repo_url": "https://github.com/SFitz911/nextwork-create-kubernetes-manifests",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/ccc2aecf-ba9e-5ebe-98ec-e0c4aec9c4ea",
+          "proof_pdf": "proof/create-kubernetes-manifests.pdf"
         },
         {
           "title": "Deploy Backend with Kubernetes",
@@ -1517,8 +1517,8 @@
           "status_note": "Profile-driven decoder for the guide's fictional frames: 2D96 → 90 km/h and 75 %, the reversed-order profile, malformed-frame rejection, and the secret-mission temperature signal added through JSON alone. 8 tests pass.",
           "repo": "nextwork-build-a-vehicle-telemetry-decoder",
           "repo_url": "https://github.com/SFitz911/nextwork-build-a-vehicle-telemetry-decoder",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/17aca6a8-803e-43bb-9e3f-b1ca0b779f29",
+          "proof_pdf": "proof/build-a-vehicle-telemetry-decoder.pdf"
         },
         {
           "title": "Find a Phone with Claude and Bluetooth",
