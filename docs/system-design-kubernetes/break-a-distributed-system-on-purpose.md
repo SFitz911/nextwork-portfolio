@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-break-a-distributed-system-on-purpose](https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/56330f0f-e0c6-474e-bda9-d625ff412ba0) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/56330f0f-e0c6-474e-bda9-d625ff412ba0) · [PDF](https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose/blob/main/proof/break-a-distributed-system-on-purpose.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › System Design & Kubernetes  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/56330f0f-e0c6-474e-bda9-d625ff412ba0) · [PDF](https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose/blob/main/proof/break-a-distributed-system-on-purpose.pdf)
 
 ## Overview
 

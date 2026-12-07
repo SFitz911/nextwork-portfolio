@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-git-undo-recovery-and-debugging](https://github.com/SFitz911/nextwork-git-undo-recovery-and-debugging) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/2a174c0b-492b-472c-b8de-11c58f71253a) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/2a174c0b-492b-472c-b8de-11c58f71253a) · [PDF](https://github.com/SFitz911/nextwork-git-undo-recovery-and-debugging/blob/main/proof/git-undo-recovery-and-debugging.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Git & GitHub  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/2a174c0b-492b-472c-b8de-11c58f71253a) · [PDF](https://github.com/SFitz911/nextwork-git-undo-recovery-and-debugging/blob/main/proof/git-undo-recovery-and-debugging.pdf)
 
 ## Overview
 

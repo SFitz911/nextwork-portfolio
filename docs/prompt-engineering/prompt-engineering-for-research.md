@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-prompt-engineering-for-research](https://github.com/SFitz911/nextwork-prompt-engineering-for-research) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/ab15adf9-b347-5635-9366-981dd567d992) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/ab15adf9-b347-5635-9366-981dd567d992) · [PDF](https://github.com/SFitz911/nextwork-prompt-engineering-for-research/blob/main/proof/prompt-engineering-for-research.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Prompt Engineering  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/ab15adf9-b347-5635-9366-981dd567d992) · [PDF](https://github.com/SFitz911/nextwork-prompt-engineering-for-research/blob/main/proof/prompt-engineering-for-research.pdf)
 
 ## Overview
 

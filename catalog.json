@@ -573,8 +573,8 @@
           "status_note": "All four techniques (role, iterative multi-turn, chain-of-thought, adversarial review) and the secret-mission mega-prompt template ran against one fictional research question, and the outputs are saved. The model is a local open model instead of Claude.",
           "repo": "nextwork-prompt-engineering-for-research",
           "repo_url": "https://github.com/SFitz911/nextwork-prompt-engineering-for-research",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/ab15adf9-b347-5635-9366-981dd567d992",
+          "proof_pdf": "proof/prompt-engineering-for-research.pdf"
         },
         {
           "title": "Prompt Engineer a Lesson Plan",
@@ -1032,8 +1032,8 @@
           "status_note": "Reset, revert, reflog recovery, cherry-pick, and an automated bisect all ran. The release tag is pushed to this repo.",
           "repo": "nextwork-git-undo-recovery-and-debugging",
           "repo_url": "https://github.com/SFitz911/nextwork-git-undo-recovery-and-debugging",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/2a174c0b-492b-472c-b8de-11c58f71253a",
+          "proof_pdf": "proof/git-undo-recovery-and-debugging.pdf"
         },
         {
           "title": "Git Branching and Rebasing",
@@ -1045,8 +1045,8 @@
           "status_note": "Merge conflict, rebase, interactive-rebase squash, and stash all ran. The full output is in docs/verification.txt.",
           "repo": "nextwork-git-branching-and-rebasing",
           "repo_url": "https://github.com/SFitz911/nextwork-git-branching-and-rebasing",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/91663bbf-e290-4b23-a79a-b5ecb09d033a",
+          "proof_pdf": "proof/git-branching-and-rebasing.pdf"
         },
         {
           "title": "Git Pull Requests and Merging",
@@ -1090,8 +1090,8 @@
           "status_note": "Three replicas of my own key-value node (standard-library Python) ran in Docker on one bridge network, and the experiment script checked every step. With all nodes connected, a CP write reached all three. With node3 cut off, CP refused the write (503) and no node kept it. After switching to AP, cutting off node3 and then node1 gave split-brain: node1 said 'one' and node3 said 'three'. The secret mission's heal step (each node pulls from its peers and the newest write wins) brought all three to 'three'.",
           "repo": "nextwork-break-a-distributed-system-on-purpose",
           "repo_url": "https://github.com/SFitz911/nextwork-break-a-distributed-system-on-purpose",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/56330f0f-e0c6-474e-bda9-d625ff412ba0",
+          "proof_pdf": "proof/break-a-distributed-system-on-purpose.pdf"
         },
         {
           "title": "Launch a Kubernetes Cluster",
@@ -1116,8 +1116,8 @@
           "status_note": "I created a real Amazon ECR repository, built the Flask backend image, pushed it (`latest`, about 28.7 MB), and pulled it into a live EKS cluster where 3 replicas ran from it. The ECR repository, its images and the cluster were deleted right after.",
           "repo": "nextwork-set-up-kubernetes-deployment",
           "repo_url": "https://github.com/SFitz911/nextwork-set-up-kubernetes-deployment",
-          "proof_url": null,
-          "proof_pdf": null
+          "proof_url": "https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/ca1e2f05-dd07-5e77-b83c-1e6a6516944c",
+          "proof_pdf": "proof/set-up-kubernetes-deployment.pdf"
         },
         {
           "title": "Create Kubernetes Manifests",

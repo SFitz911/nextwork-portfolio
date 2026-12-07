@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-set-up-kubernetes-deployment](https://github.com/SFitz911/nextwork-set-up-kubernetes-deployment) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/ca1e2f05-dd07-5e77-b83c-1e6a6516944c) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/ca1e2f05-dd07-5e77-b83c-1e6a6516944c) · [PDF](https://github.com/SFitz911/nextwork-set-up-kubernetes-deployment/blob/main/proof/set-up-kubernetes-deployment.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › System Design & Kubernetes  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/ca1e2f05-dd07-5e77-b83c-1e6a6516944c) · [PDF](https://github.com/SFitz911/nextwork-set-up-kubernetes-deployment/blob/main/proof/set-up-kubernetes-deployment.pdf)
 
 ## Overview
 
