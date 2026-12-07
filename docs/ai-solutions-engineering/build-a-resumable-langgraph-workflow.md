@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-resumable-langgraph-workflow](https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/f94db9b2-1157-404b-a559-83e8752f2f86) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f94db9b2-1157-404b-a559-83e8752f2f86) · [PDF](https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow/blob/main/proof/build-a-resumable-langgraph-workflow.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › AI Solutions Engineering  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f94db9b2-1157-404b-a559-83e8752f2f86) · [PDF](https://github.com/SFitz911/nextwork-build-a-resumable-langgraph-workflow/blob/main/proof/build-a-resumable-langgraph-workflow.pdf)
 
 ## Overview
 

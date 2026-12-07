@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-set-up-claude-code-guardrails](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/f961f28a-8128-510c-9a81-29f5c578b4c9) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f961f28a-8128-510c-9a81-29f5c578b4c9) · [PDF](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails/blob/main/proof/set-up-claude-code-guardrails.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › AI Security  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/f961f28a-8128-510c-9a81-29f5c578b4c9) · [PDF](https://github.com/SFitz911/nextwork-set-up-claude-code-guardrails/blob/main/proof/set-up-claude-code-guardrails.pdf)
 
 ## Overview
 

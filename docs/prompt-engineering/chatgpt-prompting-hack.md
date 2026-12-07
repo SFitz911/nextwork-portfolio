@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-chatgpt-prompting-hack](https://github.com/SFitz911/nextwork-chatgpt-prompting-hack) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/5af15a1f-39bc-4e78-a881-bd5576183eeb) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5af15a1f-39bc-4e78-a881-bd5576183eeb) · [PDF](https://github.com/SFitz911/nextwork-chatgpt-prompting-hack/blob/main/proof/chatgpt-prompting-hack.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Prompt Engineering  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/5af15a1f-39bc-4e78-a881-bd5576183eeb) · [PDF](https://github.com/SFitz911/nextwork-chatgpt-prompting-hack/blob/main/proof/chatgpt-prompting-hack.pdf)
 
 ## Overview
 

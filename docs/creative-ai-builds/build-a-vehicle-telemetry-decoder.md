@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-vehicle-telemetry-decoder](https://github.com/SFitz911/nextwork-build-a-vehicle-telemetry-decoder) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/17aca6a8-803e-43bb-9e3f-b1ca0b779f29) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/17aca6a8-803e-43bb-9e3f-b1ca0b779f29) · [PDF](https://github.com/SFitz911/nextwork-build-a-vehicle-telemetry-decoder/blob/main/proof/build-a-vehicle-telemetry-decoder.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Creative & Real-World AI Builds  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/17aca6a8-803e-43bb-9e3f-b1ca0b779f29) · [PDF](https://github.com/SFitz911/nextwork-build-a-vehicle-telemetry-decoder/blob/main/proof/build-a-vehicle-telemetry-decoder.pdf)
 
 ## Overview
 

@@ -6,6 +6,7 @@
 | **Status** | ✅ Completed |
 | **Repo** | [nextwork-build-a-blog-writing-crew-with-crewai](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai) |
 | **Original NextWork guide** | [nextwork.ai](https://nextwork.ai/projects/99b558af-381c-5c9e-afef-a2d5e19992c0) |
+| **Proof** | Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99b558af-381c-5c9e-afef-a2d5e19992c0) · [PDF](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai/blob/main/proof/build-a-blog-writing-crew-with-crewai.pdf) |
 
 !!! note "Learning project"
     Practice work following a NextWork guide, separate from my production projects.
@@ -14,6 +15,8 @@
 
 **Category:** Learning › Content Creation  
 **Status:** ✅ Completed
+
+**Proof:** Official NextWork write-up: [web](https://nextwork.ai/build_a_rag_api_with_fastapi_sfitz9111/docs/99b558af-381c-5c9e-afef-a2d5e19992c0) · [PDF](https://github.com/SFitz911/nextwork-build-a-blog-writing-crew-with-crewai/blob/main/proof/build-a-blog-writing-crew-with-crewai.pdf)
 
 ## Overview
 
